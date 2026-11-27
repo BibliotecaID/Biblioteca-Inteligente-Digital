@@ -14,7 +14,11 @@ Es una BASE modular: nunca se da por terminada; se extiende sin refactorizar.
   `HTML-Electronica/` queda como versión independiente congelada: no se edita salvo petición expresa.
 
 ## Reglas duras
-- Solo local: sin GitHub, servidor, hosting ni git. Debe abrir con doble clic en `index.html` (file://).
+- La página es solo local: sin servidor ni hosting. Debe abrir con doble clic en `index.html` (file://).
+- Control de versiones (desde el 27-nov-2026): la raíz es un repositorio git vinculado a
+  `https://github.com/BibliotecaID/Biblioteca-Inteligente-Digital` (rama `main`, remoto `origin`, público).
+  Commit solo cuando el autor lo pida, mostrando antes qué cambió; push SOLO con su autorización expresa.
+  Nunca reescribir historial ni forzar push. Autor de commits: `BibliotecaID <BibliotecaID@users.noreply.github.com>`.
 - Scripts clásicos (IIFE + namespace global `BID`). PROHIBIDO: ES modules (`import`/`export`), `fetch()` de JSON, build step, npm, dependencias.
 - Datos = archivos `.js` que asignan a `window.BID_DATA`. Rutas relativas (`../Imágenes/…`) con `encodeURI`.
 - PROHIBIDO Higgsfield, Monid o cualquier servicio de pago, API externa o generación de imagen/video: el autor entrega todos los assets.
