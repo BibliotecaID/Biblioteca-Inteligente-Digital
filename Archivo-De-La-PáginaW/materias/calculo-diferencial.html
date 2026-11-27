@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cálculo Diferencial · 4.º semestre | Guía interactiva</title>
+<!-- Guía de materia de la Biblioteca Inteligente Digital (Edificio 2). Contenido tomado de guia.html sin cambios:
+     temas "Relaciones y funciones trigonométricas", "Identidades trigonométricas" y "Logaritmos", con sus minijuegos.
+     Funciona sola (doble clic). Única URL externa: Google Fonts; sin internet usa la fuente del sistema. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&display=swap">
+<style>
+/* Valores copiados de css/tokens.css de la Biblioteca (la guía no depende de ese archivo). */
+:root{
+  color-scheme:light;
+  --negro:#0a0a0b;--blanco:#ffffff;--guinda:#6f1d46;
+  --guinda-suave:color-mix(in oklab,var(--guinda) 7%,var(--blanco));
+  --guinda-linea:color-mix(in oklab,var(--guinda) 30%,var(--blanco));
+  --papel:var(--blanco);
+  --fondo:color-mix(in oklab,var(--guinda) 3%,color-mix(in srgb,var(--negro) 3%,var(--blanco)));
+  --tinta:var(--negro);
+  --tinta-suave:color-mix(in srgb,var(--negro) 70%,var(--blanco));
+  --linea:color-mix(in srgb,var(--negro) 13%,var(--blanco));
+  --linea-fuerte:color-mix(in srgb,var(--negro) 30%,var(--blanco));
+  /* Solo para la retroalimentación de los minijuegos */
+  --verde-fondo:#e9f8ef;--verde-tinta:#135b3b;--verde-borde:#6ab58b;
+  --rojo-fondo:#fff0ee;--rojo-tinta:#8c2119;
+  --fuente:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',sans-serif;
+  --fuente-formula:Cambria,Georgia,serif;
+  --radio-l:1.5rem;--radio-m:1rem;--radio-s:.5rem;--radio-pill:999px;
+  --ease-out:cubic-bezier(.23,1,.32,1);--dur-press:120ms;--dur-hover:150ms;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:400 1rem/1.6 var(--fuente);-webkit-font-smoothing:antialiased}
+header{background:var(--guinda);color:var(--blanco);padding:clamp(2.25rem,6vw,3.75rem) 1.25rem clamp(2rem,5vw,3rem);text-align:center}
+header .etiqueta{display:inline-block;margin:0 0 1rem;padding:.3rem .9rem;border:1px solid color-mix(in srgb,var(--blanco) 45%,transparent);border-radius:var(--radio-pill);font-size:.8125rem;font-weight:500}
+header h1{color:var(--blanco);font-size:clamp(2rem,4.6vw,3.25rem);font-weight:500;letter-spacing:-.035em;line-height:1.05;margin:0 0 .75rem;text-wrap:balance}
+header p{max-width:64ch;margin:0 auto;color:color-mix(in srgb,var(--blanco) 84%,transparent);text-wrap:pretty}
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--blanco) 94%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--linea);display:flex;gap:.5rem;overflow:auto;padding:.7rem max(1rem,calc((100% - 1100px)/2))}
+nav a{white-space:nowrap;text-decoration:none;color:var(--guinda);background:var(--guinda-suave);padding:.45rem .95rem;border-radius:var(--radio-pill);font-size:.9rem;font-weight:500;transition:background-color var(--dur-hover) ease,color var(--dur-hover) ease}
+main{max-width:1100px;margin:1.5rem auto;padding:0 1rem 4rem}
+.intro,.topic,.game{background:var(--papel);border:1px solid var(--linea);border-radius:var(--radio-l);padding:clamp(1.25rem,3vw,2rem);margin:1.25rem 0;box-shadow:0 .25rem 1.25rem color-mix(in srgb,var(--negro) 4%,transparent)}
+h2,h3,h4{color:var(--negro);line-height:1.2;font-weight:500;letter-spacing:-.02em}
+h2{font-size:clamp(1.5rem,2.6vw,1.9rem);text-wrap:balance;margin:0 0 1rem;padding-bottom:.7rem;border-bottom:2px solid var(--guinda)}
+h3{font-size:1.2rem;margin:1.75rem 0 .5rem}h4{font-size:1.05rem;margin:0 0 .5rem;font-weight:600}
+p{margin:.5rem 0}ol{padding-left:1.4rem}
+.formula{font-family:var(--fuente-formula);font-size:1.18rem;background:var(--guinda-suave);border-left:4px solid var(--guinda);border-radius:0 var(--radio-s) var(--radio-s) 0;padding:.65rem 1rem;margin:.65rem 0;overflow-x:auto}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.12;margin:0 3px;font-size:.96em}.frac .num{display:block;border-bottom:1.5px solid currentColor;padding:0 5px 2px}.frac .den{display:block;padding:2px 5px 0}
+.example{border:1px solid var(--linea);border-radius:var(--radio-m);padding:1rem 1.15rem;margin:.75rem 0;background:var(--fondo)}
+.step{margin:.45rem 0;padding-left:.75rem;border-left:3px solid var(--guinda-linea)}.answer{font-weight:600;color:var(--guinda)}
+.diagram{display:block;width:min(100%,500px);height:auto;margin:.75rem auto;background:var(--papel);border:1px solid var(--linea);border-radius:var(--radio-m);padding:.5rem}
+.fig-tri{fill:var(--guinda-suave);stroke:var(--guinda);stroke-width:3}.fig-recto{fill:none;stroke:var(--negro);stroke-width:2}.fig-angulo{fill:none;stroke:var(--guinda);stroke-width:2}
+.diagram text{fill:var(--negro);font-family:var(--fuente)}.diagram .fig-acento{fill:var(--guinda);font-weight:600}.diagram .fig-nota{fill:var(--tinta-suave)}
+.note{background:var(--guinda-suave);border-left:4px solid var(--guinda);border-radius:0 var(--radio-s) var(--radio-s) 0;padding:.75rem 1rem;margin:.75rem 0}
+.tip{background:var(--fondo);border-left:4px solid var(--negro);border-radius:0 var(--radio-s) var(--radio-s) 0;padding:.75rem 1rem;margin:.75rem 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{border:1px solid var(--linea);border-radius:var(--radio-m);padding:1.1rem 1.25rem;background:var(--papel)}.card>h3:first-child{margin-top:.25rem}
+button{font:inherit;font-weight:500;border:0;background:var(--guinda);color:var(--blanco);padding:.6rem 1.15rem;border-radius:var(--radio-pill);cursor:pointer;touch-action:manipulation;transition:transform var(--dur-press) var(--ease-out),filter var(--dur-hover) ease}
+button:active{transform:scale(.97)}
+button.secondary{background:var(--papel);color:var(--negro);box-shadow:inset 0 0 0 1px var(--linea-fuerte)}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+:focus-visible{outline:2px solid var(--negro);outline-offset:3px}
+input,select{font:inherit;padding:.5rem .75rem;border:1px solid var(--linea-fuerte);border-radius:var(--radio-s);max-width:100%;margin:.5rem .5rem .5rem 0}
+input[type=radio]{accent-color:var(--guinda);margin:0 .45rem 0 0;padding:0}label{cursor:pointer;padding:.15rem 0}
+.question{padding:.85rem 0;border-bottom:1px solid var(--linea)}
+.feedback{margin-top:.5rem;padding:.6rem .8rem;border-radius:var(--radio-s)}.ok{background:var(--verde-fondo);color:var(--verde-tinta)}.bad{background:var(--rojo-fondo);color:var(--rojo-tinta)}
+.memory{display:grid;grid-template-columns:repeat(4,minmax(60px,1fr));gap:.6rem;max-width:650px;margin:.75rem 0}
+.tile{min-height:86px;background:var(--guinda-suave);color:var(--guinda);border:2px solid var(--guinda-linea);border-radius:var(--radio-m);font-size:1.1rem;font-weight:500;display:flex;align-items:center;justify-content:center;text-align:center;padding:.5rem}
+.tile.revealed,.tile.matched{background:var(--papel);color:var(--negro)}.tile.matched{border-color:var(--verde-borde);background:var(--verde-fondo)}
+small{color:var(--tinta-suave)}.score{font-weight:600;color:var(--guinda)}.footer{text-align:center;color:var(--tinta-suave);padding:1.25rem;font-size:.9375rem}
+@media(hover:hover) and (pointer:fine){nav a:hover{background:var(--guinda);color:var(--blanco)}button:hover{filter:brightness(1.15)}button.secondary:hover,.tile:hover{filter:brightness(.97)}}
+@media(max-width:600px){.intro,.topic,.game{padding:16px}.memory{grid-template-columns:repeat(3,minmax(60px,1fr))}.tile{min-height:78px;font-size:.98rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}button,nav a{transition:none}button:active{transform:none}}
+@media print{nav,button,.game{display:none!important}body{background:white}header{background:none;color:var(--negro)}header h1{color:var(--negro)}header p{color:var(--tinta-suave)}.topic,.intro{box-shadow:none;break-inside:avoid}}
+/* Acceso al escape room (escape-rooms/): la forma es la de la guía; solo el color anticipa su tema selvático
+   (verde musgo y papel crema del propio escape room). */
+:root{--selva:#4f7a3a;--selva-oscuro:#2f5a2a;--selva-suave:color-mix(in oklab,var(--selva) 9%,#fbf6e8);--selva-linea:color-mix(in oklab,var(--selva) 34%,var(--blanco))}
+nav a.nav-escape{color:var(--selva-oscuro);background:var(--selva-suave)}
+.escape h2{border-bottom-color:var(--selva)}
+.escape-card{display:grid;grid-template-columns:auto 1fr;gap:1.25rem;align-items:center;background:var(--selva-suave);border:1px solid var(--selva-linea);border-left:4px solid var(--selva);border-radius:var(--radio-m);padding:1.25rem 1.5rem;margin-top:1rem}
+.escape-hoja{width:3.5rem;height:3.5rem;border-radius:50%;background:var(--selva);display:grid;place-items:center;box-shadow:0 .25rem .75rem color-mix(in srgb,var(--selva-oscuro) 25%,transparent)}
+.escape-hoja svg{width:1.75rem;height:1.75rem}
+.escape-tag{display:inline-block;padding:.2rem .75rem;border:1px solid var(--selva-linea);border-radius:var(--radio-pill);background:var(--blanco);color:var(--selva-oscuro);font-size:.8125rem;font-weight:500}
+.escape-card h3{margin:.55rem 0 .25rem}
+.escape-temas{color:var(--tinta-suave);font-size:.9375rem}
+.escape-btn{display:inline-flex;align-items:center;gap:.55rem;margin-top:.85rem;padding:.6rem 1.15rem;border-radius:var(--radio-pill);background:var(--selva);color:var(--blanco);font-weight:500;text-decoration:none;touch-action:manipulation;transition:transform var(--dur-press) var(--ease-out),filter var(--dur-hover) ease}
+.escape-btn .flecha{display:inline-block;transition:transform var(--dur-hover) var(--ease-out)}
+.escape-btn:active{transform:scale(.97)}
+@media(hover:hover) and (pointer:fine){nav a.nav-escape:hover{background:var(--selva);color:var(--blanco)}.escape-btn:hover{filter:brightness(1.1)}.escape-btn:hover .flecha{transform:translateX(3px)}}
+@media(max-width:600px){.escape-card{grid-template-columns:1fr;padding:1rem}}
+@media(prefers-reduced-motion:reduce){.escape-btn,.escape-btn .flecha{transition:none}.escape-btn:active{transform:none}}
+</style>
+</head>
+<body>
+<header>
+<p class="etiqueta">Guía interactiva · 4.º semestre</p>
+<h1>Cálculo Diferencial</h1>
+<p>Guía paso a paso de relaciones trigonométricas, identidades trigonométricas y logaritmos, con ejemplos resueltos, diagramas y minijuegos de práctica. Aprende primero el procedimiento y después comprueba lo que sabes.</p>
+</header>
+<nav aria-label="Secciones de la guía">
+<a href="#inicio">Inicio</a><a href="#trig">Relaciones trigonométricas</a><a href="#ident">Identidades</a><a href="#logs">Logaritmos</a><a href="#juegos">Minijuegos</a><a class="nav-escape" href="#escape">Escape room</a>
+</nav>
+<main>
+<section class="intro" id="inicio">
+<h2>Cómo usar esta guía</h2>
+<ol><li>Lee la explicación y observa el dibujo.</li><li>Revisa los cinco ejemplos de cada tema: no avances hasta entender de dónde sale cada número.</li><li>Resuelve los minijuegos sin mirar las respuestas.</li><li>Si fallas, vuelve al ejemplo relacionado y revisa el paso donde cambió el procedimiento.</li></ol>
+<div class="tip"><b>Convención:</b> en los ejercicios de triángulos rectángulos, la hipotenusa es el lado más largo y está frente al ángulo de 90°. Los catetos forman el ángulo recto.</div>
+</section>
+
+<section class="topic" id="trig">
+<h2>1. Relaciones y funciones trigonométricas</h2>
+<p>Las razones trigonométricas relacionan un ángulo agudo de un triángulo rectángulo con las longitudes de sus lados. Para elegir la razón correcta, primero identifica el ángulo que estás usando.</p>
+<svg class="diagram" viewBox="0 0 500 285" role="img" aria-label="Triángulo rectángulo con cateto opuesto, adyacente e hipotenusa">
+<path class="fig-tri" d="M85 225 L390 225 L390 55 Z"/><path class="fig-recto" d="M370 225 L370 205 L390 205"/>
+<path class="fig-angulo" d="M130 225 A45 45 0 0 0 126 200"/>
+<text class="fig-acento" x="103" y="211" font-size="17">θ</text><text x="205" y="250" font-size="17">Cateto adyacente</text><text x="398" y="142" font-size="17">Cateto</text><text x="398" y="162" font-size="17">opuesto</text><text x="205" y="125" font-size="17" transform="rotate(-29 205 125)">Hipotenusa</text><text x="374" y="245" font-size="14">90°</text>
+</svg>
+<div class="formula">sen(θ) = <span class="frac"><span class="num">cateto opuesto</span><span class="den">hipotenusa</span></span></div><div class="formula">cos(θ) = <span class="frac"><span class="num">cateto adyacente</span><span class="den">hipotenusa</span></span></div><div class="formula">tan(θ) = <span class="frac"><span class="num">cateto opuesto</span><span class="den">cateto adyacente</span></span></div>
+<p>Las funciones recíprocas son: cosecante = <span class="frac"><span class="num">1</span><span class="den">sen</span></span>, secante = <span class="frac"><span class="num">1</span><span class="den">cos</span></span> y cotangente = <span class="frac"><span class="num">1</span><span class="den">tan</span></span>.</p>
+<h3>Cómo decidir qué razón usar</h3>
+<ol><li>Marca el ángulo de referencia θ.</li><li>Ubica la hipotenusa: está frente al ángulo recto.</li><li>Respecto a θ, el lado que queda enfrente es el opuesto; el que toca a θ y no es hipotenusa es el adyacente.</li><li>Compara los lados que conoces y el que buscas. Elige sen, cos o tan según la fórmula.</li></ol>
+<h3>Cinco ejemplos resueltos</h3>
+<div class="example"><h4>Ejemplo 1. Calcular el seno</h4><p>Un triángulo tiene cateto opuesto de 3 cm e hipotenusa de 5 cm. Calcula sen(θ).</p><div class="step">1. La palabra “opuesto” nos indica que usamos el lado que está frente a θ. La hipotenusa es el lado más largo.</div><div class="step">2. Usamos seno porque relaciona opuesto e hipotenusa: sen(θ) = <span class="frac"><span class="num">opuesto</span><span class="den">hipotenusa</span></span>.</div><div class="step">3. Sustituimos los datos: sen(θ) = <span class="frac"><span class="num">3</span><span class="den">5</span></span>.</div><div class="step">4. Dividimos 3 entre 5: <b>sen(θ) = 0.6</b>.</div></div>
+<div class="example"><h4>Ejemplo 2. Calcular el coseno</h4><p>El cateto adyacente mide 4 cm y la hipotenusa 5 cm.</p><div class="step">1. Se conocen adyacente e hipotenusa, por eso corresponde coseno.</div><div class="step">2. cos(θ) = <span class="frac"><span class="num">adyacente</span><span class="den">hipotenusa</span></span>.</div><div class="step">3. Sustituimos: cos(θ) = <span class="frac"><span class="num">4</span><span class="den">5</span></span>.</div><div class="step">4. Dividimos: <b>cos(θ) = 0.8</b>.</div></div>
+<div class="example"><h4>Ejemplo 3. Calcular la tangente</h4><p>El cateto opuesto mide 6 cm y el adyacente 8 cm.</p><div class="step">1. Tangente relaciona los dos catetos, no utiliza la hipotenusa.</div><div class="step">2. tan(θ) = <span class="frac"><span class="num">opuesto</span><span class="den">adyacente</span></span>.</div><div class="step">3. Sustituimos: tan(θ) = <span class="frac"><span class="num">6</span><span class="den">8</span></span>.</div><div class="step">4. Simplificamos dividiendo ambos números entre 2: <span class="frac"><span class="num">6</span><span class="den">8</span></span> = <span class="frac"><span class="num">3</span><span class="den">4</span></span> = <b>0.75</b>.</div></div>
+<div class="example"><h4>Ejemplo 4. Encontrar un ángulo con seno</h4><p>Si sen(θ) = 0.5, encuentra θ (ángulo agudo).</p><div class="step">1. Ya conocemos el valor del seno; necesitamos recuperar el ángulo.</div><div class="step">2. Usamos la función inversa: θ = sen⁻¹(0.5).</div><div class="step">3. En la calculadora, selecciona grados (DEG) y calcula arcsen(0.5).</div><div class="step">4. <b>θ = 30°</b>, porque el seno de 30° es 0.5.</div></div>
+<div class="example"><h4>Ejemplo 5. Encontrar un lado con tangente</h4><p>Un ángulo mide 45° y el cateto adyacente 7 cm. Calcula el opuesto.</p><div class="step">1. Buscamos opuesto y conocemos adyacente; usamos tangente.</div><div class="step">2. tan(45°) = <span class="frac"><span class="num">opuesto</span><span class="den">7</span></span>.</div><div class="step">3. Como tan(45°) = 1, queda 1 = <span class="frac"><span class="num">opuesto</span><span class="den">7</span></span>.</div><div class="step">4. Multiplicamos ambos lados por 7: opuesto = 7 × 1 = <b>7 cm</b>.</div></div>
+<div class="note"><b>Importante:</b> para ángulos, revisa que tu calculadora esté en DEG si trabajas en grados. Si está en RAD, dará otro resultado.</div>
+</section>
+
+<section class="topic" id="ident">
+<h2>2. Identidades trigonométricas</h2>
+<p>Una identidad trigonométrica es una igualdad verdadera para todos los ángulos donde las expresiones están definidas. No es una ecuación que solo funciona para un ángulo específico.</p>
+<h3>Identidades fundamentales</h3>
+<div class="formula">sen²(x) + cos²(x) = 1</div><div class="formula">tan(x) = <span class="frac"><span class="num">sen(x)</span><span class="den">cos(x)</span></span></div><div class="formula">1 + tan²(x) = sec²(x)</div><div class="formula">1 + cot²(x) = csc²(x)</div>
+<p>Recuerda que sen²(x) significa [sen(x)]²: primero calculas el seno y después elevas ese resultado al cuadrado.</p>
+<h3>Cinco ejemplos resueltos</h3>
+<div class="example"><h4>Ejemplo 1. Hallar cos(x) si sen(x) = <span class="frac"><span class="num">3</span><span class="den">5</span></span> y x es agudo</h4><div class="step">1. Partimos de sen²(x) + cos²(x) = 1.</div><div class="step">2. Sustituimos sen(x) = <span class="frac"><span class="num">3</span><span class="den">5</span></span>: (<span class="frac"><span class="num">3</span><span class="den">5</span></span>)² + cos²(x) = 1.</div><div class="step">3. Elevamos la fracción: <span class="frac"><span class="num">9</span><span class="den">25</span></span> + cos²(x) = 1.</div><div class="step">4. Restamos <span class="frac"><span class="num">9</span><span class="den">25</span></span>: cos²(x) = 1 − <span class="frac"><span class="num">9</span><span class="den">25</span></span> = <span class="frac"><span class="num">16</span><span class="den">25</span></span>.</div><div class="step">5. Raíz cuadrada: cos(x) = ±4/5. Como x es agudo, el coseno es positivo: <b>4/5</b>.</div></div>
+<div class="example"><h4>Ejemplo 2. Simplificar <span class="frac"><span class="num">sen(x)</span><span class="den">cos(x)</span></span></h4><div class="step">1. Reconocemos la identidad tan(x) = <span class="frac"><span class="num">sen(x)</span><span class="den">cos(x)</span></span>.</div><div class="step">2. La expresión dada tiene exactamente ese cociente.</div><div class="step">3. Por lo tanto, se reemplaza el cociente por <b>tan(x)</b>, siempre que cos(x) ≠ 0.</div></div>
+<div class="example"><h4>Ejemplo 3. Calcular sec(x) si tan(x) = <span class="frac"><span class="num">3</span><span class="den">4</span></span></h4><div class="step">1. Usamos 1 + tan²(x) = sec²(x).</div><div class="step">2. Sustituimos: 1 + (<span class="frac"><span class="num">3</span><span class="den">4</span></span>)² = sec²(x).</div><div class="step">3. 1 + <span class="frac"><span class="num">9</span><span class="den">16</span></span> = <span class="frac"><span class="num">16</span><span class="den">16</span></span> + <span class="frac"><span class="num">9</span><span class="den">16</span></span> = <span class="frac"><span class="num">25</span><span class="den">16</span></span>.</div><div class="step">4. Sec(x) = ±√(<span class="frac"><span class="num">25</span><span class="den">16</span></span>) = ±<span class="frac"><span class="num">5</span><span class="den">4</span></span>. Si x es agudo, <b>sec(x) = <span class="frac"><span class="num">5</span><span class="den">4</span></span></b>.</div></div>
+<div class="example"><h4>Ejemplo 4. Simplificar 1 − sen²(x)</h4><div class="step">1. Partimos de sen²(x) + cos²(x) = 1.</div><div class="step">2. Restamos sen²(x) a ambos lados: cos²(x) = 1 − sen²(x).</div><div class="step">3. La expresión se convierte en <b>cos²(x)</b>.</div></div>
+<div class="example"><h4>Ejemplo 5. Calcular csc(x) si cot(x) = 2</h4><div class="step">1. Usamos 1 + cot²(x) = csc²(x).</div><div class="step">2. Sustituimos: 1 + 2² = csc²(x).</div><div class="step">3. 1 + 4 = 5, entonces csc²(x) = 5.</div><div class="step">4. Sacamos raíz: csc(x) = ±√5. Para un ángulo agudo, <b>csc(x) = √5</b>.</div></div>
+<div class="note"><b>Ojo con el signo:</b> al sacar raíz de una expresión al cuadrado aparecen ±. El cuadrante del ángulo determina cuál signo corresponde.</div>
+</section>
+
+<section class="topic" id="logs">
+<h2>3. Logaritmos</h2>
+<p>Un logaritmo responde a esta pregunta: ¿a qué exponente debo elevar la base para obtener un número? La forma logarítmica y la exponencial son equivalentes.</p>
+<div class="formula">log<sub>b</sub>(N) = x  ⇔  b<sup>x</sup> = N</div>
+<p>Condiciones: la base debe ser positiva y distinta de 1; el argumento N debe ser positivo.</p>
+<h3>Propiedades principales</h3><div class="formula">log<sub>b</sub>(MN) = log<sub>b</sub>(M) + log<sub>b</sub>(N)</div><div class="formula">log<sub>b</sub>(<span class="frac"><span class="num">M</span><span class="den">N</span></span>) = log<sub>b</sub>(M) − log<sub>b</sub>(N)</div><div class="formula">log<sub>b</sub>(M<sup>p</sup>) = p · log<sub>b</sub>(M)</div><div class="formula">log<sub>b</sub>(1) = 0; &nbsp; log<sub>b</sub>(b) = 1</div>
+<h3>Cinco ejemplos resueltos</h3>
+<div class="example"><h4>Ejemplo 1. Calcular log₂(8)</h4><div class="step">1. Preguntamos: ¿2 elevado a qué número da 8?</div><div class="step">2. Probamos potencias: 2¹ = 2; 2² = 4; 2³ = 8.</div><div class="step">3. El exponente que produce 8 es 3.</div><div class="step">4. <b>log₂(8) = 3</b>.</div></div>
+<div class="example"><h4>Ejemplo 2. Calcular log₁₀(1000)</h4><div class="step">1. Buscamos x en 10ˣ = 1000.</div><div class="step">2. Sabemos que 10 × 10 × 10 = 1000, es decir, 10³ = 1000.</div><div class="step">3. El exponente es 3, por lo tanto <b>log₁₀(1000) = 3</b>.</div></div>
+<div class="example"><h4>Ejemplo 3. Resolver log₃(x) = 4</h4><div class="step">1. Convertimos a forma exponencial: 3⁴ = x.</div><div class="step">2. Calculamos 3 × 3 × 3 × 3 = 81.</div><div class="step">3. <b>x = 81</b>.</div></div>
+<div class="example"><h4>Ejemplo 4. Desarrollar log₂(8 × 4)</h4><div class="step">1. Aplicamos la propiedad del producto: log₂(8 × 4) = log₂(8) + log₂(4).</div><div class="step">2. log₂(8) = 3 porque 2³ = 8.</div><div class="step">3. log₂(4) = 2 porque 2² = 4.</div><div class="step">4. Sumamos: 3 + 2 = <b>5</b>. Comprobación: 8 × 4 = 32 y 2⁵ = 32.</div></div>
+<div class="example"><h4>Ejemplo 5. Desarrollar log₅(<span class="frac"><span class="num">25</span><span class="den">5</span></span>)</h4><div class="step">1. Aplicamos la propiedad del cociente: log₅(<span class="frac"><span class="num">25</span><span class="den">5</span></span>) = log₅(25) − log₅(5).</div><div class="step">2. log₅(25) = 2 porque 5² = 25.</div><div class="step">3. log₅(5) = 1 porque 5¹ = 5.</div><div class="step">4. Restamos: 2 − 1 = <b>1</b>. Comprobación: <span class="frac"><span class="num">25</span><span class="den">5</span></span> = 5 y log₅(5) = 1.</div></div>
+</section>
+
+<section class="game" id="juegos">
+<h2>Minijuegos matemáticos</h2>
+<p>¡Ahora te toca! Cada juego tiene retroalimentación para que sepas si acertaste y puedas corregir.</p>
+<div class="card">
+<h3>Juego 1. Reto relámpago</h3><p>Responde las preguntas y pulsa “Revisar”.</p>
+<div id="quiz"></div><button onclick="checkQuiz()">Revisar respuestas</button> <span class="score" id="quizScore" aria-live="polite"></span>
+</div>
+<div class="card" style="margin-top:16px">
+<h3>Juego 2. Memorama de matemáticas</h3><p>Encuentra las parejas: cada concepto debe emparejarse con su resultado o definición. Toca dos tarjetas para voltearlas.</p>
+<div class="score" id="memoryStatus" aria-live="polite">Parejas: 0 de 5 | Intentos: 0</div><div class="memory" id="memory"></div><p><button class="secondary" onclick="startMemory()">Reiniciar memorama</button></p>
+</div>
+<div class="card" style="margin-top:16px">
+<h3>Juego 3. Desbloquea la caja</h3><p>Resuelve los dos candados. Cada respuesta correcta desbloquea el siguiente.</p>
+<div id="locks"></div><div class="score" id="lockStatus" aria-live="polite">Candados abiertos: 0 de 2</div>
+</div>
+<div class="card" style="margin-top:16px">
+<h3>Juego 4. ¿Qué fórmula necesito?</h3><p>Elige la fórmula adecuada para cada situación.</p>
+<div id="formulaGame"></div><button onclick="checkFormula()">Comprobar</button> <span id="formulaScore" class="score" aria-live="polite"></span>
+</div>
+</section>
+
+<!-- Escape room de la materia: HTML independiente en escape-rooms/ (se abre en este mismo marco). -->
+<section class="game escape" id="escape">
+<h2>Escape room</h2>
+<p>Pon a prueba lo que sabes de derivadas. Resuelve cada reto en tu cuaderno: cada uno te entrega un dígito para abrir el candado maestro.</p>
+<div class="escape-card">
+<span class="escape-hoja" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 19.5C4.5 10.6 10 4.5 19.5 4.5c0 9.4-5.6 15-15 15Z" fill="#f3e9cf"/><path d="M4.5 19.5 14 10" stroke="#4f7a3a" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg></span>
+<div>
+<span class="escape-tag">Escape room · 3 retos</span>
+<h3>Laboratorio Verde</h3>
+<p>Una alarma ambiental bloqueó el laboratorio de la reserva. Para apagarla tienes que usar derivadas para aprovechar al máximo los recursos y dañar lo menos posible a la naturaleza.</p>
+<p class="escape-temas">Optimización de área · Minimización de material · Costo e impacto</p>
+<a class="escape-btn" href="escape-rooms/EscapeRoom_Calculo_Diferencial.html">Entrar al escape room <span class="flecha" aria-hidden="true">→</span></a>
+</div>
+</div>
+</section>
+<div class="footer">Guía de estudio • Cálculo Diferencial • 4.º semestre • Practica con calma y muestra tus procedimientos.</div>
+</main>
+<script>
+/* Minijuegos de guia.html sin cambios en preguntas, respuestas ni mecánica. Solo quedan las preguntas de los
+   temas de esta guía (trigonometría, identidades y logaritmos) y los contadores usan cuántas hay en vez de un número fijo. */
+const frac=(a,b)=>`<span class="frac"><span class="num">${a}</span><span class="den">${b}</span></span>`;
+const quizData=[
+ {q:`En un triángulo rectángulo, ¿qué razón es <span class="frac"><span class="num">opuesto</span><span class="den">hipotenusa</span></span>?`,o:["Seno","Coseno","Tangente"],a:0,e:"El seno relaciona el cateto opuesto con la hipotenusa."},
+ {q:"¿Cuál identidad es fundamental?",o:["sen²x + cos²x = 1","sen x + cos x = 1","tan²x − sec²x = 1"],a:0,e:"La identidad pitagórica básica es sen²x + cos²x = 1."},
+ {q:"¿Cuánto vale log₂(16)?",o:["3","4","8"],a:1,e:"2⁴ = 16, así que el logaritmo vale 4."},
+ {q:`Si cos(θ) = <span class="frac"><span class="num">adyacente</span><span class="den">hipotenusa</span></span>, ¿qué lado falta en esa razón?`,o:["Opuesto","Adyacente","Hipotenusa"],a:0,e:"El coseno usa adyacente e hipotenusa; el lado que no aparece es el opuesto."}
+];
+function buildQuiz(){const el=document.getElementById('quiz');el.innerHTML=quizData.map((q,i)=>`<div class="question"><b>${i+1}. ${q.q}</b><br>${q.o.map((x,j)=>`<label style="display:block"><input type="radio" name="q${i}" value="${j}"> ${x}</label>`).join('')}<div id="qf${i}"></div></div>`).join('')}
+function checkQuiz(){let n=0;quizData.forEach((q,i)=>{let v=document.querySelector(`input[name=q${i}]:checked`);let f=document.getElementById('qf'+i);if(v&&+v.value===q.a){n++;f.className='feedback ok';f.textContent='¡Correcto! '+q.e}else{f.className='feedback bad';f.textContent='Revisa: '+q.e}});document.getElementById('quizScore').textContent=`Resultado: ${n}/${quizData.length}`}
+const pairs=[["sen(θ)",`<span class="frac"><span class="num">opuesto</span><span class="den">hipotenusa</span></span>`],["cos(θ)",`<span class="frac"><span class="num">adyacente</span><span class="den">hipotenusa</span></span>`],["tan(θ)",`<span class="frac"><span class="num">opuesto</span><span class="den">adyacente</span></span>`],["log₂(8)","3"],["sen²x + cos²x","1"]];
+let deck=[],first=null,lock=false,matches=0,tries=0;
+/* En guia.html el aviso "¡Memorama completado!" se borraba en la misma jugada; aquí se conserva. */
+function memoryText(){return `Parejas: ${matches} de ${pairs.length} | Intentos: ${tries}`+(matches===pairs.length?" — ¡Memorama completado!":"")}
+function startMemory(){deck=pairs.flatMap((p,i)=>[{id:i,text:p[0]},{id:i,text:p[1]}]).sort(()=>Math.random()-.5);first=null;lock=false;matches=0;tries=0;renderMemory()}
+function renderMemory(){document.getElementById('memoryStatus').textContent=memoryText();document.getElementById('memory').innerHTML=deck.map((c,i)=>`<button class="tile" id="tile${i}" onclick="flip(${i})">?</button>`).join('')}
+function flip(i){if(lock||deck[i].done||document.getElementById('tile'+i).classList.contains('revealed'))return;let el=document.getElementById('tile'+i);el.innerHTML=deck[i].text;el.classList.add('revealed');if(first===null){first=i;return}tries++;let j=first;first=null;if(deck[i].id===deck[j].id){deck[i].done=deck[j].done=true;document.getElementById('tile'+i).classList.add('matched');document.getElementById('tile'+j).classList.add('matched');matches++}else{lock=true;setTimeout(()=>{[i,j].forEach(k=>{let x=document.getElementById('tile'+k);x.textContent='?';x.classList.remove('revealed')});lock=false},850)}document.getElementById('memoryStatus').textContent=memoryText()}
+const locks=[{q:"¿Cuánto vale log₃(27)?",a:"3",hint:"3³ = 27."},{q:"Si sen(x)=5/13 y x es agudo, ¿cuánto vale cos(x)? Escribe la fracción.",a:"12/13",hint:"cos²x = 1 − 25/169 = 144/169; raíz = 12/13."}];let unlocked=0;
+function buildLocks(){unlocked=0;renderLocks()}
+/* En guia.html, al abrir un candado se volvían a dibujar todos y se borraban su respuesta y "¡Candado abierto!"; aquí los abiertos los conservan. */
+function renderLocks(){document.getElementById('locks').innerHTML=locks.map((l,i)=>`<div class="question"><b>Candado ${i+1}: ${l.q}</b><br><input id="lock${i}" name="lock${i}" aria-label="Respuesta del candado ${i+1}" autocomplete="off" spellcheck="false" ${i>unlocked?'disabled':''} ${i<unlocked?`value="${l.a}"`:''} placeholder="Tu respuesta…"><button onclick="tryLock(${i})" ${i>unlocked?'disabled':''}>Abrir</button><div id="lockf${i}"${i<unlocked?' class="feedback ok"':''}>${i<unlocked?'¡Candado abierto!':''}</div></div>`).join('');document.getElementById('lockStatus').textContent=`Candados abiertos: ${unlocked} de ${locks.length}`}
+function tryLock(i){let v=document.getElementById('lock'+i).value.trim().replace(/\s/g,'').replace(',','.');let a=locks[i].a;if(v===a){document.getElementById('lockf'+i).className='feedback ok';document.getElementById('lockf'+i).textContent='¡Candado abierto!';if(i===unlocked)unlocked++;renderLocks()}else{document.getElementById('lockf'+i).className='feedback bad';document.getElementById('lockf'+i).innerHTML='Todavía no. Pista: '+locks[i].hint}}
+const formulaQs=[{q:"Conoces el cateto opuesto y la hipotenusa. ¿Qué razón usas?",o:[`sen = <span class="frac"><span class="num">opuesto</span><span class="den">hipotenusa</span></span>`,`cos = <span class="frac"><span class="num">adyacente</span><span class="den">hipotenusa</span></span>`,`tan = <span class="frac"><span class="num">opuesto</span><span class="den">adyacente</span></span>`],a:0},{q:"Necesitas convertir log₄(64) a una igualdad con potencias.",o:["4 + x = 64","4 × x = 64","4ˣ = 64"],a:2}];
+function buildFormula(){document.getElementById('formulaGame').innerHTML=formulaQs.map((q,i)=>`<div class="question"><b>${i+1}. ${q.q}</b>${q.o.map((o,j)=>`<label style="display:block"><input type="radio" name="f${i}" value="${j}"> ${o}</label>`).join('')}<div id="ff${i}"></div></div>`).join('')}
+function checkFormula(){let n=0;formulaQs.forEach((q,i)=>{let v=document.querySelector(`input[name=f${i}]:checked`),f=document.getElementById('ff'+i);if(v&&+v.value===q.a){n++;f.className='feedback ok';f.textContent='¡Bien elegido!'}else{f.className='feedback bad';f.textContent='Vuelve a revisar qué datos conoces y qué necesitas encontrar.'}});document.getElementById('formulaScore').textContent=`Resultado: ${n}/${formulaQs.length}`}
+buildQuiz();startMemory();buildLocks();buildFormula();
+</script>
+</body></html>

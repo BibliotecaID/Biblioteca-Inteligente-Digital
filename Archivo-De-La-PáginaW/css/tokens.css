@@ -1,0 +1,179 @@
+/* Tokens de diseño: el ÚNICO lugar con valores de color, tipografía, espacio, radios, sombras, iconos y tiempos.
+   El resto del CSS solo usa estas variables. Paleta: negro, blanco y guinda IPN (y sus mezclas). */
+:root {
+  color-scheme: dark;
+
+  /* --- Color ------------------------------------------------------------------------------ */
+  --negro: #0a0a0b;
+  --blanco: #ffffff;
+  /* Guinda IPN: valor inicial del manual de identidad (Pantone 222 C). VERIFICAR contra el logo. */
+  --guinda: #6f1d46;                                                     /* solo fondos con texto blanco */
+  --guinda-claro: color-mix(in oklab, var(--guinda) 50%, var(--blanco)); /* texto y bordes sobre negro */
+
+  /* Derivados sobre oscuro. Texto que se lee: blanco o --tinta-suave; --tinta-tenue solo para rótulos. */
+  --tinta-suave: color-mix(in srgb, var(--blanco) 76%, transparent);
+  --tinta-tenue: color-mix(in srgb, var(--blanco) 60%, transparent);
+  --linea: color-mix(in srgb, var(--blanco) 18%, transparent);           /* filete único sobre oscuro */
+  --linea-fuerte: color-mix(in srgb, var(--blanco) 42%, transparent);    /* filete con cursor encima */
+  --velo-hover: color-mix(in srgb, var(--blanco) 10%, transparent);      /* capa de hover sobre oscuro */
+  --superficie: color-mix(in srgb, var(--blanco) 7%, var(--negro));
+  --material: color-mix(in srgb, var(--negro) 58%, transparent);
+  --material-grueso: color-mix(in srgb, var(--negro) 74%, transparent);
+  --velo-foto-arriba: color-mix(in srgb, var(--negro) 52%, transparent); /* velos para leer texto sobre foto */
+  --velo-foto-abajo: color-mix(in srgb, var(--negro) 84%, transparent);
+  --barra: color-mix(in srgb, var(--blanco) 30%, var(--negro));          /* barra de scroll */
+
+  /* Derivados sobre claro (hoja de información). Un toque de guinda en las superficies: mismo mundo. */
+  --papel: var(--blanco);
+  --papel-tinta: var(--negro);
+  --papel-suave: color-mix(in srgb, var(--negro) 70%, var(--blanco));
+  --papel-linea: color-mix(in srgb, var(--negro) 13%, var(--blanco));
+  --papel-superficie: color-mix(in oklab, var(--guinda) 3%, color-mix(in srgb, var(--negro) 3%, var(--blanco)));
+  --papel-velo-hover: color-mix(in srgb, var(--negro) 8%, transparent);
+
+  /* Foco: blanco sobre oscuro, negro sobre claro. Nunca se anima. */
+  --foco: var(--blanco);
+  --foco-papel: var(--negro);
+  --foco-ancho: 2px;
+  --foco-separacion: 3px;
+
+  /* Sombras: siempre con desplazamiento y difuminado suave. */
+  --sombra-panel: 0 1.5rem 4rem color-mix(in srgb, var(--negro) 55%, transparent);
+  --sombra-punto: 0 0 0 1px color-mix(in srgb, var(--negro) 35%, transparent),
+                  0 0.25rem 1rem color-mix(in srgb, var(--negro) 55%, transparent);
+  --halo-anillo: 0 0 0 1px color-mix(in srgb, var(--negro) 28%, transparent),
+                 inset 0 0 0 1px color-mix(in srgb, var(--negro) 28%, transparent);
+  /* Anillo oscuro bajo el foco blanco: el foco se ve igual sobre una foto clara u oscura. */
+  --halo-foco: 0 0 0 calc(var(--foco-separacion) + var(--foco-ancho) + 2px) color-mix(in srgb, var(--negro) 40%, transparent);
+
+  /* --- Tipografía ----------------------------------------------------------------------------- */
+  /* Una familia (Manrope). Mayúscula inicial en todo; peso 500 en títulos con tracking cerrado. */
+  --fuente: 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  --fuente-titulos: var(--fuente);
+  --fuente-texto: var(--fuente);
+  --fuente-mono: ui-monospace, Consolas, 'Courier New', monospace;   /* solo el panel de depuración */
+
+  --t-mega: min(21vw, 44dvh);   /* rótulo gigante de la portada; js/ui/intro.js lo ajusta al ancho real */
+  --t-display: clamp(2.5rem, 4.4vw, 4.5rem);
+  --t-h2: clamp(2rem, 3.2vw, 3rem);
+  --t-h3: clamp(1.375rem, 1.9vw, 1.75rem);
+  --t-lead: 1.25rem;
+  --t-body: 1.0625rem;
+  --t-small: 0.9375rem;
+  --t-label: 0.8125rem;         /* el mínimo de la página: 13 px */
+
+  --peso-texto: 400;
+  --peso-medio: 500;            /* títulos, etiquetas y botones */
+  --peso-marca: 600;            /* solo el rótulo gigante "CECyT 17" */
+
+  --interlineado-display: 0.98;
+  --interlineado-titulo: 1.1;
+  --interlineado-texto: 1.6;
+  --interlineado-ui: 1.2;
+
+  --tracking-mega: -0.05em;
+  --tracking-display: -0.04em;
+  --tracking-titulo: -0.025em;
+  --tracking-ui: -0.005em;
+
+  --medida: 65ch;               /* ancho máximo de un párrafo */
+
+  /* --- Espacio (escala de 4 px) ------------------------------------------------------------------ */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4rem;
+  --s-9: 6rem;
+  --s-10: 8rem;
+  --margen: clamp(1.25rem, 3vw, 3rem);
+  --hueco: clamp(0.75rem, 1.2vw, 1rem);   /* separación entre tiras y entre tarjetas */
+  --header-h: 5rem;
+
+  /* --- Forma ----------------------------------------------------------------------------------- */
+  --radio-xl: 2rem;      /* hoja, panel, bandas, tiras de la intro */
+  --radio-l: 1.5rem;     /* tarjetas */
+  --radio-m: 1rem;       /* fichas de logo y tarjetas pequeñas */
+  --radio-s: 0.5rem;     /* depuración */
+  --radio-pill: 999px;
+  --control-h: 3rem;     /* alto de botones y del menú */
+  --control-icono: 2.75rem;   /* botones de solo icono (X) */
+  --circulo: 2rem;       /* círculo con flecha dentro de un botón */
+  --circulo-l: 2.25rem;  /* círculo con flecha en tarjetas */
+  --blur: blur(20px) saturate(160%);
+
+  /* --- Iconos (SVG en línea como máscara: toman el color del texto; sin archivos externos) ------------ */
+  --ico-flecha: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M8.5 7H17v8.5'/%3E%3C/svg%3E");
+  --ico-flecha-der: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12h15M13 5.5l6.5 6.5-6.5 6.5'/%3E%3C/svg%3E");
+  --ico-libro: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 4h5.5a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2.5zM21.5 4H16a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h6.5z'/%3E%3C/svg%3E");
+  --ico-x: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6.5 6.5l11 11M17.5 6.5l-11 11'/%3E%3C/svg%3E");
+
+  /* --- Movimiento ------------------------------------------------------------------------------------ */
+  /* Curvas (Emil Kowalski): nada de ease-in en interfaz; ninguna rebota. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);       /* entradas, salidas y respuesta a la mano */
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);   /* algo que se transforma en pantalla */
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);    /* paneles y recuadros que se asientan */
+
+  /* Duraciones: la salida siempre más corta que la entrada. */
+  --dur-press: 120ms;      /* respuesta al pulsar */
+  --dur-hover: 150ms;      /* cambio al pasar el cursor */
+  --dur-pop: 160ms;        /* etiquetas y popovers */
+  --dur-pop-out: 120ms;
+  --dur-ui: 240ms;         /* piezas que aparecen sobre el recorrido */
+  --dur-ui-out: 180ms;
+  --dur-panel: 460ms;      /* panel de edificio */
+  --dur-panel-out: 300ms;
+  --dur-entrada: 560ms;    /* contenido que entra en escena */
+  --dur-rotulo: 1000ms;    /* entrada única del rótulo de portada */
+  --dur-imagen: 600ms;     /* foto que se acerca dentro de su marco */
+  --dur-imagen-out: 400ms;
+  --escalon: 50ms;         /* retraso entre hermanos de un mismo grupo */
+  --dur-pista: 1.6s;       /* un ciclo del icono "Desliza para explorar" (3 ciclos y reposa) */
+  --dur-pulso: 2.4s;       /* un pulso de los puntos (2 pulsos y reposan) */
+  --press-escala: 0.97;
+  --press-escala-tarjeta: 0.985;
+  --hover-elevar: 2px;     /* una tarjeta enlazada sube esto con el cursor */
+  --hover-flecha: 2px;     /* una flecha avanza esto hacia donde lleva */
+
+  --intro-ms: 900ms;  /* lo fija js/main.js desde config.INTRO_ANIM_MS */
+  --crossfade: 150ms;  /* lo fija js/main.js desde config.CROSSFADE_MS */
+  --scroll-length: 600; /* lo fija js/main.js desde config.SCROLL_LENGTH_VH (en dvh) */
+
+
+  /* --- Capas ------------------------------------------------------------------------------------------------ */
+  --z-recorrido: 1;
+  --z-hoja: 2;
+  --z-panel: 30;
+  --z-cerrar: 35;
+  --z-intro: 40;
+  --z-header: 50;
+  --z-modulo: 55;   /* módulo de materia a pantalla completa (laboratorio): tapa el encabezado */
+  --z-aviso: 60;
+
+  /* --- Breakpoints declarados (la versión móvil NO está implementada) ---------------------------------------
+     móvil < 640px · tableta < 768px · escritorio ≥ 1024px. Las media queries no aceptan var():
+     usar estos mismos valores al implementarlas. */
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --material: var(--negro);
+    --material-grueso: var(--negro);
+    --blur: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --linea: color-mix(in srgb, var(--blanco) 60%, transparent);
+    --tinta-suave: var(--blanco);
+    --tinta-tenue: var(--blanco);
+    --material: var(--negro);
+    --material-grueso: var(--negro);
+    --papel-suave: var(--negro);
+    --papel-linea: color-mix(in srgb, var(--negro) 45%, var(--blanco));
+  }
+}

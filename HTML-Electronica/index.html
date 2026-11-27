@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Laboratorio de electrónica · Biblioteca Inteligente Digital</title>
+  <meta name="description" content="Laboratorio de electrónica virtual: arma circuitos con Arduino, ESP32 y cientos de componentes, y aprende con lecciones guiadas.">
+  <meta name="theme-color" content="#0a0a0b">
+  <!-- Fuente opcional: sin internet se usa la fuente del sistema -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/lab-tokens.css">
+  <link rel="stylesheet" href="css/lab.css">
+  <style>html, body { margin: 0; background: #0a0a0b; }</style>
+</head>
+<body>
+<!--
+  Laboratorio de Electrónica Virtual · Biblioteca Inteligente Digital (CECyT 17)
+  Para incrustarlo en otra página: copiar el bloque <div class="lab" id="lab-app">…</div>, los dos CSS y
+  los <script> en el mismo orden, y llamar BID.lab.iniciar(elemento). Ver README.md.
+-->
+<div class="lab" id="lab-app" data-hoja="">
+
+  <!-- Iconos (SVG propio, trazo 1.7) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="lab-i-simular" viewBox="0 0 24 24"><path d="M7 5v14l11-7z"/></symbol>
+    <symbol id="lab-i-detener" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5"/></symbol>
+    <symbol id="lab-i-deshacer" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></symbol>
+    <symbol id="lab-i-rehacer" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></symbol>
+    <symbol id="lab-i-rotar" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></symbol>
+    <symbol id="lab-i-duplicar" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="lab-i-borrar" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M6 7l1 13h10l1-13"/><path d="M9 7V4h6v3"/></symbol>
+    <symbol id="lab-i-archivo" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></symbol>
+    <symbol id="lab-i-nuevo" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="lab-i-abrir" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="lab-i-guardar" viewBox="0 0 24 24"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></symbol>
+    <symbol id="lab-i-imagen" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></symbol>
+    <symbol id="lab-i-sonido" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></symbol>
+    <symbol id="lab-i-mudo" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="m17 9 5 6M22 9l-5 6"/></symbol>
+    <symbol id="lab-i-ayuda" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7"/><path d="M12 17h.01"/></symbol>
+    <symbol id="lab-i-buscar" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="lab-i-cerrar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="lab-i-flecha" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="lab-i-atras" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+    <symbol id="lab-i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="lab-i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="lab-i-error" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></symbol>
+    <symbol id="lab-i-advertencia" viewBox="0 0 24 24"><path d="M12 4 2.8 19.5h18.4z"/><path d="M12 10v4"/><path d="M12 17h.01"/></symbol>
+    <symbol id="lab-i-sugerencia" viewBox="0 0 24 24"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol>
+    <symbol id="lab-i-mas" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M11 8v6M8 11h6"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="lab-i-menos" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M8 11h6"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="lab-i-ajustar" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+    <symbol id="lab-i-serial" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M12 15h5"/></symbol>
+    <symbol id="lab-i-libro" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/><path d="M8 7h6"/></symbol>
+    <symbol id="lab-i-caja" viewBox="0 0 24 24"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></symbol>
+    <symbol id="lab-i-circuito" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></symbol>
+    <symbol id="lab-i-ajustes" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></symbol>
+    <symbol id="lab-i-copiar" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V6a2 2 0 0 1 2-2h10"/></symbol>
+    <symbol id="lab-i-cable" viewBox="0 0 24 24"><path d="M4 18c4 0 4-12 8-12s4 12 8 12"/><circle cx="4" cy="18" r="1.5"/><circle cx="20" cy="18" r="1.5"/></symbol>
+    <symbol id="lab-i-codigo" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></symbol>
+    <symbol id="lab-i-enviar" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  </svg>
+
+  <!-- ===================================== BARRA SUPERIOR ===================================== -->
+  <header class="lab-barra">
+    <div class="lab-marca">
+      <span class="lab-marca-logo"><svg class="lab-icono"><use href="#lab-i-circuito"/></svg></span>
+      <div><strong role="heading" aria-level="1" data-t="ui.titulo">Laboratorio de electrónica</strong><span data-t="ui.subtitulo">Biblioteca Inteligente Digital</span></div>
+    </div>
+    <div class="lab-modos" role="tablist" aria-label="Modo">
+      <button type="button" role="tab" data-modo="practica" aria-selected="true" data-t="ui.practica">Práctica</button>
+      <button type="button" role="tab" data-modo="aprender" aria-selected="false" data-t="ui.aprender">Aprender</button>
+    </div>
+
+    <div class="lab-herramientas">
+      <button type="button" class="lab-btn lab-btn-icono lab-ocultable-movil" data-accion="deshacer" data-t-titulo="ui.deshacer"><svg class="lab-icono"><use href="#lab-i-deshacer"/></svg></button>
+      <button type="button" class="lab-btn lab-btn-icono lab-ocultable-movil" data-accion="rehacer" data-t-titulo="ui.rehacer"><svg class="lab-icono"><use href="#lab-i-rehacer"/></svg></button>
+      <span class="lab-separador lab-ocultable-movil"></span>
+      <button type="button" class="lab-btn lab-btn-icono" data-accion="rotar" data-requiere="pieza" data-t-titulo="ui.rotar"><svg class="lab-icono"><use href="#lab-i-rotar"/></svg></button>
+      <button type="button" class="lab-btn lab-btn-icono lab-ocultable-movil" data-accion="duplicar" data-requiere="seleccion" data-t-titulo="ui.duplicar"><svg class="lab-icono"><use href="#lab-i-duplicar"/></svg></button>
+      <button type="button" class="lab-btn lab-btn-icono" data-accion="borrar" data-requiere="seleccion" data-t-titulo="ui.borrar"><svg class="lab-icono"><use href="#lab-i-borrar"/></svg></button>
+      <span class="lab-separador"></span>
+      <div class="lab-menu">
+        <button type="button" class="lab-btn lab-btn-icono" data-menu="colores" aria-haspopup="true" aria-expanded="false" data-t-titulo="ui.colorCable"><span class="lab-muestra"></span></button>
+        <div class="lab-menu-lista lab-colores" data-lista="colores" hidden></div>
+      </div>
+      <div class="lab-menu">
+        <button type="button" class="lab-btn" data-menu="archivo" aria-haspopup="true" aria-expanded="false"><svg class="lab-icono"><use href="#lab-i-archivo"/></svg><span class="lab-btn-texto" data-t="ui.archivo">Archivo</span></button>
+        <div class="lab-menu-lista" data-lista="archivo" hidden>
+          <button type="button" data-accion="nuevo"><svg class="lab-icono"><use href="#lab-i-nuevo"/></svg><span data-t="ui.nuevo">Circuito nuevo</span></button>
+          <button type="button" data-accion="abrir"><svg class="lab-icono"><use href="#lab-i-abrir"/></svg><span data-t="ui.abrir">Abrir proyecto (JSON)…</span></button>
+          <button type="button" data-accion="guardar"><svg class="lab-icono"><use href="#lab-i-guardar"/></svg><span data-t="ui.guardar">Guardar proyecto (JSON)</span><kbd>Ctrl S</kbd></button>
+          <button type="button" data-accion="imagen"><svg class="lab-icono"><use href="#lab-i-imagen"/></svg><span data-t="ui.imagen">Exportar imagen (PNG)</span></button>
+        </div>
+      </div>
+      <button type="button" class="lab-btn lab-btn-icono lab-ocultable-movil" data-accion="sonido" data-t-titulo="ui.sonido"><svg class="lab-icono"><use href="#lab-i-sonido"/></svg></button>
+      <button type="button" class="lab-btn lab-btn-icono lab-ocultable-movil" data-accion="tutorial" data-t-titulo="ui.tutorial"><svg class="lab-icono"><use href="#lab-i-ayuda"/></svg></button>
+    </div>
+    <button type="button" class="lab-btn lab-btn-primario lab-simular" data-accion="simular" aria-pressed="false">
+      <svg class="lab-icono"><use href="#lab-i-simular"/></svg><span data-t="ui.simular">Simular</span>
+    </button>
+  </header>
+
+  <!-- ========================================= CUERPO ========================================== -->
+  <div class="lab-cuerpo">
+    <aside class="lab-biblioteca" aria-label="Biblioteca de componentes">
+      <div class="lab-hoja-cerrar"><button type="button" data-hoja-cerrar aria-label="Cerrar"></button></div>
+      <div class="lab-buscar">
+        <svg class="lab-icono"><use href="#lab-i-buscar"/></svg>
+        <input type="search" name="buscar" class="lab-buscador" autocomplete="off" spellcheck="false" aria-label="Buscar componentes" data-t-ph="ui.buscar">
+      </div>
+      <div class="lab-filtros" role="group" aria-label="Filtros"></div>
+      <div class="lab-lista" tabindex="-1"></div>
+      <p class="lab-conteo" aria-live="polite"></p>
+    </aside>
+
+    <main class="lab-escena">
+      <svg class="lab-lienzo" role="application" aria-label="Lienzo del circuito" tabindex="0"></svg>
+      <div class="lab-tooltip" hidden></div>
+      <div class="lab-vacio" hidden>
+        <strong data-t="ui.vacioTitulo">Arma tu primer circuito</strong>
+        <p data-t="ui.vacioTexto">Arrastra una protoboard y una placa desde la biblioteca. Haz clic en un pin para tender un cable y en otro pin para terminarlo.</p>
+        <button type="button" class="lab-btn" data-accion="ejemplo" data-t="ui.ejemplo">Cargar un circuito de ejemplo</button>
+      </div>
+      <div class="lab-insignia-sim" data-t="ui.simulando">Simulando</div>
+      <div class="lab-flotante lab-acciones-escena">
+        <button type="button" class="lab-btn" data-accion="serial" aria-pressed="false"><svg class="lab-icono"><use href="#lab-i-serial"/></svg><span class="lab-btn-texto" data-t="ui.serial">Monitor serie</span></button>
+      </div>
+      <div class="lab-flotante lab-zoom">
+        <button type="button" class="lab-btn lab-btn-icono" data-accion="alejar" data-t-titulo="ui.alejar"><svg class="lab-icono"><use href="#lab-i-menos"/></svg></button>
+        <output class="lab-zoom-valor">100 %</output>
+        <button type="button" class="lab-btn lab-btn-icono" data-accion="acercar" data-t-titulo="ui.acercar"><svg class="lab-icono"><use href="#lab-i-mas"/></svg></button>
+        <button type="button" class="lab-btn lab-btn-icono" data-accion="ajustar" data-t-titulo="ui.ajustar"><svg class="lab-icono"><use href="#lab-i-ajustar"/></svg></button>
+      </div>
+      <section class="lab-serial" hidden aria-label="Monitor serie">
+        <header>
+          <strong data-t="ui.serial">Monitor serie</strong><span data-baudios>9600 baudios</span>
+          <button type="button" class="lab-btn" data-accion="limpiarSerial" data-t="ui.limpiar">Limpiar</button>
+          <button type="button" class="lab-btn lab-btn-icono" data-accion="serial" data-t-titulo="ui.cerrar"><svg class="lab-icono" aria-hidden="true"><use href="#lab-i-cerrar"/></svg></button>
+        </header>
+        <pre class="lab-serial-salida" role="log" aria-label="Datos que envía la placa"></pre>
+        <!-- Entrada: texto que la placa lee con Serial.read / parseInt / readString… -->
+        <form class="lab-serial-entrada" autocomplete="off">
+          <input type="text" name="mensaje" spellcheck="false" autocapitalize="off" data-t-ph="ser.placeholder" aria-label="Mensaje para la placa">
+          <select name="fin" aria-label="Fin de línea" data-t-titulo="ser.fin">
+            <option value="" data-t="ser.sinFin">Sin ajuste de línea</option>
+            <option value="nl" selected data-t="ser.nl">Nueva línea</option>
+            <option value="cr" data-t="ser.cr">Retorno de carro</option>
+            <option value="ambos" data-t="ser.ambos">Ambos NL y CR</option>
+          </select>
+          <button type="submit" class="lab-btn"><svg class="lab-icono" aria-hidden="true"><use href="#lab-i-enviar"/></svg><span data-t="ser.enviar">Enviar</span></button>
+        </form>
+      </section>
+    </main>
+
+    <aside class="lab-panel" aria-label="Panel">
+      <div class="lab-hoja-cerrar"><button type="button" data-hoja-cerrar aria-label="Cerrar"></button></div>
+      <div class="lab-pestanas" role="tablist">
+        <button type="button" role="tab" data-pestana="propiedades" aria-selected="true" data-t="ui.propiedades">Propiedades</button>
+        <button type="button" role="tab" data-pestana="avisos" aria-selected="false"><span data-t="ui.avisos">Revisión</span><span class="lab-contador" data-contador>0</span></button>
+        <button type="button" role="tab" data-pestana="leccion" aria-selected="false" data-t="ui.leccion">Lección</button>
+      </div>
+      <section class="lab-seccion" data-seccion="propiedades" role="tabpanel"></section>
+      <section class="lab-seccion" data-seccion="avisos" role="tabpanel" hidden></section>
+      <section class="lab-seccion" data-seccion="leccion" role="tabpanel" hidden></section>
+    </aside>
+  </div>
+
+  <nav class="lab-nav-movil" aria-label="Vistas">
+    <button type="button" data-hoja="biblioteca" aria-pressed="false"><svg class="lab-icono"><use href="#lab-i-caja"/></svg><span data-t="ui.biblioteca">Componentes</span></button>
+    <button type="button" data-hoja="" aria-pressed="true"><svg class="lab-icono"><use href="#lab-i-circuito"/></svg><span data-t="ui.circuito">Circuito</span></button>
+    <button type="button" data-hoja="panel" aria-pressed="false"><svg class="lab-icono"><use href="#lab-i-ajustes"/></svg><span data-t="ui.panel">Panel</span></button>
+  </nav>
+
+  <dialog class="lab-dialogo lab-ficha" aria-labelledby="lab-ficha-titulo"></dialog>
+  <!-- Editor de código propio de una placa (js/ui/editor-codigo.js) -->
+  <dialog class="lab-dialogo lab-editor" aria-labelledby="lab-editor-titulo"></dialog>
+  <div class="lab-tutorial" hidden></div>
+  <div class="lab-toast" role="status" aria-live="polite"></div>
+  <input type="file" class="lab-archivo" accept=".json,application/json" hidden>
+</div>
+
+<!-- ======================================== SCRIPTS (en orden) ====================================== -->
+<!-- Núcleo -->
+<script src="js/nucleo/lab.js"></script>
+<script src="idiomas/es.js"></script>
+<script src="js/nucleo/documento.js"></script>
+<!-- Catálogo: familias (cómo se ve y se comporta cada tipo) -->
+<script src="catalogo/familias/base.js"></script>
+<script src="catalogo/familias/modelos.js"></script>
+<script src="catalogo/familias/protoboard.js"></script>
+<script src="catalogo/familias/placa.js"></script>
+<script src="catalogo/familias/pasivos.js"></script>
+<script src="catalogo/familias/semiconductores.js"></script>
+<script src="catalogo/familias/fuentes.js"></script>
+<script src="catalogo/familias/actuadores.js"></script>
+<script src="catalogo/familias/modulos.js"></script>
+<script src="catalogo/familias/instrumentos.js"></script>
+<script src="catalogo/familias/logica.js"></script>
+<!-- Catálogo: piezas (datos) -->
+<script src="catalogo/piezas/placas.js"></script>
+<script src="catalogo/piezas/componentes.js"></script>
+<script src="catalogo/piezas/modulos.js"></script>
+<!-- Lo que hacen las pantallas, sensores, drivers y teclados cuando los maneja el código (después de las piezas) -->
+<script src="catalogo/familias/perifericos.js"></script>
+<!-- Motor de cableado y simulación -->
+<script src="js/simulacion/red.js"></script>
+<script src="js/simulacion/solver.js"></script>
+<script src="js/simulacion/motor.js"></script>
+<!-- Código propio: intérprete de Arduino (léxico → sintaxis → generador → máquina virtual) -->
+<script src="js/simulacion/arduino/lexico.js"></script>
+<script src="js/simulacion/arduino/sintaxis.js"></script>
+<script src="js/simulacion/arduino/perfiles.js"></script>
+<script src="js/simulacion/arduino/ejecucion.js"></script>
+<script src="js/simulacion/arduino/api.js"></script>
+<script src="js/simulacion/arduino/lib-pantallas.js"></script>
+<script src="js/simulacion/arduino/lib-sensores.js"></script>
+<script src="js/simulacion/arduino/lib-motores.js"></script>
+<script src="js/simulacion/arduino/lib-oled.js"></script>
+<script src="js/simulacion/arduino/generador.js"></script>
+<script src="js/simulacion/arduino/programa.js"></script>
+<!-- Revisión inteligente del circuito -->
+<script src="js/revision/revisor.js"></script>
+<!-- Lecciones -->
+<script src="lecciones/programas.js"></script>
+<script src="lecciones/ejemplos-codigo.js"></script>
+<script src="lecciones/lecciones.js"></script>
+<script src="js/lecciones/motor-lecciones.js"></script>
+<!-- Interfaz -->
+<script src="js/lienzo/lienzo.js"></script>
+<script src="js/ui/barra.js"></script>
+<script src="js/ui/biblioteca.js"></script>
+<script src="js/ui/propiedades.js"></script>
+<script src="js/ui/avisos.js"></script>
+<script src="js/ui/ficha.js"></script>
+<script src="js/ui/serial.js"></script>
+<script src="js/ui/editor-codigo.js"></script>
+<script src="js/ui/leccion.js"></script>
+<script src="js/ui/tutorial.js"></script>
+<script src="js/main.js"></script>
+<script>BID.lab.iniciar(document.getElementById('lab-app'));</script>
+</body>
+</html>

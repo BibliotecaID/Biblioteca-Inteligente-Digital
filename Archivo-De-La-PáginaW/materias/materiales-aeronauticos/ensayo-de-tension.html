@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ensayo de tensión: problemas interactivos</title>
+<!-- Guía de materia de la Biblioteca Inteligente Digital (Hangar · Materiales Aeronáuticos · 5.º semestre).
+     Contenido del autor (ensayo_de_tension.html) SIN CAMBIOS: textos, datos, preguntas, opciones, explicaciones y
+     lógica de puntaje. Solo cambió la presentación. Funciona sola (doble clic). Única URL externa: Google Fonts.
+     Piezas 3D: cada problema reserva un hueco (.problema__pieza, oculto). Se llenará en la Fase 2 con el visor propio
+     (sin librerías) y los archivos de piezas/; mientras no haya pieza, el problema ocupa todo el ancho. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+/* Valores copiados de css/tokens.css de la Biblioteca (la guía no depende de ese archivo). */
+:root{
+  color-scheme:light;
+  --negro:#0a0a0b;--blanco:#ffffff;--guinda:#6f1d46;
+  --guinda-suave:color-mix(in oklab,var(--guinda) 7%,var(--blanco));
+  --guinda-linea:color-mix(in oklab,var(--guinda) 30%,var(--blanco));
+  --papel:var(--blanco);
+  --fondo:color-mix(in oklab,var(--guinda) 3%,color-mix(in srgb,var(--negro) 3%,var(--blanco)));
+  --tinta:var(--negro);
+  --tinta-suave:color-mix(in srgb,var(--negro) 70%,var(--blanco));
+  --linea:color-mix(in srgb,var(--negro) 13%,var(--blanco));
+  --linea-fuerte:color-mix(in srgb,var(--negro) 30%,var(--blanco));
+  /* Solo para la retroalimentación (mismos valores que las otras guías) */
+  --verde-fondo:#e9f8ef;--verde-tinta:#135b3b;--verde-borde:#6ab58b;
+  --rojo-fondo:#fff0ee;--rojo-tinta:#8c2119;--rojo-borde:#e3a49c;
+  --fuente:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',sans-serif;
+  --fuente-formula:Cambria,Georgia,serif;
+  --radio-l:1.5rem;--radio-m:1rem;--radio-s:.5rem;--radio-pill:999px;
+  --ease-out:cubic-bezier(.23,1,.32,1);--dur-press:120ms;--dur-hover:150ms;--dur-barra:320ms;
+  --sombra:0 .25rem 1.25rem color-mix(in srgb,var(--negro) 4%,transparent);
+  --alto-nav:3.6rem;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--alto-nav) + 1rem)}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:400 1rem/1.6 var(--fuente);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+p{margin:.5rem 0}b{font-weight:600}
+
+/* Encabezado: igual que las otras guías de la Biblioteca */
+header{background:var(--guinda);color:var(--blanco);padding:clamp(2.25rem,6vw,3.75rem) 1.25rem clamp(2rem,5vw,3rem);text-align:center}
+header .etiqueta{display:inline-block;margin:0 0 1rem;padding:.3rem .9rem;border:1px solid color-mix(in srgb,var(--blanco) 45%,transparent);border-radius:var(--radio-pill);font-size:.8125rem;font-weight:500}
+header h1{color:var(--blanco);font-size:clamp(2rem,4.6vw,3.25rem);font-weight:500;letter-spacing:-.035em;line-height:1.05;margin:0 auto .9rem;max-width:22ch;text-wrap:balance}
+header p{max-width:64ch;margin:.5rem auto 0;color:color-mix(in srgb,var(--blanco) 86%,transparent);text-wrap:pretty}
+header p.mut{color:color-mix(in srgb,var(--blanco) 72%,transparent);font-size:.9375rem}
+
+/* Navegación fija con el puntaje */
+nav{position:sticky;top:0;z-index:10;min-height:var(--alto-nav);background:color-mix(in srgb,var(--blanco) 94%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--linea);display:flex;align-items:center;gap:.5rem;overflow-x:auto;padding:.6rem max(1rem,calc((100% - 1100px)/2))}
+nav a{flex:none;white-space:nowrap;text-decoration:none;color:var(--guinda);background:var(--guinda-suave);padding:.45rem .95rem;border-radius:var(--radio-pill);font-size:.9rem;font-weight:500;transition:background-color var(--dur-hover) ease,color var(--dur-hover) ease}
+nav a.done{background:var(--verde-fondo);color:var(--verde-tinta);box-shadow:inset 0 0 0 1px var(--verde-borde)}
+nav a.done::after{content:"✓";margin-left:.4rem;font-weight:700}
+.puntaje{margin-left:auto;flex:none;display:flex;align-items:baseline;gap:.5rem;padding-left:1rem;font-size:.8125rem;color:var(--tinta-suave)}
+#sc{font-size:1.05rem;font-weight:700;color:var(--negro)}
+
+main{max-width:1100px;margin:0 auto;padding:1.75rem 1rem 4rem}
+section{scroll-margin-top:calc(var(--alto-nav) + 1rem)}
+.bloque{background:var(--papel);border:1px solid var(--linea);border-radius:var(--radio-l);padding:clamp(1.25rem,3vw,2rem);margin:1.25rem 0;box-shadow:var(--sombra)}
+h2,h3{color:var(--negro);font-weight:500;letter-spacing:-.02em;line-height:1.2}
+h2{font-size:clamp(1.5rem,2.6vw,1.9rem);margin:0 0 1rem;text-wrap:balance}
+h3{font-size:1.15rem;margin:0 0 .75rem;font-weight:600}
+.mut{color:var(--tinta-suave)}
+
+/* Teoría: tres fichas; la de fórmulas ocupa la columna ancha */
+.teoria{display:grid;grid-template-columns:1.25fr 1fr;gap:1rem;align-items:start}
+.teoria .card{border:1px solid var(--linea);border-radius:var(--radio-m);padding:1.15rem 1.25rem;background:var(--papel)}
+.teoria .card--curva{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:1.5rem;align-items:center}
+.formulas{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin:.25rem 0 .75rem}
+.f{background:var(--guinda-suave);border-left:4px solid var(--guinda);border-radius:0 var(--radio-s) var(--radio-s) 0;padding:.6rem .9rem;font-family:var(--fuente-formula);font-size:1.15rem;line-height:1.35;overflow-x:auto}
+.f .u{display:block;font-family:var(--fuente);font-size:.8125rem;color:var(--tinta-suave)}
+.conv{margin:.25rem 0 .75rem;padding:0;list-style:none;display:grid;gap:.4rem}
+.conv li{display:flex;justify-content:space-between;gap:1rem;padding:.45rem .75rem;border-radius:var(--radio-s);background:var(--fondo);font-family:var(--fuente-formula);font-size:1.05rem}
+.curva{width:100%;height:auto;display:block;color:var(--negro)}
+.curva .ejes{stroke:currentColor;fill:none;stroke-width:1.5}
+.curva .traza{fill:none;stroke:var(--negro);stroke-width:2.5;stroke-linecap:round}
+.curva .elastica{fill:none;stroke:var(--guinda);stroke-width:4;stroke-linecap:round}
+.curva text{fill:currentColor;font-family:var(--fuente);font-size:11px}
+.curva .rot-elastica{fill:var(--guinda);font-weight:600}
+
+/* Problema */
+.problema{display:grid;grid-template-columns:minmax(0,1fr);gap:1.5rem}
+.problema.tiene-pieza{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}
+.problema__pieza{position:sticky;top:calc(var(--alto-nav) + 1rem)}
+.problema__pieza[hidden]{display:none}
+
+/* Visor 3D (visor-pieza.js) */
+.visor{border:1px solid var(--linea);border-radius:var(--radio-m);background:radial-gradient(120% 90% at 50% 38%,var(--blanco) 0%,var(--blanco) 35%,var(--fondo) 100%);overflow:hidden}
+.visor__cabeza{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.85rem 1rem 0}
+.visor__titulo{margin:0;font-weight:600;font-size:.9375rem}
+.visor__material{margin:0;font-size:.8125rem;color:var(--tinta-suave);text-align:right}
+.visor__escena{position:relative;height:clamp(14rem,32vh,19rem)}
+.visor__escena::after{content:"";position:absolute;left:18%;right:18%;bottom:12%;height:10%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--negro) 10%,transparent),transparent);pointer-events:none}
+.visor__lienzo{position:relative;z-index:1;display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+.visor__lienzo.is-arrastrando{cursor:grabbing}
+.visor__lienzo:focus-visible{outline:2px solid var(--negro);outline-offset:-4px;border-radius:var(--radio-m)}
+.visor__resalte{position:absolute;z-index:2;left:1rem;top:.75rem;margin:0;padding:.25rem .7rem;border-radius:var(--radio-pill);background:var(--guinda);color:var(--blanco);font-size:.8125rem;font-weight:600;opacity:0;transform:translateY(-4px);transition:opacity var(--dur-hover) ease,transform var(--dur-hover) var(--ease-out);pointer-events:none}
+.visor__resalte.is-visible{opacity:1;transform:none}
+.visor__pie{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;padding:.65rem 1rem .85rem;border-top:1px solid var(--linea);background:var(--papel)}
+.visor__pista{margin:0 auto 0 0;font-size:.8125rem;color:var(--tinta-suave)}
+.visor__btn{font:inherit;font-size:.8125rem;font-weight:600;color:var(--guinda);background:var(--guinda-suave);border:0;border-radius:var(--radio-pill);padding:.4rem .8rem;cursor:pointer;touch-action:manipulation;transition:background-color var(--dur-hover) ease,color var(--dur-hover) ease,transform var(--dur-press) var(--ease-out)}
+.visor__btn:active{transform:scale(.97)}
+.visor__btn[aria-pressed="true"]{background:var(--guinda);color:var(--blanco)}
+.problema__cabeza{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:.5rem}
+.problema h2{margin:0}
+.problema h2 .num{display:block;font-size:.8125rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--guinda);margin-bottom:.35rem}
+.avance{flex:none;font-size:.8125rem;color:var(--tinta-suave);padding-top:.15rem}
+.enunciado{font-size:1.0625rem;max-width:70ch}
+.enunciado .sc{overflow-x:auto;margin:.75rem 0}
+.enunciado table{border-collapse:collapse;font-size:.9375rem;background:var(--papel)}
+.enunciado th,.enunciado td{border:1px solid var(--linea);padding:.4rem .85rem;text-align:right}
+.enunciado th{background:var(--guinda-suave);color:var(--guinda);font-weight:600;text-align:left}
+
+/* Avance por pasos: un segmento por paso */
+.bar{display:flex;gap:4px;margin:1.1rem 0 .25rem}
+.bar i{flex:1;height:5px;border-radius:3px;background:var(--linea);position:relative;overflow:hidden}
+.bar i::after{content:"";position:absolute;inset:0;background:var(--guinda);transform:scaleX(0);transform-origin:left;transition:transform var(--dur-barra) var(--ease-out)}
+.bar i.lleno::after{transform:scaleX(1)}
+.bar.completa i::after{background:var(--verde-borde)}
+
+/* Pasos: registro con número a la izquierda */
+.steps{counter-reset:paso}
+.q{position:relative;margin-top:1.25rem;padding:0 0 0 2.75rem}
+.q::before{counter-increment:paso;content:counter(paso);position:absolute;left:0;top:0;width:1.9rem;height:1.9rem;border-radius:50%;display:grid;place-items:center;font-size:.875rem;font-weight:700;background:var(--guinda);color:var(--blanco)}
+.q.resuelto::before{content:"✓";background:var(--verde-tinta)}
+.q:not(:last-child)::after{content:"";position:absolute;left:.92rem;top:2.25rem;bottom:-1rem;width:2px;background:var(--linea)}
+.q .pregunta{display:block;font-weight:600;margin:.2rem 0 .75rem;line-height:1.45}
+.q .pregunta .paso{display:block;font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--tinta-suave);margin-bottom:.15rem}
+.opciones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;max-width:46rem}
+.o{display:block;width:100%;text-align:left;font:inherit;font-weight:500;color:inherit;background:var(--papel);border:1px solid var(--linea-fuerte);border-radius:var(--radio-s);padding:.7rem .9rem;cursor:pointer;touch-action:manipulation;transition:border-color var(--dur-hover) ease,background-color var(--dur-hover) ease,transform var(--dur-press) var(--ease-out)}
+.o:active:not(:disabled){transform:scale(.98)}
+.o:disabled{cursor:default}
+.o.ok{background:var(--verde-fondo);border-color:var(--verde-borde);color:var(--verde-tinta)}
+.o.no{background:var(--rojo-fondo);border-color:var(--rojo-borde);color:var(--rojo-tinta);text-decoration:line-through;text-decoration-thickness:1px}
+.q.resuelto .o:disabled:not(.ok){opacity:.5}
+.fb{margin:.65rem 0 0;padding:.65rem .9rem;border-radius:var(--radio-s);font-size:.9375rem}
+.fb.ok{background:var(--verde-fondo);color:var(--verde-tinta)}
+.fb.no{background:var(--rojo-fondo);color:var(--rojo-tinta)}
+.res{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem 1rem;margin-top:1.5rem;padding:.9rem 1.1rem;border-radius:var(--radio-m);background:var(--verde-fondo);color:var(--verde-tinta);border:1px solid var(--verde-borde);font-weight:600}
+.final{background:var(--guinda);color:var(--blanco);border:0}
+.final b{display:block;font-size:1.25rem;font-weight:600;margin-bottom:.25rem}
+button.r{font:inherit;font-weight:600;border:0;background:var(--blanco);color:var(--guinda);padding:.6rem 1.15rem;border-radius:var(--radio-pill);cursor:pointer;margin-left:.5rem;touch-action:manipulation;transition:transform var(--dur-press) var(--ease-out),filter var(--dur-hover) ease}
+button.r:active{transform:scale(.97)}
+:focus-visible{outline:2px solid var(--negro);outline-offset:3px}
+.final :focus-visible{outline-color:var(--blanco)}
+
+@media(hover:hover) and (pointer:fine){
+  nav a:hover{background:var(--guinda);color:var(--blanco)}
+  nav a.done:hover{background:var(--verde-tinta);color:var(--blanco)}
+  .o:hover:not(:disabled){border-color:var(--guinda);background:var(--guinda-suave)}
+  button.r:hover{filter:brightness(.95)}
+  .visor__btn:hover{background:var(--guinda);color:var(--blanco)}
+}
+@media(max-width:900px){.teoria,.teoria .card--curva,.problema.tiene-pieza{grid-template-columns:minmax(0,1fr)}.problema__pieza{position:static}}
+@media(max-width:600px){.formulas,.opciones{grid-template-columns:1fr}.q{padding-left:2.4rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}nav a,.o,button.r,.bar i::after,.visor__btn,.visor__resalte{transition:none}.o:active:not(:disabled),button.r:active,.visor__btn:active{transform:none}}
+@media print{nav,button.r{display:none!important}body{background:white}header{background:none;color:var(--negro)}header h1,header p{color:var(--negro)}.bloque{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<header id="intro">
+<p class="etiqueta">Materiales Aeronáuticos · 5.º semestre</p>
+<h1>Ensayo de tensión: de los datos al módulo de Young</h1>
+<p>Un avión debe ser ligero, pero también rígido y resistente. Para saber si un material sirve, se le hace un <b>ensayo de tensión</b>: se estira una probeta con una fuerza creciente y se mide cuánto se alarga. Con dos divisiones sencillas, las matemáticas convierten esos datos en propiedades del material.</p>
+<p class="mut">Cómo usar esta página: lee la teoría, luego resuelve cada problema paso a paso. Cada paso es una pregunta de opción múltiple; si fallas, lee la explicación y vuelve a intentar. Tu puntaje cuenta solo los aciertos al primer intento.</p>
+</header>
+<nav id="nav" aria-label="Secciones de la guía"><a href="#intro">Intro</a><a href="#teoria">Teoría</a><span class="puntaje" aria-live="polite">Aciertos al primer intento <span id="sc">0/0</span></span></nav>
+<main>
+<section id="teoria" class="bloque"><h2>Teoría</h2>
+<div class="teoria">
+<div class="card"><h3>Fórmulas</h3>
+<div class="formulas">
+<div class="f">σ = P / A₀ <span class="u">(Pa = N/m²)</span></div>
+<div class="f">ε = ΔL / L₀ <span class="u">(sin unidades)</span></div>
+<div class="f">σ = E·ε <span class="u">(forma y = mx)</span></div>
+<div class="f">E = σ / ε <span class="u">(pendiente, en Pa)</span></div>
+</div>
+<p class="mut">σ es el esfuerzo, P la fuerza, A₀ el área inicial, ΔL el alargamiento, L₀ la longitud inicial y E el módulo de Young. Además, 1 N = 1 kg·m/s².</p></div>
+<div class="card"><h3>Conversiones</h3>
+<ul class="conv" aria-label="1 mm² = 10⁻⁶ m² · 1 cm² = 10⁻⁴ m² · 1 MPa = 10⁶ Pa · 1 GPa = 10⁹ Pa">
+<li><span>1 mm²</span><span>= 10⁻⁶ m²</span></li>
+<li><span>1 cm²</span><span>= 10⁻⁴ m²</span></li>
+<li><span>1 MPa</span><span>= 10⁶ Pa</span></li>
+<li><span>1 GPa</span><span>= 10⁹ Pa</span></li>
+</ul>
+<p class="mut">Las longitudes en ΔL y L₀ pueden dejarse en mm porque al dividir las unidades se cancelan.</p></div>
+<div class="card card--curva"><div><h3>Curva esfuerzo-deformación</h3>
+<p class="mut">Solo en la zona elástica σ y ε son proporcionales. La pendiente de esa recta es E. Si el cociente σ/ε baja, el material ya salió de esa zona.</p></div>
+<svg class="curva" viewBox="0 0 320 170" role="img" aria-label="Curva esfuerzo-deformación con zona elástica, fluencia, endurecimiento y estricción">
+<path class="ejes" d="M30 10V140H310"/>
+<path class="traza" d="M90 40Q100 34 115 34L150 33Q215 22 245 28Q270 34 285 75"/>
+<path class="elastica" d="M30 140L90 40"/>
+<text x="34" y="156">ε</text><text x="14" y="16">σ</text>
+<text class="rot-elastica" x="38" y="95">Elástica (σ = E·ε)</text><text x="100" y="26">Fluencia</text><text x="170" y="16">Endurecimiento</text><text x="225" y="100">Estricción</text></svg>
+</div>
+</div>
+</section>
+<div id="probs"></div>
+<section><div class="res final" id="final" hidden aria-live="polite"></div></section>
+</main>
+<script src="piezas/indice.js"></script>
+<script>
+/* Datos del autor sin cambios: [pregunta, opciones, índice correcto, explicación] */
+const P=[
+{t:"Aluminio con otras dimensiones",e:"Una probeta de aluminio 2024-T3 tiene A₀ = 150 mm² y L₀ = 200 mm. Con una carga de 21,000 N se alarga 0.40 mm en su zona elástica. Calcula σ, ε y E.",s:[
+["¿Cuánto vale A₀ en m²?",["1.5 × 10⁻⁴ m²","1.5 × 10⁻¹ m²","1.5 × 10⁻⁶ m²","1.5 × 10⁻³ m²"],0,"150 mm² × 10⁻⁶ = 1.5 × 10⁻⁴ m²."],
+["¿Cuánto vale el esfuerzo σ = P/A₀?",["14 MPa","1.4 GPa","140 MPa","140 kPa"],2,"21,000 N ÷ 1.5×10⁻⁴ m² = 140×10⁶ Pa = 140 MPa."],
+["¿Cuánto vale la deformación unitaria ε?",["0.2","0.002","0.0002","2"],1,"0.40 mm ÷ 200 mm = 0.002 (sin unidades)."],
+["¿Cuánto vale E = σ/ε?",["7 GPa","70 MPa","140 GPa","70 GPa"],3,"140×10⁶ Pa ÷ 0.002 = 70×10⁹ Pa = 70 GPa, valor típico del aluminio."]]},
+{t:"Acero con el área en cm²",e:"Una probeta de acero aleado 4130 tiene A₀ = 2 cm² y L₀ = 150 mm. Con 60,000 N se alarga 0.225 mm en su zona elástica. Calcula σ, ε y E.",s:[
+["¿Cuánto vale A₀ en m²?",["2 × 10⁻⁶ m²","2 × 10⁻⁴ m²","2 × 10⁻² m²","2 × 10⁻⁸ m²"],1,"1 cm² = 10⁻⁴ m², así que 2 cm² = 2×10⁻⁴ m². (10⁻⁶ es para mm².)"],
+["¿Cuánto vale σ?",["300 MPa","30 MPa","3 GPa","120 MPa"],0,"60,000 ÷ 2×10⁻⁴ = 300×10⁶ Pa = 300 MPa."],
+["¿Cuánto vale ε?",["0.015","0.0225","0.15","0.0015"],3,"0.225 ÷ 150 = 0.0015."],
+["¿Cuánto vale E?",["200 GPa","450 GPa","200 MPa","70 GPa"],0,"300×10⁶ ÷ 0.0015 = 200×10⁹ Pa = 200 GPa, típico del acero."]]},
+{t:"Calcular la carga conociendo el alargamiento",e:"Una aleación de titanio con E = 110 GPa (dato) tiene A₀ = 80 mm² y L₀ = 250 mm. En su zona elástica se alarga 0.50 mm. ¿Qué carga se aplicó?",s:[
+["¿Cuánto vale ε?",["0.002","0.02","0.005","0.0002"],0,"0.50 ÷ 250 = 0.002."],
+["Como conocemos E y ε, ¿cuánto vale σ = E·ε?",["55 MPa","220 MPa","220 GPa","110 MPa"],1,"(110×10⁹)(0.002) = 220×10⁶ Pa = 220 MPa."],
+["¿Cuánto vale A₀ en m²?",["8 × 10⁻⁴ m²","8 × 10⁻⁶ m²","8 × 10⁻⁵ m²","8 × 10⁻² m²"],2,"80 mm² × 10⁻⁶ = 8×10⁻⁵ m²."],
+["Despejando P = σ·A₀, ¿cuál es la carga?",["1,760 N","27,500 N","176,000 N","17,600 N"],3,"(220×10⁶ Pa)(8×10⁻⁵ m²) = 17,600 N."]]},
+{t:"Tabla de datos: ¿hasta dónde es lineal?",e:"Probeta con A₀ = 50 mm² y L₀ = 200 mm. Datos del ensayo:<div class='sc'><table><tr><th>P (N)</th><td>1,750</td><td>3,500</td><td>5,250</td><td>7,000</td><td>9,000</td></tr><tr><th>ΔL (mm)</th><td>0.10</td><td>0.20</td><td>0.30</td><td>0.40</td><td>0.70</td></tr></table></div>Calcula σ, ε y E en cada punto e identifica hasta dónde es lineal.",s:[
+["¿Cuánto vale A₀ en m²?",["5 × 10⁻⁵ m²","5 × 10⁻⁶ m²","5 × 10⁻³ m²","5 × 10⁻⁴ m²"],0,"50 mm² × 10⁻⁶ = 5×10⁻⁵ m²."],
+["¿Cuánto vale σ en el punto 4 (7,000 N)?",["70 MPa","140 MPa","350 MPa","14 MPa"],1,"7,000 ÷ 5×10⁻⁵ = 140×10⁶ Pa. Los cinco esfuerzos son 35, 70, 105, 140 y 180 MPa."],
+["¿Cuánto vale ε en el punto 4?",["0.0020","0.0035","0.0004","0.0200"],0,"0.40 ÷ 200 = 0.0020. Las cinco deformaciones son 0.0005, 0.0010, 0.0015, 0.0020 y 0.0035."],
+["¿Cuánto vale E en el punto 5 (180 MPa y 0.0035)?",["70 GPa","51.4 GPa","180 GPa","6.3 GPa"],1,"180×10⁶ ÷ 0.0035 ≈ 51.4×10⁹ Pa. En los puntos 1 a 4, E = 70 GPa siempre."],
+["¿Qué concluyes?",["Los 5 puntos son lineales","Solo el punto 1 es lineal","Hasta el punto 4 es lineal; en el 5 empieza la fluencia","El material es acero porque E = 200 GPa"],2,"σ/ε es constante (70 GPa) en los primeros cuatro puntos, así que están sobre una recta y = mx. En el quinto, σ subió 28.6 % pero ε subió 75 %: el material salió de la zona elástica. E = 70 GPa corresponde a un aluminio."]]},
+{t:"Comparar la rigidez con distinta geometría",e:"Dos probetas con L₀ = 300 mm. A: A₀ = 120 mm², 25,200 N, se alarga 0.90 mm. B: A₀ = 90 mm², 54,000 N, también se alarga 0.90 mm. Calcula E de cada una y decide cuál es más rígida.",s:[
+["¿Cuánto vale ε (igual para ambas)?",["0.03","0.003","0.0003","0.3"],1,"0.90 ÷ 300 = 0.003."],
+["Probeta A: σ = 25,200 ÷ 1.2×10⁻⁴ m². ¿Cuánto vale E?",["70 GPa","210 GPa","70 MPa","25 GPa"],0,"σ = 210 MPa; E = 210×10⁶ ÷ 0.003 = 70×10⁹ Pa = 70 GPa."],
+["Probeta B: σ = 54,000 ÷ 9×10⁻⁵ m². ¿Cuánto vale E?",["600 GPa","90 GPa","200 GPa","60 GPa"],2,"σ = 600 MPa; E = 600×10⁶ ÷ 0.003 = 200×10⁹ Pa = 200 GPa."],
+["¿Cuántas veces es más rígida la B que la A?",["Aprox. 2.86","Aprox. 0.35","Aprox. 2.14","Aprox. 4.0"],0,"200 GPa ÷ 70 GPa ≈ 2.86."],
+["¿Por qué se compara con E y no con la carga?",["Porque B tiene menos área","Porque E ya toma en cuenta el área y la longitud de la probeta","Porque la carga no importa nunca","Porque A se alarga más"],1,"La carga depende de la geometría; E es propiedad del material, ya que σ y ε normalizan por área y longitud."]]}
+];
+/* Lógica del autor (puntaje al primer intento, un paso a la vez); solo cambió el marcado que genera. */
+let score=0,total=0;P.forEach(p=>total+=p.s.length);
+const $=id=>document.getElementById(id);
+function upd(){$("sc").textContent=score+"/"+total;const d=P.every(p=>p.done===p.s.length);
+if(d){const f=$("final");f.hidden=false;f.innerHTML="<div><b>¡Terminaste los 5 problemas!</b> Puntaje al primer intento: "+score+" de "+total+". "+(score==total?"Sin errores.":"Repasa los pasos donde fallaste.")+"</div><button class='r' type='button' onclick='location.reload()'>Reiniciar</button>"}}
+P.forEach((p,i)=>{p.done=0;const s=document.createElement("section");s.id="p"+(i+1);s.className="bloque";
+const segs=p.s.map(()=>"<i></i>").join("");
+s.innerHTML="<div class='problema'><div class='problema__cuerpo'><div class='problema__cabeza'><h2><span class='num'>Problema "+(i+1)+".</span> "+p.t+"</h2><span class='avance'>0 de "+p.s.length+"</span></div><div class='enunciado'><p>"+p.e+"</p></div><div class='bar' aria-hidden='true'>"+segs+"</div><div class='steps'></div></div><div class='problema__pieza' data-pieza='p"+(i+1)+"' hidden></div></div>";
+$("probs").appendChild(s);
+const a=document.createElement("a");a.href="#p"+(i+1);a.textContent="P"+(i+1);a.id="n"+i;$("nav").insertBefore(a,$("nav").querySelector(".puntaje"));
+const box=s.querySelector(".steps"),segEls=s.querySelectorAll(".bar i"),avance=s.querySelector(".avance");
+function show(k){p.paso=k;if(p.visor)p.visor.resaltar(RESALTE[i][k]||null);const [q,o,c,ex]=p.s[k];const d=document.createElement("div");d.className="q";let tried=false;
+d.innerHTML="<b class='pregunta'><span class='paso'>Paso "+(k+1)+" de "+p.s.length+".</span> "+q+"</b><div class='opciones'></div><div class='fbz' aria-live='polite'></div>";
+const ops=d.querySelector(".opciones"),fbz=d.querySelector(".fbz");
+o.forEach((t,j)=>{const b=document.createElement("button");b.type="button";b.className="o";b.textContent=t;
+b.onclick=()=>{if(j===c){if(!tried)score++;b.classList.add("ok");d.classList.add("resuelto");d.querySelectorAll(".o").forEach(x=>x.disabled=true);
+fbz.querySelectorAll(".fb.no").forEach(x=>x.remove());const f=document.createElement("div");f.className="fb ok";f.textContent="Correcto. "+ex;fbz.appendChild(f);
+p.done++;segEls[p.done-1].classList.add("lleno");avance.textContent=p.done+" de "+p.s.length;
+if(k+1<p.s.length){show(k+1);/* el botón pulsado quedó desactivado: el foco del teclado pasa al paso nuevo */box.lastElementChild.querySelector(".o").focus({preventScroll:true})}else{const r=document.createElement("div");r.className="res";r.textContent="Problema "+(i+1)+" resuelto.";box.appendChild(r);s.querySelector(".bar").classList.add("completa");$("n"+i).classList.add("done");p.paso=-1;if(p.visor)p.visor.alTerminar()}upd()}
+else{tried=true;b.classList.add("no");b.disabled=true;fbz.querySelectorAll(".fb.no").forEach(x=>x.remove());const f=document.createElement("div");f.className="fb no";f.textContent="Todavía no. Revisa la fórmula y las unidades e intenta con otra opción.";fbz.appendChild(f)}};
+ops.appendChild(b)});box.appendChild(d)}
+show(0)});
+upd();
+
+/* ---------- Piezas 3D (Fase 2) ----------
+   Qué resaltar en la pieza mientras se resuelve cada paso (mismo orden que los pasos de P):
+   'area' = sección transversal (A₀), 'longitud' = longitud inicial (L₀, la zona calibrada), null = nada. */
+const RESALTE=[
+  ["area",null,"longitud",null],
+  ["area",null,"longitud",null],
+  ["longitud",null,"area","area"],
+  ["area",null,"longitud",null,null],
+  ["longitud",null,null,null,null]
+];
+const TEXTO_RESALTE={area:"A₀ · área inicial",longitud:"L₀ · longitud inicial"};
+function cargarScript(src,listo){const s=document.createElement("script");s.src=src;s.onload=listo;s.onerror=function(){/* sin archivo: no hay visor */};document.body.appendChild(s)}
+function montarVisor(i,pieza){
+  const p=P[i],sec=$("p"+(i+1)),hueco=sec.querySelector(".problema__pieza");
+  hueco.innerHTML="<div class='visor'><div class='visor__cabeza'><p class='visor__titulo'></p><p class='visor__material'></p></div>"+
+    "<div class='visor__escena'><p class='visor__resalte' aria-live='polite'></p></div>"+
+    "<div class='visor__pie'><p class='visor__pista'>Arrastra para girar · doble clic: vista inicial</p>"+
+    "<button type='button' class='visor__btn' data-accion='girar' aria-pressed='true'>Girar</button>"+
+    "<button type='button' class='visor__btn' data-accion='estirar' aria-pressed='false'>Estirar (exagerado)</button></div></div>";
+  hueco.querySelector(".visor__titulo").textContent=pieza.nombre||"";
+  hueco.querySelector(".visor__material").textContent=pieza.material||"";
+  hueco.hidden=false;sec.querySelector(".problema").classList.add("tiene-pieza");
+  const v=window.VisorPieza.crear(hueco.querySelector(".visor__escena"),pieza);
+  if(!v){hueco.hidden=true;hueco.textContent="";sec.querySelector(".problema").classList.remove("tiene-pieza");return}
+  const chip=hueco.querySelector(".visor__resalte"),bGirar=hueco.querySelector("[data-accion='girar']"),bEstirar=hueco.querySelector("[data-accion='estirar']");
+  bGirar.setAttribute("aria-pressed",String(v.girando()));
+  bGirar.onclick=()=>bGirar.setAttribute("aria-pressed",String(v.girar(!v.girando())));
+  bEstirar.onclick=()=>{const si=bEstirar.getAttribute("aria-pressed")!=="true";bEstirar.setAttribute("aria-pressed",String(si));v.estirar(si)};
+  p.visor={
+    resaltar(t){v.resaltar(t);chip.textContent=t?TEXTO_RESALTE[t]:"";chip.classList.toggle("is-visible",!!t)},
+    alTerminar(){this.resaltar(null);bEstirar.setAttribute("aria-pressed","true");v.estirar(true)}
+  };
+  if(p.paso>=0)p.visor.resaltar(RESALTE[i][p.paso]||null);else p.visor.alTerminar();
+}
+(function(){
+  const archivos=(window.BID_DATA||{}).piezasArchivos||{},ids=Object.keys(archivos).filter(id=>/^p[1-5]$/.test(id));
+  if(!ids.length)return;
+  cargarScript("visor-pieza.js",()=>ids.forEach(id=>cargarScript(encodeURI("piezas/"+archivos[id]),()=>{
+    const pieza=((window.BID_DATA||{}).piezas||{})[id];if(pieza&&window.VisorPieza)montarVisor(+id.slice(1)-1,pieza)})));
+})();
+</script>
+</body>
+</html>

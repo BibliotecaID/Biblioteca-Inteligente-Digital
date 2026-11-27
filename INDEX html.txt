@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matemáticas interactivas | Trigonometría, Pitágoras y Logaritmos</title>
+<style>
+:root{--ink:#111827;--muted:#536174;--line:#d9e1ec;--paper:#fff;--bg:#f3f6fb;--blue:#2457a7;--blue2:#eaf1ff;--green:#16734a;--greenbg:#e9f8ef;--red:#b42318;--redbg:#fff0ee;--gold:#8a5a00;--goldbg:#fff6dc}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#1f2937;font:16px/1.58 Arial,Helvetica,sans-serif}
+header{background:#fff;border-bottom:1px solid var(--line);padding:30px 20px;text-align:center}
+header h1{color:#000;font-size:clamp(1.8rem,4vw,2.6rem);margin:0 0 8px}header p{max-width:850px;margin:0 auto;color:var(--muted)}
+nav{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);display:flex;gap:8px;overflow:auto;padding:10px max(14px,calc((100% - 1100px)/2))}
+nav a{white-space:nowrap;text-decoration:none;color:#173d78;background:var(--blue2);padding:8px 12px;border-radius:20px;font-size:.92rem}
+main{max-width:1100px;margin:24px auto;padding:0 16px 60px}.intro,.topic,.game{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin:18px 0;box-shadow:0 4px 14px #1b355008}
+h2,h3,h4{color:#000;line-height:1.25}h2{font-size:1.65rem;margin:0 0 14px;border-bottom:2px solid #111;padding-bottom:9px}h3{font-size:1.2rem;margin:24px 0 8px}h4{margin:0 0 8px}
+p{margin:8px 0}.formula{font-family:Cambria,Georgia,serif;font-size:1.18rem;background:#f3f6fb;border-left:4px solid var(--blue);padding:10px 14px;margin:10px 0;overflow-x:auto}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.12;margin:0 3px;font-size:.96em}.frac .num{display:block;border-bottom:1.5px solid currentColor;padding:0 5px 2px}.frac .den{display:block;padding:2px 5px 0}.example{border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0;background:#fcfdff}.step{margin:7px 0;padding-left:12px;border-left:3px solid #b8c9e8}.answer{font-weight:bold;color:var(--green)}
+.diagram{display:block;width:min(100%,500px);height:auto;margin:12px auto;background:#fbfdff;border:1px solid var(--line);border-radius:12px;padding:8px}
+.note{background:var(--goldbg);border-radius:10px;padding:12px;margin:12px 0}.tip{background:var(--greenbg);border-radius:10px;padding:12px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.card{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff}
+button{border:0;background:var(--blue);color:#fff;padding:10px 15px;border-radius:9px;cursor:pointer;font-weight:bold}button:hover{filter:brightness(.93)}button.secondary{background:#e8edf5;color:#172b4d}button:disabled{opacity:.45;cursor:not-allowed}
+input,select{font:inherit;padding:9px;border:1px solid #b8c4d5;border-radius:8px;max-width:100%}.question{padding:13px 0;border-bottom:1px solid var(--line)}.feedback{margin-top:8px;padding:9px;border-radius:8px}.ok{background:var(--greenbg);color:#135b3b}.bad{background:var(--redbg);color:#8c2119}
+.memory{display:grid;grid-template-columns:repeat(4,minmax(60px,1fr));gap:9px;max-width:650px}.tile{min-height:86px;background:#eaf1ff;color:#173d78;border:2px solid #b8c9e8;border-radius:12px;font-size:1.1rem;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px}.tile.revealed,.tile.matched{background:#fff;color:#172b4d}.tile.matched{border-color:#6ab58b;background:#e9f8ef}
+small{color:var(--muted)}.score{font-weight:bold;color:#173d78}.footer{text-align:center;color:var(--muted);padding:20px}
+@media(max-width:600px){.intro,.topic,.game{padding:16px}.memory{grid-template-columns:repeat(3,minmax(60px,1fr))}.tile{min-height:78px;font-size:.98rem}}
+@media print{nav,button,.game{display:none!important}body{background:white}.topic,.intro{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+<h1>MATEMÁTICAS INTERACTIVAS</h1>
+<p>Guía paso a paso con ejemplos resueltos, diagramas y minijuegos de práctica. Aprende primero el procedimiento y después comprueba lo que sabes.</p>
+</header>
+<nav>
+<a href="#inicio">Inicio</a><a href="#trig">Relaciones trigonométricas</a><a href="#pit">Pitágoras</a><a href="#ident">Identidades</a><a href="#logs">Logaritmos</a><a href="#juegos">Minijuegos</a>
+</nav>
+<main>
+<section class="intro" id="inicio">
+<h2>Cómo usar esta guía</h2>
+<ol><li>Lee la explicación y observa el dibujo.</li><li>Revisa los cinco ejemplos de cada tema: no avances hasta entender de dónde sale cada número.</li><li>Resuelve los minijuegos sin mirar las respuestas.</li><li>Si fallas, vuelve al ejemplo relacionado y revisa el paso donde cambió el procedimiento.</li></ol>
+<div class="tip"><b>Convención:</b> en los ejercicios de triángulos rectángulos, la hipotenusa es el lado más largo y está frente al ángulo de 90°. Los catetos forman el ángulo recto.</div>
+</section>
+
+<section class="topic" id="trig">
+<h2>1. Relaciones y funciones trigonométricas</h2>
+<p>Las razones trigonométricas relacionan un ángulo agudo de un triángulo rectángulo con las longitudes de sus lados. Para elegir la razón correcta, primero identifica el ángulo que estás usando.</p>
+<svg class="diagram" viewBox="0 0 500 285" role="img" aria-label="Triángulo rectángulo con cateto opuesto, adyacente e hipotenusa">
+<path d="M85 225 L390 225 L390 55 Z" fill="#eaf1ff" stroke="#2457a7" stroke-width="3"/><path d="M370 225 L370 205 L390 205" fill="none" stroke="#111" stroke-width="2"/>
+<path d="M130 225 A45 45 0 0 0 126 200" fill="none" stroke="#b42318" stroke-width="2"/>
+<text x="103" y="211" font-size="17" fill="#b42318">θ</text><text x="205" y="250" font-size="17">Cateto adyacente</text><text x="398" y="142" font-size="17">Cateto</text><text x="398" y="162" font-size="17">opuesto</text><text x="205" y="125" font-size="17" transform="rotate(-29 205 125)">Hipotenusa</text><text x="374" y="245" font-size="14">90°</text>
+</svg>
+<div class="formula">sen(θ) = <span class="frac"><span class="num">cateto opuesto</span><span class="den">hipotenusa</span></span></div><div class="formula">cos(θ) = <span class="frac"><span class="num">cateto adyacente</span><span class="den">hipotenusa</span></span></div><div class="formula">tan(θ) = <span class="frac"><span class="num">cateto opuesto</span><span class="den">cateto adyacente</span></span></div>
+<p>Las funciones recíprocas son: cosecante = <span class="frac"><span class="num">1</span><span class="den">sen</span></span>, secante = <span class="frac"><span class="num">1</span><span class="den">cos</span></span> y cotangente = <span class="frac"><span class="num">1</span><span class="den">tan</span></span>.</p>
+<h3>Cómo decidir qué razón usar</h3>
+<ol><li>Marca el ángulo de referencia θ.</li><li>Ubica la hipotenusa: está frente al ángulo recto.</li><li>Respecto a θ, el lado que queda enfrente es el opuesto; el que toca a θ y no es hipotenusa es el adyacente.</li><li>Compara los lados que conoces y el que buscas. Elige sen, cos o tan según la fórmula.</li></ol>
+<h3>Cinco ejemplos resueltos</h3>
+<div class="example"><h4>Ejemplo 1. Calcular el seno</h4><p>Un triángulo tiene cateto opuesto de 3 cm e hipotenusa de 5 cm. Calcula sen(θ).</p><div class="step">1. La palabra “opuesto” nos indica que usamos el lado que está frente a θ. La hipotenusa es el lado más largo.</div><div class="step">2. Usamos seno porque relaciona opuesto e hipotenusa: sen(θ) = <span class="frac"><span class="num">opuesto</span><span class="den">hipotenusa</span></span>.</div><div class="step">3. Sustituimos los datos: sen(θ) = <span class="frac"><span class="num">3</span><span class="den">5</span></span>.</div><div class="step">4. Dividimos 3 entre 5: <b>sen(θ) = 0.6</b>.</div></div>
+<div class="example"><h4>Ejemplo 2. Calcular el coseno</h4><p>El cateto adyacente mide 4 cm y la hipotenusa 5 cm.</p><div class="step">1. Se conocen adyacente e hipotenusa, por eso corresponde coseno.</div><div class="step">2. cos(θ) = <span class="frac"><span class="num">adyacente</span><span class="den">hipotenusa</span></span>.</div><div class="step">3. Sustituimos: cos(θ) = <span class="frac"><span class="num">4</span><span class="den">5</span></span>.</div><div class="step">4. Dividimos: <b>cos(θ) = 0.8</b>.</div></div>
+<div class="example"><h4>Ejemplo 3. Calcular la tangente</h4><p>El cateto opuesto mide 6 cm y el adyacente 8 cm.</p><div class="step">1. Tangente relaciona los dos catetos, no utiliza la hipotenusa.</div><div class="step">2. tan(θ) = <span class="frac"><span class="num">opuesto</span><span class="den">adyacente</span></span>.</div><div class="step">3. Sustituimos: tan(θ) = <span class="frac"><span class="num">6</span><span class="den">8</span></span>.</div><div class="step">4. Simplificamos dividiendo ambos números entre 2: <span class="frac"><span class="num">6</span><span class="den">8</span></span> = <span class="frac"><span class="num">3</span><span class="den">4</span></span> = <b>0.75</b>.</div></div>
+<div class="example"><h4>Ejemplo 4. Encontrar un ángulo con seno</h4><p>Si sen(θ) = 0.5, encuentra θ (ángulo agudo).</p><div class="step">1. Ya conocemos el valor del seno; necesitamos recuperar el ángulo.</div><div class="step">2. Usamos la función inversa: θ = sen⁻¹(0.5).</div><div class="step">3. En la calculadora, selecciona grados (DEG) y calcula arcsen(0.5).</div><div class="step">4. <b>θ = 30°</b>, porque el seno de 30° es 0.5.</div></div>
+<div class="example"><h4>Ejemplo 5. Encontrar un lado con tangente</h4><p>Un ángulo mide 45° y el cateto adyacente 7 cm. Calcula el opuesto.</p><div class="step">1. Buscamos opuesto y conocemos adyacente; usamos tangente.</div><div class="step">2. tan(45°) = <span class="frac"><span class="num">opuesto</span><span class="den">7</span></span>.</div><div class="step">3. Como tan(45°) = 1, queda 1 = <span class="frac"><span class="num">opuesto</span><span class="den">7</span></span>.</div><div class="step">4. Multiplicamos ambos lados por 7: opuesto = 7 × 1 = <b>7 cm</b>.</div></div>
+<div class="note"><b>Importante:</b> para ángulos, revisa que tu calculadora esté en DEG si trabajas en grados. Si está en RAD, dará otro resultado.</div>
+</section>
+
+<section class="topic" id="pit">
+<h2>2. Teorema de Pitágoras</h2>
+<p>Se usa únicamente en triángulos rectángulos. Afirma que el cuadrado de la hipotenusa equivale a la suma de los cuadrados de los catetos.</p>
+<svg class="diagram" viewBox="0 0 500 300" role="img" aria-label="Triángulo rectángulo con catetos a y b e hipotenusa c">
+<path d="M95 235 L390 235 L390 55 Z" fill="#eaf1ff" stroke="#2457a7" stroke-width="3"/><path d="M370 235 L370 215 L390 215" fill="none" stroke="#111" stroke-width="2"/>
+<text x="230" y="260" font-size="20">a</text><text x="405" y="150" font-size="20">b</text><text x="220" y="125" font-size="20" transform="rotate(-31 220 125)">c</text><text x="365" y="255" font-size="14">90°</text>
+<text x="70" y="25" font-size="16" fill="#536174">c = hipotenusa; a y b = catetos</text></svg>
+<div class="tip"><b>Visualiza el teorema:</b> imagina un cuadrado construido sobre cada lado del triángulo. El área del cuadrado del lado más largo (c) equivale a la suma de las áreas de los cuadrados de los catetos (a y b). Por eso se suman los cuadrados de los catetos.</div>
+<h3>Despejes que debes reconocer</h3><div class="formula">c² = a² + b²  →  c = √(a² + b²)</div><div class="formula">a² = c² − b²  →  a = √(c² − b²)</div><div class="formula">b² = c² − a²  →  b = √(c² − a²)</div>
+<p>La raíz cuadrada se usa al final porque buscamos la longitud, no su cuadrado.</p>
+<h3>Cinco ejemplos resueltos</h3>
+<div class="example"><h4>Ejemplo 1. Encontrar la hipotenusa (3 y 4)</h4><div class="step">1. Datos: a = 3, b = 4; buscamos c.</div><div class="step">2. Fórmula: c² = a² + b².</div><div class="step">3. Sustituimos: c² = 3² + 4² = 9 + 16 = 25.</div><div class="step">4. Sacamos raíz: c = √25 = <b>5</b>.</div></div>
+<div class="example"><h4>Ejemplo 2. Encontrar la hipotenusa (5 y 12)</h4><div class="step">1. Datos: a = 5, b = 12.</div><div class="step">2. c² = 5² + 12².</div><div class="step">3. Elevamos: 25 + 144 = 169.</div><div class="step">4. c = √169 = <b>13</b>.</div></div>
+<div class="example"><h4>Ejemplo 3. Encontrar un cateto (hipotenusa 10, otro cateto 6)</h4><div class="step">1. Datos: c = 10, b = 6; buscamos a.</div><div class="step">2. Despejamos: a² = c² − b². Restamos porque la suma de los catetos al cuadrado es igual a c².</div><div class="step">3. Sustituimos: a² = 10² − 6² = 100 − 36 = 64.</div><div class="step">4. a = √64 = <b>8</b>.</div></div>
+<div class="example"><h4>Ejemplo 4. Encontrar un cateto (hipotenusa 17, otro cateto 8)</h4><div class="step">1. Datos: c = 17, a = 8; buscamos b.</div><div class="step">2. b² = c² − a².</div><div class="step">3. b² = 17² − 8² = 289 − 64 = 225.</div><div class="step">4. b = √225 = <b>15</b>.</div></div>
+<div class="example"><h4>Ejemplo 5. Problema de una escalera</h4><p>Una escalera está apoyada en una pared. Su base está a 5 m de la pared y alcanza 12 m de altura. ¿Cuánto mide?</p><div class="step">1. La pared y el piso forman 90°, así que tenemos un triángulo rectángulo.</div><div class="step">2. La escalera queda frente al ángulo recto: es la hipotenusa.</div><div class="step">3. c² = 5² + 12² = 25 + 144 = 169.</div><div class="step">4. c = √169 = <b>13 m</b>.</div></div>
+</section>
+
+<section class="topic" id="ident">
+<h2>3. Identidades trigonométricas</h2>
+<p>Una identidad trigonométrica es una igualdad verdadera para todos los ángulos donde las expresiones están definidas. No es una ecuación que solo funciona para un ángulo específico.</p>
+<h3>Identidades fundamentales</h3>
+<div class="formula">sen²(x) + cos²(x) = 1</div><div class="formula">tan(x) = <span class="frac"><span class="num">sen(x)</span><span class="den">cos(x)</span></span></div><div class="formula">1 + tan²(x) = sec²(x)</div><div class="formula">1 + cot²(x) = csc²(x)</div>
+<p>Recuerda que sen²(x) significa [sen(x)]²: primero calculas el seno y después elevas ese resultado al cuadrado.</p>
+<h3>Cinco ejemplos resueltos</h3>
+<div class="example"><h4>Ejemplo 1. Hallar cos(x) si sen(x) = <span class="frac"><span class="num">3</span><span class="den">5</span></span> y x es agudo</h4><div class="step">1. Partimos de sen²(x) + cos²(x) = 1.</div><div class="step">2. Sustituimos sen(x) = <span class="frac"><span class="num">3</span><span class="den">5</span></span>: (<span class="frac"><span class="num">3</span><span class="den">5</span></span>)² + cos²(x) = 1.</div><div class="step">3. Elevamos la fracción: <span class="frac"><span class="num">9</span><span class="den">25</span></span> + cos²(x) = 1.</div><div class="step">4. Restamos <span class="frac"><span class="num">9</span><span class="den">25</span></span>: cos²(x) = 1 − <span class="frac"><span class="num">9</span><span class="den">25</span></span> = <span class="frac"><span class="num">16</span><span class="den">25</span></span>.</div><div class="step">5. Raíz cuadrada: cos(x) = ±4/5. Como x es agudo, el coseno es positivo: <b>4/5</b>.</div></div>
+<div class="example"><h4>Ejemplo 2. Simplificar <span class="frac"><span class="num">sen(x)</span><span class="den">cos(x)</span></span></h4><div class="step">1. Reconocemos la identidad tan(x) = <span class="frac"><span class="num">sen(x)</span><span class="den">cos(x)</span></span>.</div><div class="step">2. La expresión dada tiene exactamente ese cociente.</div><div class="step">3. Por lo tanto, se reemplaza el cociente por <b>tan(x)</b>, siempre que cos(x) ≠ 0.</div></div>
+<div class="example"><h4>Ejemplo 3. Calcular sec(x) si tan(x) = <span class="frac"><span class="num">3</span><span class="den">4</span></span></h4><div class="step">1. Usamos 1 + tan²(x) = sec²(x).</div><div class="step">2. Sustituimos: 1 + (<span class="frac"><span class="num">3</span><span class="den">4</span></span>)² = sec²(x).</div><div class="step">3. 1 + <span class="frac"><span class="num">9</span><span class="den">16</span></span> = <span class="frac"><span class="num">16</span><span class="den">16</span></span> + <span class="frac"><span class="num">9</span><span class="den">16</span></span> = <span class="frac"><span class="num">25</span><span class="den">16</span></span>.</div><div class="step">4. Sec(x) = ±√(<span class="frac"><span class="num">25</span><span class="den">16</span></span>) = ±<span class="frac"><span class="num">5</span><span class="den">4</span></span>. Si x es agudo, <b>sec(x) = <span class="frac"><span class="num">5</span><span class="den">4</span></span></b>.</div></div>
+<div class="example"><h4>Ejemplo 4. Simplificar 1 − sen²(x)</h4><div class="step">1. Partimos de sen²(x) + cos²(x) = 1.</div><div class="step">2. Restamos sen²(x) a ambos lados: cos²(x) = 1 − sen²(x).</div><div class="step">3. La expresión se convierte en <b>cos²(x)</b>.</div></div>
+<div class="example"><h4>Ejemplo 5. Calcular csc(x) si cot(x) = 2</h4><div class="step">1. Usamos 1 + cot²(x) = csc²(x).</div><div class="step">2. Sustituimos: 1 + 2² = csc²(x).</div><div class="step">3. 1 + 4 = 5, entonces csc²(x) = 5.</div><div class="step">4. Sacamos raíz: csc(x) = ±√5. Para un ángulo agudo, <b>csc(x) = √5</b>.</div></div>
+<div class="note"><b>Ojo con el signo:</b> al sacar raíz de una expresión al cuadrado aparecen ±. El cuadrante del ángulo determina cuál signo corresponde.</div>
+</section>
+
+<section class="topic" id="logs">
+<h2>4. Logaritmos</h2>
+<p>Un logaritmo responde a esta pregunta: ¿a qué exponente debo elevar la base para obtener un número? La forma logarítmica y la exponencial son equivalentes.</p>
+<div class="formula">log<sub>b</sub>(N) = x  ⇔  b<sup>x</sup> = N</div>
+<p>Condiciones: la base debe ser positiva y distinta de 1; el argumento N debe ser positivo.</p>
+<h3>Propiedades principales</h3><div class="formula">log<sub>b</sub>(MN) = log<sub>b</sub>(M) + log<sub>b</sub>(N)</div><div class="formula">log<sub>b</sub>(<span class="frac"><span class="num">M</span><span class="den">N</span></span>) = log<sub>b</sub>(M) − log<sub>b</sub>(N)</div><div class="formula">log<sub>b</sub>(M<sup>p</sup>) = p · log<sub>b</sub>(M)</div><div class="formula">log<sub>b</sub>(1) = 0; &nbsp; log<sub>b</sub>(b) = 1</div>
+<h3>Cinco ejemplos resueltos</h3>
+<div class="example"><h4>Ejemplo 1. Calcular log₂(8)</h4><div class="step">1. Preguntamos: ¿2 elevado a qué número da 8?</div><div class="step">2. Probamos potencias: 2¹ = 2; 2² = 4; 2³ = 8.</div><div class="step">3. El exponente que produce 8 es 3.</div><div class="step">4. <b>log₂(8) = 3</b>.</div></div>
+<div class="example"><h4>Ejemplo 2. Calcular log₁₀(1000)</h4><div class="step">1. Buscamos x en 10ˣ = 1000.</div><div class="step">2. Sabemos que 10 × 10 × 10 = 1000, es decir, 10³ = 1000.</div><div class="step">3. El exponente es 3, por lo tanto <b>log₁₀(1000) = 3</b>.</div></div>
+<div class="example"><h4>Ejemplo 3. Resolver log₃(x) = 4</h4><div class="step">1. Convertimos a forma exponencial: 3⁴ = x.</div><div class="step">2. Calculamos 3 × 3 × 3 × 3 = 81.</div><div class="step">3. <b>x = 81</b>.</div></div>
+<div class="example"><h4>Ejemplo 4. Desarrollar log₂(8 × 4)</h4><div class="step">1. Aplicamos la propiedad del producto: log₂(8 × 4) = log₂(8) + log₂(4).</div><div class="step">2. log₂(8) = 3 porque 2³ = 8.</div><div class="step">3. log₂(4) = 2 porque 2² = 4.</div><div class="step">4. Sumamos: 3 + 2 = <b>5</b>. Comprobación: 8 × 4 = 32 y 2⁵ = 32.</div></div>
+<div class="example"><h4>Ejemplo 5. Desarrollar log₅(<span class="frac"><span class="num">25</span><span class="den">5</span></span>)</h4><div class="step">1. Aplicamos la propiedad del cociente: log₅(<span class="frac"><span class="num">25</span><span class="den">5</span></span>) = log₅(25) − log₅(5).</div><div class="step">2. log₅(25) = 2 porque 5² = 25.</div><div class="step">3. log₅(5) = 1 porque 5¹ = 5.</div><div class="step">4. Restamos: 2 − 1 = <b>1</b>. Comprobación: <span class="frac"><span class="num">25</span><span class="den">5</span></span> = 5 y log₅(5) = 1.</div></div>
+</section>
+
+<section class="game" id="juegos">
+<h2>Minijuegos matemáticos</h2>
+<p>¡Ahora te toca! Cada juego tiene retroalimentación para que sepas si acertaste y puedas corregir.</p>
+<div class="card">
+<h3>Juego 1. Reto relámpago</h3><p>Responde las preguntas y pulsa “Revisar”.</p>
+<div id="quiz"></div><button onclick="checkQuiz()">Revisar respuestas</button> <span class="score" id="quizScore"></span>
+</div>
+<div class="card" style="margin-top:16px">
+<h3>Juego 2. Memorama de matemáticas</h3><p>Encuentra las parejas: cada concepto debe emparejarse con su resultado o definición. Toca dos tarjetas para voltearlas.</p>
+<div class="score" id="memoryStatus">Parejas: 0 de 6 | Intentos: 0</div><div class="memory" id="memory"></div><p><button class="secondary" onclick="startMemory()">Reiniciar memorama</button></p>
+</div>
+<div class="card" style="margin-top:16px">
+<h3>Juego 3. Desbloquea la caja</h3><p>Resuelve los tres candados. Cada respuesta correcta desbloquea el siguiente.</p>
+<div id="locks"></div><div class="score" id="lockStatus">Candados abiertos: 0 de 3</div>
+</div>
+<div class="card" style="margin-top:16px">
+<h3>Juego 4. ¿Qué fórmula necesito?</h3><p>Elige la fórmula adecuada para cada situación.</p>
+<div id="formulaGame"></div><button onclick="checkFormula()">Comprobar</button> <span id="formulaScore" class="score"></span>
+</div>
+</section>
+<div class="footer">Guía de estudio • Matemáticas • Practica con calma y muestra tus procedimientos.</div>
+</main>
+<script>
+const frac=(a,b)=>`<span class="frac"><span class="num">${a}</span><span class="den">${b}</span></span>`;
+const quizData=[
+ {q:`En un triángulo rectángulo, ¿qué razón es <span class="frac"><span class="num">opuesto</span><span class="den">hipotenusa</span></span>?`,o:["Seno","Coseno","Tangente"],a:0,e:"El seno relaciona el cateto opuesto con la hipotenusa."},
+ {q:"Si los catetos miden 6 y 8, ¿cuánto mide la hipotenusa?",o:["10","12","14"],a:0,e:"6² + 8² = 36 + 64 = 100; √100 = 10."},
+ {q:"¿Cuál identidad es fundamental?",o:["sen²x + cos²x = 1","sen x + cos x = 1","tan²x − sec²x = 1"],a:0,e:"La identidad pitagórica básica es sen²x + cos²x = 1."},
+ {q:"¿Cuánto vale log₂(16)?",o:["3","4","8"],a:1,e:"2⁴ = 16, así que el logaritmo vale 4."},
+ {q:`Si cos(θ) = <span class="frac"><span class="num">adyacente</span><span class="den">hipotenusa</span></span>, ¿qué lado falta en esa razón?`,o:["Opuesto","Adyacente","Hipotenusa"],a:0,e:"El coseno usa adyacente e hipotenusa; el lado que no aparece es el opuesto."},
+ {q:"Si c = 13 y un cateto = 5, ¿cuánto mide el otro cateto?",o:["8","12","18"],a:1,e:"√(13² − 5²) = √(169 − 25) = √144 = 12."}
+];
+function buildQuiz(){const el=document.getElementById('quiz');el.innerHTML=quizData.map((q,i)=>`<div class="question"><b>${i+1}. ${q.q}</b><br>${q.o.map((x,j)=>`<label style="display:block"><input type="radio" name="q${i}" value="${j}"> ${x}</label>`).join('')}<div id="qf${i}"></div></div>`).join('')}
+function checkQuiz(){let n=0;quizData.forEach((q,i)=>{let v=document.querySelector(`input[name=q${i}]:checked`);let f=document.getElementById('qf'+i);if(v&&+v.value===q.a){n++;f.className='feedback ok';f.textContent='¡Correcto! '+q.e}else{f.className='feedback bad';f.textContent='Revisa: '+q.e}});document.getElementById('quizScore').textContent=`Resultado: ${n}/${quizData.length}`}
+const pairs=[["sen(θ)",`<span class="frac"><span class="num">opuesto</span><span class="den">hipotenusa</span></span>`],["cos(θ)",`<span class="frac"><span class="num">adyacente</span><span class="den">hipotenusa</span></span>`],["tan(θ)",`<span class="frac"><span class="num">opuesto</span><span class="den">adyacente</span></span>`],["Pitágoras","a² + b² = c²"],["log₂(8)","3"],["sen²x + cos²x","1"]];
+let deck=[],first=null,lock=false,matches=0,tries=0;
+function startMemory(){deck=pairs.flatMap((p,i)=>[{id:i,text:p[0]},{id:i,text:p[1]}]).sort(()=>Math.random()-.5);first=null;lock=false;matches=0;tries=0;renderMemory()}
+function renderMemory(){document.getElementById('memoryStatus').textContent=`Parejas: ${matches} de 6 | Intentos: ${tries}`;document.getElementById('memory').innerHTML=deck.map((c,i)=>`<button class="tile" id="tile${i}" onclick="flip(${i})">?</button>`).join('')}
+function flip(i){if(lock||deck[i].done||document.getElementById('tile'+i).classList.contains('revealed'))return;let el=document.getElementById('tile'+i);el.innerHTML=deck[i].text;el.classList.add('revealed');if(first===null){first=i;return}tries++;let j=first;first=null;if(deck[i].id===deck[j].id){deck[i].done=deck[j].done=true;document.getElementById('tile'+i).classList.add('matched');document.getElementById('tile'+j).classList.add('matched');matches++;document.getElementById('memoryStatus').textContent=`Parejas: ${matches} de 6 | Intentos: ${tries}`;if(matches===6)document.getElementById('memoryStatus').textContent+= " — ¡Memorama completado!"}else{lock=true;setTimeout(()=>{[i,j].forEach(k=>{let x=document.getElementById('tile'+k);x.textContent='?';x.classList.remove('revealed')});lock=false},850)}document.getElementById('memoryStatus').textContent=`Parejas: ${matches} de 6 | Intentos: ${tries}`}
+const locks=[{q:"Un triángulo tiene catetos 9 y 12. ¿Hipotenusa?",a:"15",hint:"√(9² + 12²) = √225."},{q:"¿Cuánto vale log₃(27)?",a:"3",hint:"3³ = 27."},{q:"Si sen(x)=5/13 y x es agudo, ¿cuánto vale cos(x)? Escribe la fracción.",a:"12/13",hint:"cos²x = 1 − 25/169 = 144/169; raíz = 12/13."}];let unlocked=0;
+function buildLocks(){unlocked=0;renderLocks()}
+function renderLocks(){document.getElementById('locks').innerHTML=locks.map((l,i)=>`<div class="question"><b>Candado ${i+1}: ${l.q}</b><br><input id="lock${i}" ${i>unlocked?'disabled':''} placeholder="Tu respuesta"><button onclick="tryLock(${i})" ${i>unlocked?'disabled':''}>Abrir</button><div id="lockf${i}"></div></div>`).join('');document.getElementById('lockStatus').textContent=`Candados abiertos: ${unlocked} de 3`}
+function tryLock(i){let v=document.getElementById('lock'+i).value.trim().replace(/\s/g,'').replace(',','.');let a=locks[i].a;if(v===a){document.getElementById('lockf'+i).className='feedback ok';document.getElementById('lockf'+i).textContent='¡Candado abierto!';if(i===unlocked)unlocked++;renderLocks()}else{document.getElementById('lockf'+i).className='feedback bad';document.getElementById('lockf'+i).innerHTML='Todavía no. Pista: '+locks[i].hint}}
+const formulaQs=[{q:"Conoces el cateto opuesto y la hipotenusa. ¿Qué razón usas?",o:[`sen = <span class="frac"><span class="num">opuesto</span><span class="den">hipotenusa</span></span>`,`cos = <span class="frac"><span class="num">adyacente</span><span class="den">hipotenusa</span></span>`,`tan = <span class="frac"><span class="num">opuesto</span><span class="den">adyacente</span></span>`],a:0},{q:"Conoces los dos catetos y buscas la hipotenusa.",o:["logaritmo","Pitágoras","Identidad de cociente"],a:1},{q:"Necesitas convertir log₄(64) a una igualdad con potencias.",o:["4 + x = 64","4 × x = 64","4ˣ = 64"],a:2}];
+function buildFormula(){document.getElementById('formulaGame').innerHTML=formulaQs.map((q,i)=>`<div class="question"><b>${i+1}. ${q.q}</b>${q.o.map((o,j)=>`<label style="display:block"><input type="radio" name="f${i}" value="${j}"> ${o}</label>`).join('')}<div id="ff${i}"></div></div>`).join('')}
+function checkFormula(){let n=0;formulaQs.forEach((q,i)=>{let v=document.querySelector(`input[name=f${i}]:checked`),f=document.getElementById('ff'+i);if(v&&+v.value===q.a){n++;f.className='feedback ok';f.textContent='¡Bien elegido!'}else{f.className='feedback bad';f.textContent='Vuelve a revisar qué datos conoces y qué necesitas encontrar.'}});document.getElementById('formulaScore').textContent=`Resultado: ${n}/${formulaQs.length}`}
+buildQuiz();startMemory();buildLocks();buildFormula();
+</script>
+</body></html>

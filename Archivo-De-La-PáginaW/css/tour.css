@@ -1,0 +1,311 @@
+/* Piezas que flotan sobre el recorrido:
+   - Riel de ruta (arriba a la izquierda): paradas numeradas + avance del scroll + nombre de la vista.
+   - Fila de tarjetas de edificios (abajo): aparece con los puntos, en la panorámica derecha.
+   Solo se animan transform y opacity. El riel va sin desenfoque de fondo (la imagen de debajo cambia
+   en cada frame); las tarjetas sí lo llevan porque viven sobre la escena final, que está quieta. */
+
+/* --- Riel de ruta (js/ui/tour-rail.js) --------------------------------------------------------------- */
+.rail {
+  position: absolute;
+  z-index: 6;
+  top: calc(var(--header-h) + var(--s-2));
+  left: var(--margen);
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  min-height: var(--control-icono);
+  padding: var(--s-2) var(--s-4);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-pill);
+  background: var(--material-grueso);
+  color: var(--blanco);
+  font: var(--peso-medio) var(--t-label)/1 var(--fuente-titulos);
+  letter-spacing: var(--tracking-ui);
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(calc(var(--s-2) * -1));
+  transition: opacity var(--dur-ui-out) var(--ease-out), transform var(--dur-ui-out) var(--ease-out),
+    visibility 0s linear var(--dur-ui-out);
+  pointer-events: none;
+}
+
+html[data-state='SCROLL_TOUR'] .rail,
+html[data-state='HOTSPOTS'] .rail {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-duration: var(--dur-entrada), var(--dur-entrada), 0s;
+  transition-delay: 0s;
+}
+
+.rail__stops {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.rail__stop {
+  color: var(--tinta-tenue);
+  font-variant-numeric: tabular-nums;
+}
+
+.rail__stop.is-done,
+.rail__stop.is-current {
+  color: var(--blanco);
+}
+
+.rail__track {
+  width: clamp(var(--s-6), 3.4vw, var(--s-8));
+  height: 2px;
+  overflow: clip;
+  border-radius: var(--radio-pill);
+  background: var(--linea);
+}
+
+/* El avance es un scaleX que pone el JS en cada frame (sin transición: sigue al scroll 1:1). */
+.rail__fill {
+  display: block;
+  height: 100%;
+  background: var(--blanco);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+/* Todos los nombres ocupan la misma celda: el ancho es el del más largo y no salta al cambiar.
+   El nombre nuevo sube un poco mientras el viejo se va. */
+.rail__names {
+  display: grid;
+  padding-left: var(--s-4);
+  border-left: 1px solid var(--linea);
+}
+
+.rail__name {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translateY(var(--s-1));
+  transition: opacity var(--dur-ui-out) var(--ease-out), transform var(--dur-ui-out) var(--ease-out);
+}
+
+.rail__name.is-current {
+  opacity: 1;
+  transform: none;
+  transition-duration: var(--dur-ui);
+}
+
+/* --- Fila de tarjetas de edificios (js/ui/building-dock.js) ------------------------------------------- */
+.dock {
+  position: absolute;
+  z-index: 6;
+  right: var(--margen);
+  /* Al final del recorrido la hoja clara asoma --radio-xl por abajo: la fila queda por encima. */
+  bottom: calc(var(--radio-xl) + var(--s-3));
+  left: var(--margen);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--dur-ui-out) var(--ease-out), visibility 0s linear var(--dur-ui-out);
+}
+
+html[data-state='HOTSPOTS'] .dock {
+  opacity: 1;
+  visibility: visible;
+  transition-duration: var(--dur-ui), 0s;
+  transition-delay: 0s;
+}
+
+/* Al aparecer, la etiqueta y las tarjetas suben una tras otra (escalón corto; fill "backwards" para no
+   pisar el hover ni la respuesta al pulsar). */
+html[data-state='HOTSPOTS'] .dock__label,
+html[data-state='HOTSPOTS'] .dock__list > li {
+  animation: dock-entra var(--dur-ui) var(--ease-out) backwards;
+}
+
+html[data-state='HOTSPOTS'] .dock__list > li:nth-child(1) { animation-delay: calc(var(--escalon) * 1); }
+html[data-state='HOTSPOTS'] .dock__list > li:nth-child(2) { animation-delay: calc(var(--escalon) * 1.8); }
+html[data-state='HOTSPOTS'] .dock__list > li:nth-child(3) { animation-delay: calc(var(--escalon) * 2.4); }
+html[data-state='HOTSPOTS'] .dock__list > li:nth-child(n + 4) { animation-delay: calc(var(--escalon) * 2.9); }
+
+@keyframes dock-entra {
+  from { opacity: 0; transform: translateY(var(--s-3)); }
+}
+
+/* La etiqueta va sobre la foto: lleva su propio material para leerse. */
+.dock__label {
+  border-color: var(--linea);
+  background: var(--material-grueso);
+  color: var(--blanco);
+}
+
+.dock__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr));
+  gap: var(--hueco);
+  margin-top: var(--s-3);
+}
+
+/* Ficha en dos renglones: punto y acción arriba, nombre y semestres abajo a todo el ancho
+   (así "Semestres 1 y 2" o "Taller de aeronáutica" nunca se cortan, ni a 1024 px). */
+.dock__card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'pin accion'
+    'texto texto';
+  align-items: center;
+  gap: var(--s-3) var(--s-4);
+  width: 100%;
+  height: 100%;
+  padding: var(--s-4) var(--s-4) var(--s-4) var(--s-5);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-l);
+  background: var(--material-grueso);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  color: var(--blanco);
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--dur-pop-out) var(--ease-out);
+}
+
+/* Mini punto: el mismo dibujo que el hotspot de la foto, para leer qué tarjeta es qué punto. */
+.dock__pin {
+  position: relative;
+  display: block;
+  grid-area: pin;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.dock__pin::before,
+.dock__pin::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  border-radius: 50%;
+}
+
+.dock__pin::before {
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1.5px solid var(--tinta-suave);
+}
+
+.dock__pin::after {
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--blanco);
+}
+
+.dock__text {
+  display: block;
+  grid-area: texto;
+  min-width: 0;
+}
+
+.dock__name {
+  display: block;
+  overflow: hidden;
+  font: var(--peso-medio) var(--t-body)/var(--interlineado-ui) var(--fuente-titulos);
+  letter-spacing: var(--tracking-ui);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dock__meta {
+  display: block;
+  margin-top: var(--s-1);
+  overflow: hidden;
+  color: var(--tinta-suave);
+  font: var(--peso-texto) var(--t-label)/var(--interlineado-ui) var(--fuente-texto);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dock__go,
+.dock__soon {
+  grid-area: accion;
+  justify-self: end;
+}
+
+.dock__go {
+  display: grid;
+  place-items: center;
+  width: var(--circulo);
+  height: var(--circulo);
+  border-radius: 50%;
+  background: var(--blanco);
+  color: var(--negro);
+}
+
+.dock__go > .ico-flecha {
+  transition: transform var(--dur-hover) var(--ease-out);
+}
+
+/* Disponible: se eleva 2px con el cursor, el borde se aclara y la flecha avanza; al pulsar se hunde. */
+@media (hover: hover) and (pointer: fine) {
+  .dock__card:not([aria-disabled='true']):hover {
+    border-color: var(--linea-fuerte);
+    transform: translateY(calc(var(--hover-elevar) * -1));
+    transition-duration: var(--dur-hover);
+  }
+
+  .dock__card:not([aria-disabled='true']):hover .dock__go > .ico-flecha {
+    transform: translate(calc(var(--hover-flecha) * 0.75), calc(var(--hover-flecha) * -0.75));
+  }
+}
+
+.dock__card:not([aria-disabled='true']):active {
+  transform: scale(var(--press-escala-tarjeta));
+  transition-duration: var(--dur-press);
+}
+
+/* Todavía no disponible: punto apagado, sin flecha, con la ficha neutra "Próximamente". */
+.dock__card[aria-disabled='true'] {
+  cursor: default;
+}
+
+.dock__card[aria-disabled='true'] .dock__name {
+  color: var(--tinta-suave);
+}
+
+.dock__card[aria-disabled='true'] .dock__pin::before {
+  border-color: var(--linea-fuerte);
+}
+
+.dock__card[aria-disabled='true'] .dock__pin::after {
+  background: var(--tinta-tenue);
+}
+
+.dock__soon {
+  padding: var(--s-2) var(--s-3);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-pill);
+  color: var(--tinta-suave);
+  font: var(--peso-medio) var(--t-label)/1 var(--fuente-titulos);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rail,
+  .rail__name {
+    transform: none;
+  }
+
+  html[data-state='HOTSPOTS'] .dock__label,
+  html[data-state='HOTSPOTS'] .dock__list > li {
+    animation-name: dock-aparece;
+  }
+
+  .dock__card:not([aria-disabled='true']):hover,
+  .dock__card:not([aria-disabled='true']):active,
+  .dock__card:not([aria-disabled='true']):hover .dock__go > .ico-flecha {
+    transform: none;
+  }
+}
+
+@keyframes dock-aparece {
+  from { opacity: 0; }
+}

@@ -1,0 +1,454 @@
+/* Panel de edificio (entra y sale por la derecha) y botón X.
+   El botón X es independiente del panel: existe desde TRANSITION_IN para poder cancelar a mitad de camino.
+   Movimiento: el panel entra con la curva de "drawer" y sale más rápido; su contenido entra escalonado
+   desde el mismo lado (derecha). Solo transform y opacity. */
+.close-btn {
+  position: fixed;
+  z-index: var(--z-cerrar);
+  top: calc(var(--header-h) + var(--s-4));
+  right: calc(var(--margen) + var(--s-4));
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: var(--control-icono);
+  height: var(--control-icono);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--blanco);
+  color: var(--negro);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(0.9);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity var(--dur-ui-out) var(--ease-out), transform var(--dur-ui-out) var(--ease-out),
+    visibility 0s linear var(--dur-ui-out);
+}
+
+/* Hover: capa oscura que funde (solo opacity). */
+.close-btn::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--papel-velo-hover);
+  opacity: 0;
+  transition: opacity var(--dur-hover) ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .close-btn:hover::after {
+    opacity: 1;
+  }
+}
+
+.close-btn:focus-visible {
+  box-shadow: var(--halo-foco);
+}
+
+html[data-state='TRANSITION_IN'] .close-btn,
+html[data-state='BUILDING_PANEL'] .close-btn,
+html[data-state='TRANSITION_OUT'] .close-btn {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-duration: var(--dur-ui), var(--dur-ui), 0s;
+  transition-delay: 0s;
+}
+
+html[data-state] .close-btn:active {
+  transform: scale(var(--press-escala));
+  transition-duration: var(--dur-press);
+}
+
+/* --- Panel ------------------------------------------------------------------------------------------ */
+/* El panel mide lo que su contenido (sin una losa vacía si aún no hay materias) y crece hasta el
+   borde inferior; a partir de ahí la hoja tiene su propio scroll. */
+.panel {
+  position: fixed;
+  z-index: var(--z-panel);
+  top: var(--header-h);
+  right: var(--margen);
+  display: flex;
+  flex-direction: column;
+  width: clamp(24rem, 38vw, 34rem);
+  max-height: calc(100dvh - var(--header-h) - var(--margen));
+  transform: translateX(calc(100% + var(--margen)));
+  transition: transform var(--dur-panel-out) var(--ease-out);
+}
+
+.panel.is-open {
+  transform: none;
+  transition: transform var(--dur-panel) var(--ease-drawer);
+}
+
+/* Superficie grande = material más grueso y sombra más profunda. */
+.panel__sheet {
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 0;
+  padding: clamp(var(--s-5), 2.4vw, var(--s-6));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--barra) transparent;
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-xl);
+  background: var(--material-grueso);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  box-shadow: var(--sombra-panel);
+}
+
+/* El contenido llega detrás del panel, desde el mismo lado, uno tras otro. */
+.panel.is-open .panel__sheet > * {
+  animation: panel-entra var(--dur-entrada) var(--ease-out) backwards;
+  animation-delay: calc(var(--dur-panel) * 0.2 + var(--escalon) * var(--k, 0));
+}
+
+.panel__sheet > :nth-child(2) { --k: 1; }
+.panel__sheet > :nth-child(3) { --k: 1.8; }
+.panel__sheet > :nth-child(4) { --k: 2.4; }
+.panel__sheet > :nth-child(n + 5) { --k: 2.9; }
+
+@keyframes panel-entra {
+  from { opacity: 0; transform: translateX(var(--s-5)); }
+}
+
+@keyframes panel-aparece {
+  from { opacity: 0; }
+}
+
+/* Deja libre la esquina del botón X en la primera línea del título. */
+.panel__title {
+  padding-right: var(--control-icono);
+  font: var(--peso-medio) var(--t-h2)/var(--interlineado-display) var(--fuente-titulos);
+  letter-spacing: var(--tracking-display);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.panel__meta {
+  margin-top: var(--s-3);
+  color: var(--tinta-suave);
+  font: var(--peso-medio) var(--t-body)/var(--interlineado-ui) var(--fuente-texto);
+  letter-spacing: var(--tracking-ui);
+}
+
+.panel__text {
+  max-width: var(--medida);
+  margin-top: var(--s-5);
+  color: var(--tinta-suave);
+  text-wrap: pretty;
+}
+
+/* "Materias": abre un grupo nuevo (filete arriba, más aire arriba que abajo). */
+.panel__subtitle {
+  align-self: stretch;
+  margin-top: var(--s-7);
+  padding-top: var(--s-5);
+  border-top: 1px solid var(--linea);
+  color: var(--tinta-tenue);
+  font: var(--peso-medio) var(--t-label)/1 var(--fuente-titulos);
+  letter-spacing: var(--tracking-ui);
+}
+
+/* Estado vacío: una ficha tranquila con icono de libro (no un recuadro punteado). */
+.panel__empty {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  gap: var(--s-4);
+  margin-top: var(--s-4);
+  padding: var(--s-5);
+  border-radius: var(--radio-l);
+  background: var(--superficie);
+  color: var(--tinta-suave);
+  text-wrap: pretty;
+}
+
+.panel__empty::before {
+  content: '';
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  background: var(--tinta-tenue);
+  -webkit-mask: var(--ico-libro) center / contain no-repeat;
+  mask: var(--ico-libro) center / contain no-repeat;
+}
+
+.panel__start {
+  margin-top: var(--s-6);
+}
+
+/* --- Secciones por semestre (semestresPanel del edificio) ---------------------------------------------- */
+.semestres {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-6);
+  align-self: stretch;
+  margin-top: var(--s-5);
+}
+
+.semestre__titulo {
+  color: var(--tinta-suave);
+  font: var(--peso-medio) var(--t-body)/var(--interlineado-ui) var(--fuente-titulos);
+  letter-spacing: var(--tracking-ui);
+}
+
+.semestre .materias {
+  margin-top: var(--s-3);
+}
+
+/* Semestre sin materias todavía: texto discreto, sin recuadro. */
+.semestre__vacio {
+  margin-top: var(--s-2);
+  color: var(--tinta-tenue);
+  font-size: var(--t-small);
+}
+
+/* --- Tarjetas de materia: franja horizontal a todo el ancho, círculo-flecha ↗ a la derecha -------------- */
+.materias {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-3);
+  align-self: stretch;
+  margin-top: var(--s-4);
+}
+
+.materia {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: var(--s-4) var(--s-5);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-l);
+  background: var(--superficie);
+  color: var(--blanco);
+  text-decoration: none;
+  transition: transform var(--dur-pop-out) var(--ease-out);
+}
+
+/* Centrado vertical con margin (no transform: la tarjeta ya usa transform en hover y press). */
+.materia__arrow {
+  position: absolute;
+  top: 50%;
+  right: var(--s-4);
+  margin-top: calc(var(--circulo-l) / -2);
+  display: grid;
+  place-items: center;
+  width: var(--circulo-l);
+  height: var(--circulo-l);
+  border-radius: 50%;
+  background: var(--blanco);
+  color: var(--negro);
+}
+
+/* Mientras no exista la página de materia, la tarjeta no lleva a ningún lado: sin flecha. */
+article.materia .materia__arrow {
+  display: none;
+}
+
+.materia__arrow > .ico-flecha {
+  transition: transform var(--dur-hover) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  a.materia:hover {
+    border-color: var(--linea-fuerte);
+    transform: translateY(calc(var(--hover-elevar) * -1));
+    transition-duration: var(--dur-hover);
+  }
+
+  a.materia:hover .materia__arrow > .ico-flecha {
+    transform: translate(calc(var(--hover-flecha) * 0.75), calc(var(--hover-flecha) * -0.75));
+  }
+}
+
+a.materia:active {
+  transform: scale(var(--press-escala-tarjeta));
+  transition-duration: var(--dur-press);
+}
+
+/* Todo el texto deja libre la columna de la flecha. */
+a.materia {
+  padding-right: calc(var(--circulo-l) + var(--s-4) * 2);
+}
+
+/* margin: 0 porque dentro de un semestre es h5 y el reset base no lo cubre. */
+.materia__name {
+  margin: 0;
+  font: var(--peso-medio) var(--t-h3)/var(--interlineado-titulo) var(--fuente-titulos);
+  letter-spacing: var(--tracking-titulo);
+  overflow-wrap: anywhere;
+}
+
+/* Dos renglones como máximo para que la franja se mantenga baja. */
+.materia__desc {
+  display: -webkit-box;
+  margin-top: var(--s-1);
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  color: var(--tinta-suave);
+  font-size: var(--t-small);
+  line-height: 1.5;
+}
+
+.materia__meta {
+  margin-top: var(--s-2);
+  color: var(--tinta-tenue);
+  font: var(--peso-medio) var(--t-label)/1 var(--fuente-titulos);
+  letter-spacing: var(--tracking-ui);
+}
+
+/* --- Materia con temas: la tarjeta es un botón que despliega la lista numerada (js/ui/building-panel.js) --- */
+.materia-grupo__titulo {
+  margin: 0;
+  font: inherit;
+  letter-spacing: normal;
+}
+
+button.materia {
+  width: 100%;
+  padding-right: calc(var(--circulo-l) + var(--s-4) * 2);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+/* Flecha → plegada; ↓ desplegada. */
+.materia--temas .materia__arrow > .ico-flecha {
+  transform: rotate(0deg);
+}
+
+.materia--temas[aria-expanded='true'] .materia__arrow > .ico-flecha {
+  transform: rotate(90deg);
+}
+
+.materia--temas[aria-expanded='true'] {
+  border-color: var(--linea-fuerte);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  button.materia:hover {
+    border-color: var(--linea-fuerte);
+  }
+}
+
+button.materia:active {
+  transform: scale(var(--press-escala-tarjeta));
+  transition-duration: var(--dur-press);
+}
+
+.temas {
+  display: grid;
+  gap: var(--s-2);
+  margin: var(--s-2) 0 0 var(--s-5);
+  padding: 0;
+  list-style: none;
+}
+
+.temas[hidden] {
+  display: none;
+}
+
+.tema {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-3) var(--s-4);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-m);
+  background: var(--superficie);
+  color: var(--blanco);
+  text-decoration: none;
+  transition: transform var(--dur-pop-out) var(--ease-out), border-color var(--dur-hover) ease;
+}
+
+.tema__num {
+  display: grid;
+  place-items: center;
+  width: var(--circulo);
+  height: var(--circulo);
+  border: 1px solid var(--guinda-claro);
+  border-radius: 50%;
+  color: var(--guinda-claro);
+  font: var(--peso-medio) var(--t-small)/1 var(--fuente-titulos);
+  font-variant-numeric: tabular-nums;
+}
+
+.tema__nombre {
+  font: var(--peso-medio) var(--t-body)/var(--interlineado-ui) var(--fuente-titulos);
+  letter-spacing: var(--tracking-ui);
+  overflow-wrap: anywhere;
+}
+
+.tema__arrow {
+  display: grid;
+  place-items: center;
+  color: var(--tinta-suave);
+}
+
+.tema__arrow > .ico-flecha {
+  transition: transform var(--dur-hover) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tema:hover {
+    border-color: var(--linea-fuerte);
+  }
+
+  .tema:hover .tema__arrow {
+    color: var(--blanco);
+  }
+
+  .tema:hover .tema__arrow > .ico-flecha {
+    transform: translate(calc(var(--hover-flecha) * 0.75), calc(var(--hover-flecha) * -0.75));
+  }
+}
+
+.tema:active {
+  transform: scale(var(--press-escala-tarjeta));
+  transition-duration: var(--dur-press);
+}
+
+/* Movimiento reducido: el panel y su contenido funden en lugar de deslizarse. */
+@media (prefers-reduced-motion: reduce) {
+  .panel {
+    opacity: 0;
+    transform: none;
+    transition: opacity var(--dur-ui-out) var(--ease-out);
+  }
+
+  .panel.is-open {
+    opacity: 1;
+    transform: none;
+    transition: opacity var(--dur-ui) var(--ease-out);
+  }
+
+  .panel.is-open .panel__sheet > * {
+    animation-name: panel-aparece;
+  }
+
+  .close-btn,
+  html[data-state] .close-btn:active,
+  a.materia:hover,
+  a.materia:active,
+  a.materia:hover .materia__arrow > .ico-flecha,
+  button.materia:active,
+  .tema:active,
+  .tema:hover .tema__arrow > .ico-flecha {
+    transform: none;
+  }
+}

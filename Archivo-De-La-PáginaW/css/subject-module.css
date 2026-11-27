@@ -1,0 +1,148 @@
+/* Módulo de materia a pantalla completa (estado SUBJECT_MODULE, js/ui/subject-module.js).
+   Cubre toda la ventana por encima del encabezado; el resto de la página queda inerte detrás.
+   Entra con un fundido corto (ya viene de un panel que sale) y sale más rápido. Solo opacity. */
+.modulo {
+  position: fixed;
+  z-index: var(--z-modulo);
+  inset: 0;
+  background: var(--negro);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--dur-ui-out) var(--ease-out), visibility 0s linear var(--dur-ui-out);
+}
+
+.modulo.is-open {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--dur-ui) var(--ease-out), visibility 0s;
+}
+
+/* Cerrado después de la primera vez: no se pinta ni se recalcula, pero el navegador guarda su
+   distribución y volver a abrirlo cuesta ~35 ms en vez de ~140 ms (el laboratorio tiene ~4 600 nodos).
+   Antes de abrirlo por primera vez lleva [hidden] y no cuesta nada. */
+.modulo.is-dormido > * {
+  content-visibility: hidden;
+}
+
+.modulo:focus {
+  outline: none;
+}
+
+/* El laboratorio ocupa todo el alto de la ventana. */
+.modulo > .lab {
+  --lab-alto: 100dvh;
+}
+
+/* --- Cargando / error: capa propia sobre el módulo ------------------------------------------------- */
+.modulo__estado {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-3);
+  padding: var(--margen);
+  background: var(--negro);
+  text-align: center;
+}
+
+/* Si carga rápido, no se alcanza a ver el texto (sin parpadeo). */
+.modulo__estado[data-tipo='cargando'] > * {
+  animation: modulo-aparece var(--dur-ui) var(--ease-out) var(--dur-ui) backwards;
+}
+
+@keyframes modulo-aparece {
+  from { opacity: 0; }
+}
+
+.modulo__estado-titulo {
+  font: var(--peso-medio) var(--t-h3)/var(--interlineado-titulo) var(--fuente-titulos);
+  letter-spacing: var(--tracking-titulo);
+}
+
+.modulo__estado-texto {
+  max-width: var(--medida);
+  color: var(--tinta-suave);
+  text-wrap: pretty;
+}
+
+.modulo__estado-volver {
+  margin-top: var(--s-4);
+  padding-inline: var(--s-5);
+}
+
+/* Botón "Volver" que se agrega solo si el módulo no trae uno propio. */
+.modulo__volver {
+  position: absolute;
+  z-index: 2;
+  top: var(--s-4);
+  left: var(--s-4);
+  padding-inline: var(--s-5);
+}
+
+/* --- Guías de materia (materias/*.html): barra con "Volver" y la guía en un iframe ----------------------- */
+.guia {
+  display: flex;
+  flex-direction: column;
+}
+
+.guia__barra {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--s-4);
+  padding: var(--s-3) var(--margen);
+  border-bottom: 1px solid var(--linea);
+  background: var(--negro);
+}
+
+.guia__volver {
+  padding-inline: var(--s-5);
+}
+
+.guia__titulo {
+  margin: 0;
+  font: var(--peso-medio) var(--t-body)/var(--interlineado-ui) var(--fuente-titulos);
+  letter-spacing: var(--tracking-ui);
+}
+
+.guia__semestre {
+  margin-left: var(--s-2);
+  color: var(--tinta-suave);
+  font-weight: var(--peso-texto);
+}
+
+.guia__marco {
+  display: block;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  border: 0;
+  background: var(--papel);
+}
+
+/* El aviso de "versión móvil" es de la Biblioteca; no tapa el módulo. */
+html[data-state='SUBJECT_MODULE'] .aviso-movil {
+  display: none;
+}
+
+/* --- Reset de base.css dentro del laboratorio ------------------------------------------------------------
+   El laboratorio se diseñó sobre los estilos del navegador. base.css quita márgenes, viñetas y el
+   display de las imágenes; aquí se devuelven SOLO dentro de .lab. Misma especificidad que base.css y
+   declarado después: gana a base.css y pierde contra cualquier regla de lab.css. */
+:where(.lab) :is(h1, h2, h3, h4, p, figure) {
+  margin: revert;
+}
+
+:where(.lab) :is(ul, ol) {
+  margin: revert;
+  padding: revert;
+  list-style: revert;
+}
+
+:where(.lab) :is(img, video) {
+  display: revert;
+  max-width: revert;
+}

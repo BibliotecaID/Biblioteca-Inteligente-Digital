@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reserva de la Biosfera · Escape Room de Geometría Analítica</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Bree+Serif&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --selva:#0f2a1b; --selva2:#173a26; --musgo:#4f7a3a; --hoja:#6fa04a; --brote:#a8cf6a;
+  --papel:#f3e9cf; --papel2:#eadcb8; --tinta:#2c2a1e; --tinta2:#5b5440;
+  --madera:#7a4e2a; --madera2:#5b3820; --madera3:#a06a3c; --terracota:#c4623a; --sol:#e9b44c; --rojo:#b5402f;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+html{background:#0b1f14}
+body{
+  font-family:Nunito,system-ui,sans-serif;color:var(--tinta);min-height:100vh;overflow-x:hidden;
+  background:
+    radial-gradient(ellipse at 50% -10%,#2d5a35 0,transparent 60%),
+    radial-gradient(ellipse at 10% 110%,#1d4026 0,transparent 55%),
+    linear-gradient(#143322,#0b1f14 70%);
+  background-attachment:fixed;
+}
+/* ---------- decoración fija ---------- */
+.deco{position:fixed;pointer-events:none;z-index:0}
+.deco.tl{top:-30px;left:-40px;width:300px}
+.deco.tr{top:-20px;right:-50px;width:280px;transform:scaleX(-1)}
+.deco.bl{bottom:-40px;left:-50px;width:320px}
+.deco.br{bottom:-50px;right:-40px;width:300px;transform:scaleX(-1)}
+.vines{position:fixed;top:0;left:0;right:0;height:170px;pointer-events:none;z-index:1}
+.firefly{position:fixed;width:5px;height:5px;border-radius:50%;background:#f6e58d;box-shadow:0 0 10px 3px #f6e58d88;pointer-events:none;z-index:0;opacity:0;animation:fly 9s ease-in-out infinite}
+@keyframes fly{0%{opacity:0;transform:translate(0,0)}20%{opacity:.9}50%{transform:translate(40px,-60px)}80%{opacity:.7}100%{opacity:0;transform:translate(-20px,-120px)}}
+@media (max-width:700px){.deco.tl,.deco.tr{width:170px}.deco.bl,.deco.br{width:190px;opacity:.7}.vines{height:110px}}
+
+.wrap{position:relative;z-index:2;max-width:880px;margin:0 auto;padding:120px 18px 140px}
+@media (max-width:700px){.wrap{padding-top:90px}}
+h1,h2,h3{font-family:"Bree Serif",Georgia,serif;font-weight:400;margin:.15em 0}
+.hand{font-family:Caveat,cursive}
+
+/* ---------- papel / cuaderno ---------- */
+.paper{
+  position:relative;background:var(--papel);border-radius:6px;padding:26px 26px 24px;margin:0 0 22px;
+  background-image:
+    radial-gradient(circle at 20% 15%,#fff8e4 0,transparent 40%),
+    radial-gradient(circle at 85% 90%,#e2d1a6 0,transparent 45%);
+  box-shadow:0 1px 0 #d7c79f,0 14px 30px #0008, inset 0 0 40px #c9b48366;
+}
+.paper.ruled{background-image:repeating-linear-gradient(transparent 0 29px,#b8c9d6 29px 30px),linear-gradient(90deg,transparent 46px,#e09b8b 46px 48px,transparent 48px);background-color:#f7f1df;padding-left:64px}
+.tape{position:absolute;top:-12px;width:110px;height:28px;background:#e8dca0cc;box-shadow:0 2px 4px #0003;transform:rotate(-4deg);left:30px}
+.tape.r{left:auto;right:30px;transform:rotate(5deg)}
+.pin{position:absolute;top:10px;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff9b7d,var(--terracota) 60%,#7c2f17);box-shadow:1px 2px 3px #0006}
+
+/* ---------- letreros de madera ---------- */
+.sign{
+  display:inline-block;position:relative;font-family:"Bree Serif",serif;color:#fbefd5;padding:10px 22px;border-radius:8px;
+  background:repeating-linear-gradient(90deg,#0000 0 26px,#00000014 26px 28px),linear-gradient(#93603a,var(--madera) 55%,var(--madera2));
+  box-shadow:inset 0 2px 0 #c58d5c,inset 0 -3px 0 #3f2512,0 6px 12px #0007;text-shadow:0 2px 0 #3f2512;
+}
+.sign::before,.sign::after{content:"";position:absolute;top:50%;width:7px;height:7px;margin-top:-3px;border-radius:50%;background:#3b2414;box-shadow:inset 1px 1px 0 #8a5a33}
+.sign::before{left:8px}.sign::after{right:8px}
+
+.btn{
+  font:inherit;font-family:"Bree Serif",serif;font-size:18px;cursor:pointer;border:0;border-radius:10px;padding:12px 24px;color:#fbefd5;
+  background:linear-gradient(#7fae4f,var(--musgo) 60%,#3b5e2a);box-shadow:inset 0 2px 0 #b5d886,inset 0 -3px 0 #2c4a1f,0 5px 0 #24391a,0 8px 14px #0006;
+  text-shadow:0 1px 0 #2c4a1f;transition:transform .08s, box-shadow .08s;
+}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:translateY(4px);box-shadow:inset 0 2px 0 #b5d886,inset 0 -3px 0 #2c4a1f,0 1px 0 #24391a,0 3px 6px #0006}
+.btn.wood{background:repeating-linear-gradient(90deg,#0000 0 24px,#00000012 24px 26px),linear-gradient(#a06a3c,var(--madera) 60%,var(--madera2));box-shadow:inset 0 2px 0 #c58d5c,inset 0 -3px 0 #3f2512,0 5px 0 #2f1b0c,0 8px 14px #0006}
+.btn.ghost{background:transparent;color:var(--tinta2);box-shadow:none;border:2px dashed #a9946a;text-shadow:none;font-size:16px;padding:9px 16px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:16px}
+
+/* ---------- HUD ---------- */
+.hud{position:sticky;top:10px;z-index:20;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;margin-bottom:22px;padding:10px 18px;border-radius:10px;font-weight:800;color:#fbefd5;font-size:15px;
+  background:repeating-linear-gradient(90deg,#0000 0 30px,#00000014 30px 32px),linear-gradient(#8a5a33,var(--madera2));box-shadow:inset 0 2px 0 #b98455,0 8px 16px #0008}
+.hud .code{font-family:"Bree Serif";letter-spacing:5px;color:var(--sol)}
+
+/* ---------- portada ---------- */
+.title-board{text-align:center;margin-bottom:24px}
+.title-board .sign{font-size:clamp(30px,6.5vw,56px);padding:16px 40px;line-height:1.05}
+.title-board .sub{display:block;margin-top:14px;font-family:Caveat;font-size:clamp(24px,4.5vw,34px);color:var(--brote)}
+.ropes{display:flex;justify-content:space-between;width:min(420px,70%);margin:0 auto -6px;height:48px}
+.ropes i{width:4px;background:repeating-linear-gradient(#c9a66b 0 6px,#8d6b3a 6px 9px);border-radius:2px}
+.story p{font-size:17px;line-height:1.6;margin:.4em 0}
+.story .hand{font-size:26px;color:var(--terracota)}
+.credit{color:#c8d9b4;text-align:center;font-size:14px;margin-top:20px}
+
+/* ---------- mapa / sendero ---------- */
+.map-head{text-align:center;margin-bottom:10px}
+.map-head .sign{font-size:clamp(24px,5vw,34px)}
+.trail{position:relative;padding:10px 0}
+.trail svg.path{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.zone-label{position:relative;z-index:2;text-align:center;margin:24px 0 8px}
+.zone-label .sign{font-size:18px;padding:8px 20px;transform:rotate(-1.5deg)}
+.zone-label.z2 .sign{transform:rotate(1.5deg)}
+.station{position:relative;z-index:2;display:flex;align-items:center;gap:14px;width:min(430px,92%);margin:14px 0;padding:12px 16px 12px 12px;border:0;cursor:pointer;text-align:left;font:inherit;color:var(--tinta);
+  background:var(--papel);border-radius:8px;box-shadow:0 10px 20px #0007;transition:transform .15s}
+.station:nth-of-type(odd){margin-left:auto;transform:rotate(1deg)}
+.station:nth-of-type(even){transform:rotate(-1deg)}
+.station:hover{transform:rotate(0) scale(1.02)}
+.station .badge{flex:0 0 64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:30px;
+  background:radial-gradient(circle at 40% 35%,#c08a57,var(--madera) 60%,var(--madera2));box-shadow:inset 0 0 0 4px #5b3820,inset 0 0 0 7px #a06a3c,0 3px 6px #0006}
+.station .num{font-family:Caveat;font-size:22px;color:var(--terracota);line-height:1}
+.station .t{font-family:"Bree Serif";font-size:19px;line-height:1.15}
+.station .s{font-size:14px;color:var(--tinta2)}
+.station .st{position:absolute;top:-10px;right:-8px;font-size:13px;font-weight:800;padding:3px 10px;border-radius:20px;background:var(--sol);color:var(--tinta);box-shadow:0 2px 4px #0005;transform:rotate(6deg)}
+.station.done .st{background:var(--hoja);color:#fff}
+.station.locked{cursor:not-allowed;filter:grayscale(.75) brightness(.7)}
+.station.locked .st{background:#555;color:#ddd}
+.station.boss .badge{background:radial-gradient(circle at 40% 35%,#f3cf7a,#c08a2e 60%,#7a5414);box-shadow:inset 0 0 0 4px #7a5414,inset 0 0 0 7px #e9b44c,0 3px 6px #0006}
+.final-wrap{position:relative;z-index:2;text-align:center;margin-top:30px}
+.lockbtn{border:0;background:none;cursor:pointer;font:inherit;color:#fbefd5}
+.lockbtn svg{width:120px;filter:drop-shadow(0 8px 10px #0008);transition:transform .2s}
+.lockbtn:hover svg{transform:rotate(-6deg)}
+.lockbtn.locked{filter:grayscale(.6) brightness(.75);cursor:not-allowed}
+.lockbtn .lbl{display:block;font-family:"Bree Serif";font-size:20px;margin-top:4px}
+.lockbtn .s{display:block;font-size:14px;color:#c8d9b4}
+
+/* ---------- sala ---------- */
+.room-head .kicker{font-family:Caveat;font-size:24px;color:var(--terracota)}
+.room-head h2{font-size:clamp(24px,5vw,34px);color:var(--selva)}
+.room-head .ctx{color:var(--tinta2);font-style:italic;margin:4px 0 14px;padding-left:28px;position:relative}
+.room-head .ctx::before{content:"🌱";position:absolute;left:0}
+.board{background:linear-gradient(160deg,#21452e,#173623);border:10px solid var(--madera);border-radius:8px;box-shadow:inset 0 0 30px #000a,0 6px 12px #0005;padding:8px;margin:6px 0 16px;outline:2px solid #3f2512;outline-offset:-2px}
+.board svg{width:100%;max-width:380px;display:block;margin:0 auto}
+.q{font-size:17.5px;line-height:1.6}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 8px}
+@media (max-width:600px){.opts{grid-template-columns:1fr}}
+.opt{position:relative;font:inherit;font-size:16.5px;text-align:left;cursor:pointer;color:var(--tinta);padding:13px 14px 13px 54px;border:2px solid #b9a575;border-radius:10px;background:#fbf5e3;box-shadow:0 3px 0 #cdb98a;transition:transform .08s}
+.opt:hover{border-color:var(--musgo);transform:translateY(-1px)}
+.opt .l{position:absolute;left:10px;top:50%;margin-top:-17px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-family:"Bree Serif";color:#fbefd5;background:var(--madera);box-shadow:inset 0 -2px 0 #3f2512}
+.opt.bad{border-color:var(--rojo);background:#f6ddd2;animation:shake .35s}
+.opt.bad .l{background:var(--rojo)}
+.opt.good{border-color:var(--musgo);background:#e1edc9}
+.opt.good .l{background:var(--musgo)}
+.opt:disabled{cursor:default}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.msg{min-height:26px;font-weight:800;margin:6px 0}
+.msg.err{color:var(--rojo)} .msg.ok{color:#3b6a25}
+.hint{display:none;margin-top:12px;padding:12px 16px 12px 48px;position:relative;background:#fff6c8;border-radius:4px;box-shadow:2px 4px 8px #0003;transform:rotate(-.6deg);font-size:16px}
+.hint::before{content:"💡";position:absolute;left:14px;top:10px;font-size:22px}
+.math{font-family:"Cambria Math","STIX Two Math",Georgia,serif;background:#00000010;padding:0 5px;border-radius:4px;white-space:nowrap}
+
+.fb{display:none;margin-top:22px}
+.fb .paper.ruled{line-height:30px;font-size:16.5px;padding-top:20px}
+.fb h3{font-family:Caveat;font-size:32px;color:var(--terracota);line-height:30px;margin:0 0 6px}
+.fb ol{margin:0;padding-left:22px}
+.fb li{margin:0}
+.sabias{margin-top:12px;padding:10px 14px;background:#dcecf2;border-left:5px solid #4a8aa6;border-radius:4px;line-height:1.5}
+.token-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:8px}
+.token{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;font-family:"Bree Serif";font-size:52px;color:#fbefd5;text-shadow:0 2px 0 #3f2512;
+  background:radial-gradient(circle,#0000 52%,#00000022 53% 55%,#0000 56%),radial-gradient(circle at 40% 35%,#c99263,var(--madera) 60%,var(--madera2));
+  box-shadow:inset 0 0 0 5px #5b3820,0 6px 12px #0007;animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.2) rotate(-90deg)}to{transform:none}}
+.token-row .why{font-family:Caveat;font-size:24px;color:var(--tinta2);max-width:380px;line-height:1.15}
+
+/* ---------- candado ---------- */
+.padlock{width:150px;display:block;margin:0 auto 6px}
+.dials{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:16px 0}
+.dials input{width:52px;height:66px;text-align:center;font-family:"Bree Serif";font-size:32px;color:var(--tinta);border:0;border-radius:8px;
+  background:linear-gradient(#b8893a,#f0d38a 30%,#fff2c4 50%,#f0d38a 70%,#b8893a);box-shadow:inset 0 0 0 2px #7a5414,0 4px 6px #0005}
+.dials input:focus{outline:3px solid var(--musgo)}
+.shake{animation:shake .4s}
+
+/* ---------- victoria ---------- */
+.win-art{width:min(360px,90%);display:block;margin:0 auto}
+.flower{transform-origin:bottom center;animation:grow 1.2s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.center{text-align:center}
+.hide{display:none!important}
+.stats{font-size:18px;margin:10px 0}
+.stats b{font-family:"Bree Serif"}
+</style>
+</head>
+<body>
+
+<!-- ===== DECORACIÓN: hojas en las esquinas ===== -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="brass" x1="0" x2="1"><stop offset="0" stop-color="#7a5414"/><stop offset=".35" stop-color="#f0d38a"/><stop offset=".55" stop-color="#e9b44c"/><stop offset="1" stop-color="#7a5414"/></linearGradient>
+    <symbol id="monstera" viewBox="0 0 200 200">
+      <path d="M100 195 C98 150 96 120 92 95" stroke="#2f5a2a" stroke-width="5" fill="none"/>
+      <path d="M92 95 C40 100 5 70 12 30 C20 -5 80 -2 105 20 C140 -5 195 10 188 55 C182 95 140 100 92 95Z" fill="#3f7a35"/>
+      <path d="M92 95 C70 70 60 45 55 15 M92 95 C95 65 100 40 105 20 M92 95 C120 70 140 50 160 25 M92 95 C60 85 35 70 18 50 M92 95 C130 90 160 80 182 65" stroke="#2c5a26" stroke-width="3" fill="none"/>
+      <path d="M40 50 l18 10 M70 30 l10 18 M130 35 l-8 18 M160 55 l-18 8 M28 75 l20 2" stroke="#16331a" stroke-width="7" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="fern" viewBox="0 0 120 240">
+      <path d="M60 238 C62 170 58 90 64 6" stroke="#4d7f34" stroke-width="3" fill="none"/>
+      <g fill="#5e9440">
+        <ellipse cx="44" cy="40" rx="18" ry="6" transform="rotate(25 44 40)"/><ellipse cx="82" cy="34" rx="18" ry="6" transform="rotate(-25 82 34)"/>
+        <ellipse cx="40" cy="72" rx="22" ry="7" transform="rotate(25 40 72)"/><ellipse cx="84" cy="66" rx="22" ry="7" transform="rotate(-25 84 66)"/>
+        <ellipse cx="36" cy="106" rx="25" ry="8" transform="rotate(25 36 106)"/><ellipse cx="86" cy="100" rx="25" ry="8" transform="rotate(-25 86 100)"/>
+        <ellipse cx="34" cy="142" rx="26" ry="8" transform="rotate(25 34 142)"/><ellipse cx="88" cy="136" rx="26" ry="8" transform="rotate(-25 88 136)"/>
+        <ellipse cx="34" cy="178" rx="24" ry="8" transform="rotate(25 34 178)"/><ellipse cx="88" cy="172" rx="24" ry="8" transform="rotate(-25 88 172)"/>
+      </g>
+    </symbol>
+    <symbol id="leaf" viewBox="0 0 40 20"><path d="M2 10 C12 -2 30 0 38 10 C30 20 12 22 2 10Z" fill="#6fa04a"/><path d="M2 10 L36 10" stroke="#3f6b2c" stroke-width="1.2"/></symbol>
+    <symbol id="banana" viewBox="0 0 120 260">
+      <path d="M60 258 C60 180 58 100 60 8" stroke="#3b6a2a" stroke-width="5" fill="none"/>
+      <path d="M60 8 C10 40 0 140 30 230 L60 240 Z" fill="#2f6a33"/><path d="M60 8 C110 40 120 140 90 230 L60 240 Z" fill="#3b7d3c"/>
+      <path d="M60 40 L22 70 M60 80 L16 110 M60 120 L18 150 M60 160 L24 190 M60 40 L98 70 M60 80 L104 110 M60 120 L102 150 M60 160 L96 190" stroke="#1d4422" stroke-width="2"/>
+    </symbol>
+  </defs>
+</svg>
+
+<svg class="deco tl" viewBox="0 0 300 300"><use href="#banana" x="-10" y="-40" width="140" height="300" transform="rotate(-40 60 120)"/><use href="#monstera" x="40" y="-10" width="200" height="200" transform="rotate(150 140 90)"/><use href="#fern" x="0" y="30" width="120" height="240" transform="rotate(-70 60 150)"/></svg>
+<svg class="deco tr" viewBox="0 0 300 300"><use href="#monstera" x="20" y="-30" width="210" height="210" transform="rotate(160 125 75)"/><use href="#fern" x="40" y="10" width="110" height="230" transform="rotate(-55 95 125)"/></svg>
+<svg class="deco bl" viewBox="0 0 320 320"><use href="#banana" x="10" y="40" width="130" height="290" transform="rotate(20 75 185)"/><use href="#monstera" x="60" y="110" width="200" height="200" transform="rotate(30 160 210)"/><use href="#fern" x="0" y="80" width="120" height="240" transform="rotate(50 60 200)"/></svg>
+<svg class="deco br" viewBox="0 0 300 300"><use href="#monstera" x="40" y="100" width="210" height="210" transform="rotate(20 145 205)"/><use href="#banana" x="150" y="40" width="120" height="270" transform="rotate(-15 210 175)"/></svg>
+
+<!-- enredaderas -->
+<svg class="vines" viewBox="0 0 1000 170" preserveAspectRatio="none">
+  <path d="M0 8 C150 30 300 0 500 18 C700 36 850 4 1000 12" stroke="#3b2414" stroke-width="5" fill="none"/>
+  <g stroke="#4d7f34" stroke-width="2.5" fill="none">
+    <path d="M180 22 C175 60 190 90 182 130"/><path d="M420 14 C430 50 415 80 424 110"/><path d="M640 26 C632 70 648 110 640 160"/><path d="M860 10 C868 40 856 70 864 96"/>
+  </g>
+  <g>
+    <use href="#leaf" x="168" y="50" width="26" height="13" transform="rotate(40 181 56)"/><use href="#leaf" x="180" y="86" width="26" height="13" transform="rotate(-30 193 92)"/><use href="#leaf" x="168" y="118" width="24" height="12" transform="rotate(60 180 124)"/>
+    <use href="#leaf" x="410" y="44" width="24" height="12" transform="rotate(-40 422 50)"/><use href="#leaf" x="418" y="92" width="24" height="12" transform="rotate(50 430 98)"/>
+    <use href="#leaf" x="626" y="56" width="26" height="13" transform="rotate(50 639 62)"/><use href="#leaf" x="640" y="96" width="26" height="13" transform="rotate(-35 653 102)"/><use href="#leaf" x="626" y="140" width="24" height="12" transform="rotate(70 638 146)"/>
+    <use href="#leaf" x="852" y="40" width="24" height="12" transform="rotate(-50 864 46)"/><use href="#leaf" x="858" y="78" width="22" height="11" transform="rotate(40 869 84)"/>
+  </g>
+  <g fill="#e07a5f"><circle cx="182" cy="132" r="5"/><circle cx="640" cy="162" r="5"/></g>
+  <g fill="#f2c14e"><circle cx="424" cy="113" r="4"/><circle cx="864" cy="99" r="4"/></g>
+</svg>
+
+<div id="flies"></div>
+
+<div class="wrap">
+
+<!-- ===== PORTADA ===== -->
+<section id="start">
+  <div class="title-board">
+    <div class="ropes"><i></i><i></i></div>
+    <div class="sign">Reserva de la Biosfera</div>
+    <span class="sub">~ escape room de geometría analítica ~</span>
+  </div>
+  <div class="paper story">
+    <div class="tape"></div><div class="tape r"></div>
+    <p class="hand">Bitácora de campo, día 1:</p>
+    <p>El sistema de monitoreo de la <b>Reserva de la Biosfera</b> quedó bloqueado. Para restaurarlo tienes que resolver <b>3 retos</b> de geometría analítica: rastrear fauna, proteger nidos y trazar senderos sin dañar el ecosistema.</p>
+    <p>Cada reto que superes te entrega un <b>dígito</b> tallado en madera. Junta los tres y abre el <b>candado maestro</b>.</p>
+    <p style="color:var(--tinta2)">Reglas del guardaparques: las estaciones se abren en orden, cada error queda anotado y las pistas también. Resuelve en tu cuaderno antes de elegir.</p>
+    <div class="row" style="justify-content:center;margin-top:20px"><button class="btn" onclick="go('map')">Entrar a la selva →</button></div>
+  </div>
+  <p class="credit">Elaborado por Joaquín Sánchez Barajas · CECyT 17 IPN</p>
+</section>
+
+<!-- ===== HUD ===== -->
+<div id="hud" class="hud hide">
+  <span>⏱ <span id="time">00:00</span></span>
+  <span>✗ Errores: <span id="errs">0</span></span>
+  <span>💡 Pistas: <span id="hints">0</span></span>
+  <span>Código: <span class="code" id="codeShow">_ _ _</span></span>
+</div>
+
+<!-- ===== MAPA ===== -->
+<section id="map" class="hide">
+  <div class="map-head"><div class="ropes"><i></i><i></i></div><div class="sign">Mapa del sendero</div></div>
+  <div class="trail" id="trail">
+    <svg class="path" preserveAspectRatio="none" viewBox="0 0 100 100"><path d="M50 0 C80 10 80 20 50 28 C20 36 20 46 50 54 C80 62 80 72 50 80 C25 88 40 95 50 100" stroke="#c9a66b" stroke-width=".7" stroke-dasharray="1.6 1.4" fill="none" vector-effect="non-scaling-stroke" style="stroke-width:4px"/></svg>
+    <div class="zone-label"><div class="sign">Reserva de Geometría · Plano cartesiano</div></div>
+    <div id="z1"></div>
+    <div class="final-wrap">
+      <button class="lockbtn" id="finalBtn" onclick="openFinal()">
+        <svg viewBox="0 0 120 140"><path d="M30 62 V40 a30 30 0 0 1 60 0 V62" stroke="#8d8d8d" stroke-width="12" fill="none"/><path d="M30 62 V40 a30 30 0 0 1 60 0 V62" stroke="#cfcfcf" stroke-width="4" fill="none"/><rect x="12" y="58" width="96" height="76" rx="12" fill="#c08a2e"/><rect x="12" y="58" width="96" height="76" rx="12" fill="url(#brass)"/><circle cx="60" cy="90" r="9" fill="#3b2414"/><rect x="56" y="94" width="8" height="20" rx="3" fill="#3b2414"/></svg>
+        <span class="lbl">Candado maestro</span><span class="s" id="finalSub">Necesitas los 3 dígitos</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SALA ===== -->
+<section id="room" class="hide">
+  <div class="row" style="margin:0 0 18px"><button class="btn wood" onclick="go('map')">← Volver al sendero</button></div>
+  <div class="paper">
+    <div class="pin" style="left:18px"></div><div class="pin" style="right:18px"></div>
+    <div class="room-head">
+      <div class="kicker" id="rTag"></div>
+      <h2 id="rTitle"></h2>
+      <div class="ctx" id="rCtx"></div>
+    </div>
+    <div class="board" id="rSvg"></div>
+    <div class="q" id="rQ"></div>
+    <div class="opts" id="rOpts"></div>
+    <div class="msg" id="rMsg"></div>
+    <button class="btn ghost" id="hintBtn" onclick="showHint()">💡 Pedir pista al guardaparques</button>
+    <div class="hint" id="rHint"></div>
+  </div>
+  <div class="fb" id="rFb"></div>
+</section>
+
+<!-- ===== CANDADO ===== -->
+<section id="final" class="hide">
+  <div class="row" style="margin:0 0 18px"><button class="btn wood" onclick="go('map')">← Volver al sendero</button></div>
+  <div class="paper center" id="lockCard">
+    <div class="tape"></div><div class="tape r"></div>
+    <svg class="padlock" viewBox="0 0 120 140"><path d="M30 62 V40 a30 30 0 0 1 60 0 V62" stroke="#8d8d8d" stroke-width="12" fill="none"/><rect x="12" y="58" width="96" height="76" rx="12" fill="url(#brass)"/><circle cx="60" cy="90" r="9" fill="#3b2414"/><rect x="56" y="94" width="8" height="20" rx="3" fill="#3b2414"/></svg>
+    <h2 style="font-size:32px;color:var(--selva)">Candado maestro</h2>
+    <p class="q">Gira los diales: escribe tus 3 dígitos en el orden de las estaciones (1 → 3).</p>
+    <div class="dials" id="lock"></div>
+    <button class="btn" onclick="checkFinal()">Abrir candado</button>
+    <div class="msg" id="fMsg"></div>
+  </div>
+</section>
+
+<!-- ===== VICTORIA ===== -->
+<section id="win" class="hide center">
+  <div class="title-board"><div class="ropes"><i></i><i></i></div><div class="sign">¡Misión cumplida!</div></div>
+  <div class="paper">
+    <div class="tape"></div><div class="tape r"></div>
+    <svg class="win-art" viewBox="0 0 360 170">
+      <path d="M0 150 Q90 130 180 148 T360 146 V170 H0Z" fill="#7a5a33"/>
+      <g class="flower" style="animation-delay:.1s"><path d="M60 150 C58 120 62 100 60 80" stroke="#4f7a3a" stroke-width="4" fill="none"/><use href="#leaf" x="40" y="108" width="24" height="12" transform="rotate(-30 52 114)"/><g fill="#e07a5f"><circle cx="60" cy="72" r="9"/><circle cx="50" cy="80" r="9"/><circle cx="70" cy="80" r="9"/><circle cx="54" cy="91" r="9"/><circle cx="66" cy="91" r="9"/></g><circle cx="60" cy="84" r="7" fill="#f2c14e"/></g>
+      <g class="flower" style="animation-delay:.4s"><path d="M180 150 C178 110 184 80 180 40" stroke="#4f7a3a" stroke-width="5" fill="none"/><use href="#leaf" x="182" y="90" width="34" height="17" transform="rotate(-20 199 98)"/><use href="#leaf" x="146" y="110" width="34" height="17" transform="rotate(200 163 118)"/><g fill="#f2c14e"><circle cx="180" cy="26" r="11"/><circle cx="166" cy="38" r="11"/><circle cx="194" cy="38" r="11"/><circle cx="170" cy="54" r="11"/><circle cx="190" cy="54" r="11"/></g><circle cx="180" cy="42" r="9" fill="#7a4e2a"/></g>
+      <g class="flower" style="animation-delay:.7s"><path d="M300 150 C302 125 296 105 300 90" stroke="#4f7a3a" stroke-width="4" fill="none"/><use href="#leaf" x="300" y="118" width="24" height="12" transform="rotate(20 312 124)"/><g fill="#b08bd6"><circle cx="300" cy="80" r="8"/><circle cx="291" cy="88" r="8"/><circle cx="309" cy="88" r="8"/><circle cx="295" cy="98" r="8"/><circle cx="305" cy="98" r="8"/></g><circle cx="300" cy="91" r="6" fill="#f6e58d"/></g>
+      <text x="110" y="120" font-size="30">🦋</text><text x="232" y="70" font-size="26">🐦</text>
+    </svg>
+    <p class="q">La alarma se apagó y la reserva vuelve a respirar. Usaste <b>derivadas</b> para optimizar recursos y <b>geometría analítica</b> para proteger la fauna.</p>
+    <p class="hand" style="font-size:30px;color:var(--terracota);margin:6px 0">¡Salvaste el planeta con matemáticas!</p>
+    <div class="stats" id="stats"></div>
+    <div class="row" style="justify-content:center">
+      <button class="btn" onclick="location.reload()">Jugar otra vez</button>
+      <button class="btn wood" onclick="go('map')">Repasar las estaciones</button>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<script>
+const ROOMS=[
+{zone:2,ic:"🐆",title:"Rastreo del Jaguar",tag:"Sala 1 · Distancia y punto medio",
+ctx:"Monitoreo de fauna en peligro y cámaras trampa en un corredor biológico.",
+svg:`<svg class="map" viewBox="-5 -1 12 11"><g stroke="#39ff8830" stroke-width=".05">${Array.from({length:13},(_,i)=>`<line x1="${i-5}" y1="-1" x2="${i-5}" y2="10"/>`).join("")}${Array.from({length:12},(_,i)=>`<line x1="-5" y1="${i-1}" x2="7" y2="${i-1}"/>`).join("")}</g><line x1="-5" y1="9" x2="7" y2="9" stroke="#9cc7ad" stroke-width=".07"/><line x1="0" y1="-1" x2="0" y2="10" stroke="#9cc7ad" stroke-width=".07"/><line x1="-3" y1="7" x2="5" y2="1" stroke="#ffb627" stroke-width=".12" stroke-dasharray=".3"/><circle cx="-3" cy="7" r=".3" fill="#39ff88"/><circle cx="5" cy="1" r=".3" fill="#ff5d5d"/><text x="-4.6" y="8" fill="#fff" font-size=".7">A(−3,2)</text><text x="4.2" y="0.4" fill="#fff" font-size=".7">B(5,8)</text><text x="1.2" y="4.5" fill="#ffb627" font-size=".9">📷 ?</text></svg>`,
+q:`En el mapa de una reserva (1 unidad = 1 km), el collar satelital de un jaguar marcó en la mañana <b>A(−3, 2)</b> y en la tarde <b>B(5, 8)</b>. a) ¿Qué distancia en línea recta recorrió? b) ¿En qué coordenadas va la cámara trampa, justo a la mitad del recorrido?`,
+opts:["10 km y (1, 5)","14 km y (1, 5)","10 km y (4, 3)","8 km y (2, 5)"],ok:0,
+hint:`<span class="math">d = √[(x₂ − x₁)² + (y₂ − y₁)²]</span> y <span class="math">M = ((x₁ + x₂)/2, (y₁ + y₂)/2)</span>. ¡Cuidado con el signo de −3!`,
+steps:[`Puntos: <span class="math">A(−3, 2)</span>, <span class="math">B(5, 8)</span>.`,
+`<span class="math">d = √[(5 − (−3))² + (8 − 2)²] = √(8² + 6²) = √100 = 10 km</span>.`,
+`<span class="math">x<sub>m</sub> = (−3 + 5)/2 = 1</span>, <span class="math">y<sub>m</sub> = (2 + 8)/2 = 5</span>.`,
+`Cámara trampa en <span class="math">M(1, 5)</span>.`],
+digit:1,why:"la coordenada x del punto medio (1)"},
+{zone:2,ic:"🦅",title:"Perímetro de Exclusión Acústica",tag:"Sala 2 · Ecuación de la circunferencia",
+ctx:"Proteger zonas de anidación del ruido de los aerogeneradores.",
+svg:`<svg class="map" viewBox="-1 -3 11 10"><g stroke="#39ff8830" stroke-width=".05">${Array.from({length:12},(_,i)=>`<line x1="${i-1}" y1="-3" x2="${i-1}" y2="7"/>`).join("")}${Array.from({length:11},(_,i)=>`<line x1="-1" y1="${i-3}" x2="10" y2="${i-3}"/>`).join("")}</g><line x1="-1" y1="0" x2="10" y2="0" stroke="#9cc7ad" stroke-width=".07"/><line x1="0" y1="-3" x2="0" y2="7" stroke="#9cc7ad" stroke-width=".07"/><circle cx="4" cy="2" r="4" fill="#ff5d5d22" stroke="#ff5d5d" stroke-width=".1"/><circle cx="4" cy="2" r=".25" fill="#fff"/><text x="2.4" y="3" fill="#fff" font-size=".6">🌀 C(4,−2)</text><circle cx="7" cy="-1" r=".25" fill="#ffb627"/><text x="7.3" y="-1.3" fill="#ffb627" font-size=".6">🪺 N(7,1)?</text></svg>`,
+q:`La normativa exige un radio de exclusión de <b>4 km</b> alrededor de una turbina eólica ubicada en <b>C(4, −2)</b>. a) ¿Cuál es la ecuación ordinaria de la circunferencia? b) Un nido de águila real está en <b>N(7, 1)</b>: ¿queda dentro (en riesgo) o fuera (a salvo)?`,
+opts:["(x − 4)² + (y + 2)² = 16 · nido EN RIESGO","(x − 4)² + (y + 2)² = 16 · nido A SALVO","(x + 4)² + (y − 2)² = 16 · nido a salvo","(x − 4)² + (y + 2)² = 4 · nido en riesgo"],ok:1,
+hint:`Usa <span class="math">(x − h)² + (y − k)² = r²</span>. Luego sustituye el nido y compara el resultado con <span class="math">r² = 16</span>.`,
+steps:[`Centro <span class="math">(h, k) = (4, −2)</span>, radio <span class="math">r = 4</span>.`,
+`<span class="math">(x − 4)² + (y − (−2))² = 4² ⇒ (x − 4)² + (y + 2)² = 16</span>.`,
+`Nido: <span class="math">(7 − 4)² + (1 + 2)² = 9 + 9 = 18</span>.`,
+`Como <span class="math">18 &gt; 16</span>, el punto está <b>fuera</b>: el nido está a salvo.`],
+digit:6,why:"el último dígito de r² = 16"},
+{zone:2,ic:"🌲",boss:true,title:"El Sendero Ecoturístico",tag:"Sala 3 · JEFE FINAL · Recta perpendicular",
+ctx:"Un sendero perpendicular al río para minimizar la erosión de la ribera.",
+svg:`<svg class="map" viewBox="-1 -6 9 9"><g stroke="#39ff8830" stroke-width=".05">${Array.from({length:10},(_,i)=>`<line x1="${i-1}" y1="-6" x2="${i-1}" y2="3"/>`).join("")}${Array.from({length:10},(_,i)=>`<line x1="-1" y1="${i-6}" x2="8" y2="${i-6}"/>`).join("")}</g><line x1="0" y1="3" x2="4.5" y2="-6" stroke="#4fd3ff" stroke-width=".25"/><text x="4.2" y="-4.6" fill="#4fd3ff" font-size=".55">río y = 2x − 3</text><circle cx="4" cy="-1" r=".25" fill="#ffb627"/><text x="4.3" y="-0.6" fill="#ffb627" font-size=".55">🛖 P(4,1)</text><text x="5.2" y="1.6" fill="#39ff88" font-size=".55">sendero ⟂ ?</text></svg>`,
+q:`Un río cruza la reserva siguiendo la recta <b>y = 2x − 3</b>. Se construirá un sendero <b>perpendicular</b> al río que parte de la cabaña de observación en <b>P(4, 1)</b>. ¿Cuál es la ecuación del sendero?`,
+opts:["y = 2x − 7","y = −½x + 3","y = ½x − 1","y = −2x + 9"],ok:1,
+hint:`Rectas perpendiculares: <span class="math">m₁ · m₂ = −1</span>. Después usa punto-pendiente <span class="math">y − y₁ = m(x − x₁)</span>.`,
+steps:[`Pendiente del río: <span class="math">m₁ = 2</span>.`,
+`Perpendicular: <span class="math">m₂ = −1/m₁ = −½</span>.`,
+`Punto-pendiente con P(4, 1): <span class="math">y − 1 = −½(x − 4)</span>.`,
+`<span class="math">y − 1 = −½x + 2 ⇒ y = −½x + 3</span> (forma general: <span class="math">x + 2y − 6 = 0</span>).`],
+digit:3,why:"la ordenada al origen b = 3"}
+];
+
+let solved=ROOMS.map(()=>false),cur=-1,errs=0,hints=0,t0=null,timer=null,hintUsed={};
+const $=id=>document.getElementById(id);
+
+// luciérnagas
+(function(){const f=$("flies");for(let i=0;i<14;i++){const d=document.createElement("div");d.className="firefly";d.style.left=Math.random()*100+"vw";d.style.top=(30+Math.random()*70)+"vh";d.style.animationDelay=(Math.random()*9)+"s";d.style.animationDuration=(7+Math.random()*6)+"s";f.appendChild(d)}})();
+
+function go(v){
+  ["start","map","room","final","win"].forEach(s=>$(s).classList.toggle("hide",s!==v));
+  $("hud").classList.toggle("hide",v==="start"||v==="win");
+  if(v==="map"){renderMap();if(!t0){t0=Date.now();timer=setInterval(tick,1000)}}
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function tick(){const s=Math.floor((Date.now()-t0)/1000);$("time").textContent=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+function unlocked(i){return i===0||solved[i-1]}
+function renderMap(){
+  $("z1").innerHTML="";
+  ROOMS.forEach((r,i)=>{
+    const b=document.createElement("button");
+    b.className="station"+(r.boss?" boss":"")+(solved[i]?" done":"")+(!unlocked(i)?" locked":"");
+    const st=solved[i]?"✓ resuelta":unlocked(i)?"abierta":"🔒 cerrada";
+    b.innerHTML=`<span class="st">${st}</span><div class="badge">${r.ic}</div><div><div class="num">Estación ${i+1}${r.boss?" · jefe":""}</div><div class="t">${r.title}</div><div class="s">${r.tag.split("·").slice(1).join("·").trim()}</div></div>`;
+    b.onclick=()=>{if(unlocked(i))openRoom(i)};
+    $("z1").appendChild(b);
+  });
+  const all=solved.every(x=>x);
+  $("finalBtn").classList.toggle("locked",!all);
+  $("finalSub").textContent=all?"¡Ya puedes abrirlo!":"Necesitas los "+ROOMS.length+" dígitos";
+  $("codeShow").textContent=ROOMS.map((r,i)=>solved[i]?r.digit:"_").join(" ");
+}
+function openRoom(i){
+  cur=i;const r=ROOMS[i];go("room");
+  $("rTag").textContent="Estación "+(i+1)+" · "+r.tag.split("·").slice(1).join("·").trim();
+  $("rTitle").textContent=r.ic+" "+r.title;
+  $("rCtx").textContent=r.ctx;
+  $("rSvg").innerHTML=r.svg;
+  $("rQ").innerHTML=r.q;
+  $("rMsg").textContent="";$("rMsg").className="msg";
+  $("rHint").style.display="none";$("rHint").innerHTML=r.hint;
+  $("hintBtn").style.display=solved[i]?"none":"";
+  const o=$("rOpts");o.innerHTML="";
+  r.opts.forEach((t,k)=>{
+    const b=document.createElement("button");b.className="opt";
+    b.innerHTML=`<span class="l">${"ABCD"[k]}</span>${t}`;
+    b.onclick=()=>answer(k,b);
+    if(solved[i]){b.disabled=true;if(k===r.ok)b.classList.add("good")}
+    o.appendChild(b);
+  });
+  $("rFb").style.display="none";
+  if(solved[i])showFb(false);
+}
+function showHint(){$("rHint").style.display="block";if(!hintUsed[cur]){hintUsed[cur]=1;hints++;$("hints").textContent=hints}}
+function answer(k,b){
+  const r=ROOMS[cur];if(solved[cur])return;
+  if(k===r.ok){
+    b.classList.add("good");solved[cur]=true;
+    document.querySelectorAll(".opt").forEach(x=>x.disabled=true);
+    $("rMsg").className="msg ok";$("rMsg").textContent="✓ ¡Correcto! Se escucha un clic… el candado de la estación se abre.";
+    $("hintBtn").style.display="none";showFb(true);renderMap();
+  }else{
+    b.classList.remove("bad");void b.offsetWidth;b.classList.add("bad");
+    errs++;$("errs").textContent=errs;
+    $("rMsg").className="msg err";$("rMsg").textContent="✗ No es esa. Revisa tu procedimiento y vuelve a intentarlo.";
+  }
+}
+function showFb(scroll){
+  const r=ROOMS[cur];
+  const next=cur<ROOMS.length-1?`<button class="btn" onclick="openRoom(${cur+1})">Siguiente estación →</button>`:`<button class="btn" onclick="openFinal()">Ir al candado maestro</button>`;
+  $("rFb").innerHTML=`<div class="paper ruled"><div class="tape"></div>
+    <h3>Procedimiento paso a paso</h3>
+    <ol>${r.steps.map(s=>`<li>${s}</li>`).join("")}</ol>
+    ${r.extra?`<div class="sabias">${r.extra}</div>`:""}
+    <div class="token-row"><div class="token">${r.digit}</div><div class="why">Tu dígito: ${r.why}. ¡Anótalo!</div></div>
+    <div class="row">${next}<button class="btn wood" onclick="go('map')">Sendero</button></div></div>`;
+  $("rFb").style.display="block";
+  if(scroll)setTimeout(()=>$("rFb").scrollIntoView({behavior:"smooth",block:"start"}),250);
+}
+function openFinal(){
+  if(!solved.every(x=>x)){renderMap();$("finalSub").textContent="🔒 Todavía te faltan estaciones";return}
+  go("final");const l=$("lock");l.innerHTML="";
+  for(let i=0;i<ROOMS.length;i++){
+    const inp=document.createElement("input");inp.maxLength=1;inp.inputMode="numeric";inp.setAttribute("aria-label","Dígito "+(i+1));
+    inp.oninput=()=>{inp.value=inp.value.replace(/\D/g,"");if(inp.value&&inp.nextSibling)inp.nextSibling.focus()};
+    inp.onkeydown=e=>{if(e.key==="Backspace"&&!inp.value&&inp.previousSibling)inp.previousSibling.focus();if(e.key==="Enter")checkFinal()};
+    l.appendChild(inp);
+  }
+  l.firstChild.focus();$("fMsg").textContent="";
+}
+function checkFinal(){
+  const v=[...document.querySelectorAll("#lock input")].map(i=>i.value).join("");
+  const code=ROOMS.map(r=>r.digit).join("");
+  if(v===code){
+    clearInterval(timer);go("win");
+    $("stats").innerHTML=`Tiempo: <b>${$("time").textContent}</b> · Errores: <b>${errs}</b> · Pistas: <b>${hints}</b><br>Código maestro: <b style="letter-spacing:4px">${code}</b>`;
+  }else{
+    errs++;$("errs").textContent=errs;
+    const c=$("lockCard");c.classList.remove("shake");void c.offsetWidth;c.classList.add("shake");
+    $("fMsg").className="msg err";$("fMsg").textContent="✗ El candado no cede. Revisa el orden de tus dígitos.";
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,280 @@
+/* Intro. El aspecto de cada fase depende de html[data-state]:
+   INTRO_COVER  → imagen a pantalla completa, rótulo gigante arriba y titular abajo a la izquierda.
+                  El rótulo entra UNA vez al cargar (sube desde una máscara); el titular le sigue.
+   INTRO_BOX    → la imagen se parte en 4 tiras verticales escalonadas; título bajo las dos primeras,
+                  "Volar a" bajo la tercera, destinos y botón "Iniciar" bajo la cuarta (entran escalonados).
+   INTRO_REOPEN → las tiras se vuelven a juntar a pantalla completa, sin textos (salida rápida).
+   Las 4 tiras son la MISMA imagen con el mismo encuadre (cover, centro): cada una solo recorta su
+   columna con clip-path. Nada se escala, así el último fotograma coincide con el primero del recorrido. */
+.intro {
+  --tira: calc((100% - 2 * var(--margen) - 3 * var(--hueco)) / 4);   /* ancho de una tira */
+  --paso: calc(var(--tira) + var(--hueco));
+  --tira-top: var(--s-3);
+  --pie: clamp(var(--s-5), 4dvh, var(--s-7));
+
+  position: fixed;
+  z-index: var(--z-intro);
+  inset: 0;
+  overflow: clip;
+  background: var(--negro);
+}
+
+/* La imagen aparece como UN bloque (el marco funde, no cada tira): si fundieran las 4 tiras por separado,
+   sus traslapes semitransparentes dibujarían líneas verticales durante el fundido. */
+.intro__frame {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity var(--dur-entrada) var(--ease-out);
+}
+
+.intro__frame:has(.intro__img.is-loaded),
+.intro__frame.is-placeholder {
+  opacity: 1;
+}
+
+/* --i = columna (0 a 3) · --b = cuánto sube el borde inferior en la fase de tiras.
+   Juntas: columnas del 25 % con 2px de traslape (misma imagen debajo: la unión no se ve ni con
+   escalas de pantalla fraccionarias). La salida a tiras se transforma en pantalla (ease-in-out);
+   la reapertura responde a un clic (curva que arranca rápido). */
+.intro__strip {
+  --i: 0;
+  --b: 34dvh;
+
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0px calc((3 - var(--i)) * 25% - 2px) 0px calc(var(--i) * 25% - 2px) round 0px);
+  transition: clip-path var(--intro-ms) var(--ease-drawer) calc(var(--i) * var(--escalon));
+  will-change: clip-path;
+}
+
+.intro__strip:nth-child(2) { --i: 1; }
+.intro__strip:nth-child(3) { --i: 2; --b: 16dvh; }
+.intro__strip:nth-child(4) { --i: 3; --b: 40dvh; }
+
+.intro__frame.is-placeholder .intro__strip {
+  background: radial-gradient(120% 90% at 50% 40%, var(--superficie), var(--negro));
+}
+
+.intro__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+
+/* Velos solo en la portada: arriba para el rótulo, abajo para el titular. */
+.intro__scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, var(--velo-foto-arriba) 0%, transparent 42%),
+    linear-gradient(to top, var(--velo-foto-abajo) 0%, transparent 50%);
+  transition: opacity var(--dur-entrada) var(--ease-out);
+}
+
+/* --- Portada: rótulo gigante + titular -------------------------------------------------------------- */
+.intro__cover {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-ui) var(--ease-out);
+}
+
+/* El rótulo es la marca: único texto en peso 600. El padding inferior deja sitio a la "y" dentro de la
+   máscara (clip-path) de la que sube. */
+.intro__mega {
+  position: absolute;
+  top: clamp(var(--s-3), 4dvh, var(--s-6));
+  right: 0;
+  left: 0;
+  padding-bottom: 0.26em;
+  font: var(--peso-marca) var(--t-mega)/0.86 var(--fuente-titulos);
+  letter-spacing: var(--tracking-mega);
+  text-align: center;
+  white-space: nowrap;
+  clip-path: inset(0);
+}
+
+.intro__mega > span {
+  display: inline-block;
+  animation: rotulo-sube var(--dur-rotulo) var(--ease-out) calc(var(--escalon) * 3) both;
+}
+
+.intro__lead-box {
+  position: absolute;
+  left: var(--margen);
+  bottom: clamp(var(--s-6), 6dvh, var(--s-8));
+  max-width: min(48vw, 42rem);
+  animation: intro-entra var(--dur-entrada) var(--ease-out) calc(var(--escalon) * 9) both;
+}
+
+.intro__lead,
+.intro__title {
+  font: var(--peso-medio) var(--t-h2)/var(--interlineado-display) var(--fuente-titulos);
+  letter-spacing: var(--tracking-display);
+  text-wrap: balance;
+}
+
+.intro__lead-sub,
+.intro__sub {
+  margin-top: var(--s-3);
+  color: var(--tinta-suave);
+  font: var(--peso-medio) var(--t-body)/1.4 var(--fuente-texto);
+  letter-spacing: var(--tracking-ui);
+}
+
+@keyframes rotulo-sube {
+  from { transform: translateY(1.2em); }
+}
+
+@keyframes intro-entra {
+  from { opacity: 0; transform: translateY(var(--s-3)); }
+}
+
+@keyframes intro-aparece {
+  from { opacity: 0; }
+}
+
+/* --- Fase de tiras: título, rótulo "Volar a" y acciones ----------------------------------------------
+   Los contenedores solo controlan la visibilidad; cada pieza entra por su cuenta con un escalón corto
+   y no uniforme (animación con fill "backwards": al terminar manda el estilo normal, así el botón
+   conserva su respuesta al pulsar). */
+.intro__copy,
+.intro__fly,
+.intro__actions {
+  position: absolute;
+  bottom: var(--pie);
+  visibility: hidden;
+  transition: visibility 0s linear var(--dur-ui-out);
+}
+
+.intro__copy > *,
+.intro__fly > *,
+.intro__destinos > li,
+.intro__actions > .btn {
+  --d: 0;
+
+  opacity: 0;
+  transition: opacity var(--dur-ui-out) var(--ease-out), transform var(--dur-press) var(--ease-out);
+}
+
+.intro__sub { --d: 1.2; }
+.intro__fly > * { --d: 2.2; }
+.intro__destinos > li:nth-child(1) { --d: 3; }
+.intro__destinos > li:nth-child(2) { --d: 3.7; }
+.intro__destinos > li:nth-child(3) { --d: 4.3; }
+.intro__destinos > li:nth-child(4) { --d: 4.8; }
+.intro__destinos > li:nth-child(5) { --d: 5.2; }
+.intro__actions > .btn { --d: 6; }
+
+/* Bajo las tiras 1 y 2 */
+.intro__copy {
+  left: var(--margen);
+  width: calc(2 * var(--tira) + var(--hueco));
+}
+
+/* Bajo la tira 3 */
+.intro__fly {
+  left: calc(var(--margen) + 2 * var(--paso));
+}
+
+/* Rótulo "Volar a [miniatura] CECyT 17" */
+.flyto {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-1) var(--s-4) var(--s-1) var(--s-1);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-pill);
+  font: var(--peso-medio) var(--t-small)/1 var(--fuente-titulos);
+  letter-spacing: var(--tracking-ui);
+  white-space: nowrap;
+}
+
+.flyto__k {
+  padding-left: var(--s-3);
+  color: var(--tinta-tenue);
+  font-size: var(--t-label);
+}
+
+.flyto__thumb {
+  width: var(--control-icono);
+  height: var(--control-icono);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* Bajo la tira 4: destinos apilados y botón */
+.intro__actions {
+  right: var(--margen);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: clamp(var(--s-4), 2.6dvh, var(--s-5));
+  width: var(--tira);
+}
+
+.intro__destinos {
+  font: var(--peso-medio) var(--t-h3)/var(--interlineado-titulo) var(--fuente-titulos);
+  letter-spacing: var(--tracking-titulo);
+  text-align: right;
+}
+
+/* --- Fases ---------------------------------------------------------------------------------------- */
+html[data-state='INTRO_BOX'] .intro__strip {
+  clip-path: inset(
+    var(--tira-top)
+    calc(var(--margen) + (3 - var(--i)) * var(--paso))
+    var(--b)
+    calc(var(--margen) + var(--i) * var(--paso))
+    round var(--radio-xl)
+  );
+  transition-timing-function: var(--ease-in-out);
+}
+
+html[data-state='INTRO_BOX'] .intro__scrim,
+html[data-state='INTRO_REOPEN'] .intro__scrim,
+html[data-state='INTRO_BOX'] .intro__cover,
+html[data-state='INTRO_REOPEN'] .intro__cover {
+  opacity: 0;
+}
+
+html[data-state='INTRO_BOX'] .intro__copy,
+html[data-state='INTRO_BOX'] .intro__fly,
+html[data-state='INTRO_BOX'] .intro__actions {
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+html[data-state='INTRO_BOX'] .intro__copy > *,
+html[data-state='INTRO_BOX'] .intro__fly > *,
+html[data-state='INTRO_BOX'] .intro__destinos > li,
+html[data-state='INTRO_BOX'] .intro__actions > .btn {
+  opacity: 1;
+  animation: intro-entra var(--dur-entrada) var(--ease-out) backwards;
+  animation-delay: calc(var(--intro-ms) * 0.45 + var(--escalon) * var(--d));
+}
+
+/* --- Movimiento reducido: las tiras cambian sin recorrido y los textos solo funden ------------------ */
+@media (prefers-reduced-motion: reduce) {
+  .intro__strip {
+    transition: none;
+  }
+
+  .intro__mega > span {
+    animation: none;
+  }
+
+  .intro__lead-box {
+    animation-name: intro-aparece;
+  }
+
+  html[data-state='INTRO_BOX'] .intro__copy > *,
+  html[data-state='INTRO_BOX'] .intro__fly > *,
+  html[data-state='INTRO_BOX'] .intro__destinos > li,
+  html[data-state='INTRO_BOX'] .intro__actions > .btn {
+    animation-name: intro-aparece;
+    animation-delay: 0s;
+  }
+}

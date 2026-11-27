@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Máximos y mínimos</title>
+<style>
+:root{--blue:#6f1d46;--light:#f5eff2;--ink:#202b3c;--green:#18794e;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;background:#f7f5f6;color:var(--ink);font:16px/1.6 Arial,sans-serif}
+header{background:#6f1d46;color:white;padding:32px 18px;text-align:center}
+header h1{margin:0 0 8px;font-size:clamp(27px,5vw,40px)}header p{margin:0}
+main{max-width:900px;margin:22px auto;padding:0 14px}
+section{background:white;border-radius:14px;padding:20px;margin:16px 0;box-shadow:0 3px 14px #0a0a0b12}
+h2{color:var(--blue);margin-top:0}h3{margin-bottom:6px}.formula{background:var(--light);padding:12px;border-left:4px solid var(--blue);border-radius:7px;font-weight:bold;overflow-wrap:anywhere}
+.step{padding:10px 12px;margin:8px 0;background:#f7f9fc;border-radius:8px}
+button{border:0;border-radius:8px;padding:11px 16px;background:var(--blue);color:white;font-weight:bold;cursor:pointer;margin:6px 4px 6px 0}
+input{padding:11px;border:1px solid #aab6c8;border-radius:8px;width:100%;max-width:320px;font-size:16px}
+.feedback{font-weight:bold;margin-top:10px}.good{color:var(--green)}.bad{color:var(--red)}
+footer{text-align:center;padding:20px;color:#617087}
+</style>
+</head>
+<body>
+<header><h1>Máximos y mínimos</h1><p>Aprende a encontrar los puntos más altos y más bajos de una función.</p></header>
+<main>
+<section><h2>1. Introducción</h2>
+<p>En cálculo, los <b>máximos</b> y <b>mínimos</b> son puntos donde una función alcanza un valor mayor o menor, respectivamente, dentro de una región.</p>
+<ul><li><b>Máximo local:</b> la función tiene un valor mayor que los valores cercanos.</li><li><b>Mínimo local:</b> la función tiene un valor menor que los valores cercanos.</li><li><b>Punto crítico:</b> ocurre cuando la primera derivada es cero o no existe.</li></ul>
+<p>La primera derivada ayuda a localizar los puntos críticos; la segunda derivada puede ayudar a clasificarlos.</p></section>
+<section><h2>2. Procedimiento general</h2>
+<ol><li>Deriva la función: calcula f'(x).</li><li>Iguala la derivada a cero: f'(x)=0.</li><li>Resuelve para encontrar los valores críticos de x.</li><li>Usa la segunda derivada f''(x) para clasificar, si es posible.</li><li>Sustituye cada valor crítico en la función original para encontrar y.</li></ol>
+<div class="formula">Prueba de la segunda derivada:<br>Si f''(c) &gt; 0 → mínimo local.<br>Si f''(c) &lt; 0 → máximo local.<br>Si f''(c) = 0 → la prueba no concluye.</div>
+</section>
+<section><h2>3. Ejemplo resuelto: mínimo</h2><p>Encuentra el mínimo de:</p><div class="formula">f(x) = x² − 6x + 5</div>
+<div class="step"><b>Paso 1. Derivar</b><br>f'(x) = 2x − 6</div>
+<div class="step"><b>Paso 2. Igualar a cero</b><br>2x − 6 = 0<br>2x = 6<br>x = 3</div>
+<div class="step"><b>Paso 3. Segunda derivada</b><br>f''(x) = 2. Como 2 &gt; 0, existe un mínimo local en x = 3.</div>
+<div class="step"><b>Paso 4. Encontrar y</b><br>f(3) = 3² − 6(3) + 5 = 9 − 18 + 5 = −4.</div>
+<p class="formula">Resultado: mínimo en el punto (3, −4).</p></section>
+<section><h2>4. Ejemplo resuelto: máximo</h2><p>Encuentra el máximo de:</p><div class="formula">g(x) = −x² + 4x + 1</div>
+<div class="step"><b>Paso 1. Derivar</b><br>g'(x) = −2x + 4</div>
+<div class="step"><b>Paso 2. Igualar a cero</b><br>−2x + 4 = 0 → x = 2</div>
+<div class="step"><b>Paso 3. Segunda derivada</b><br>g''(x) = −2. Como −2 &lt; 0, existe un máximo local.</div>
+<div class="step"><b>Paso 4. Encontrar y</b><br>g(2) = −(2²) + 4(2) + 1 = −4 + 8 + 1 = 5.</div>
+<p class="formula">Resultado: máximo en el punto (2, 5).</p></section>
+<section><h2>5. Practica: comprueba tus respuestas</h2>
+<p>Resuelve cada ejercicio. Escribe el valor de x donde está el máximo o mínimo. Usa números enteros.</p>
+<div class="step"><h3>Ejercicio 1</h3><p>f(x) = x² − 8x + 7. ¿En qué x está el mínimo?</p><input id="a1" type="number" placeholder="Tu respuesta"><button onclick="check('a1',4,'r1')">Comprobar</button><div id="r1" class="feedback"></div></div>
+<div class="step"><h3>Ejercicio 2</h3><p>f(x) = −x² + 10x − 3. ¿En qué x está el máximo?</p><input id="a2" type="number" placeholder="Tu respuesta"><button onclick="check('a2',5,'r2')">Comprobar</button><div id="r2" class="feedback"></div></div>
+<div class="step"><h3>Ejercicio 3</h3><p>f(x) = 2x² + 12x + 4. ¿En qué x está el mínimo?</p><input id="a3" type="number" placeholder="Tu respuesta"><button onclick="check('a3',-3,'r3')">Comprobar</button><div id="r3" class="feedback"></div></div>
+<div class="step"><h3>Ejercicio 4</h3><p>f(x) = −3x² + 12x + 2. ¿En qué x está el máximo?</p><input id="a4" type="number" placeholder="Tu respuesta"><button onclick="check('a4',2,'r4')">Comprobar</button><div id="r4" class="feedback"></div></div>
+</section>
+<section><h2>6. Resumen</h2><ul><li>Los puntos críticos se buscan con f'(x) = 0 (y donde f' no exista).</li><li>f'' positiva indica mínimo local.</li><li>f'' negativa indica máximo local.</li><li>Para dar el punto completo, calcula también f(c).</li></ul></section>
+</main><footer>Guía interactiva de cálculo diferencial</footer>
+<script>
+function check(inputId,answer,resultId){
+ const raw=document.getElementById(inputId).value;
+ const box=document.getElementById(resultId);
+ if(raw.trim()===''){box.textContent='Escribe una respuesta primero.';box.className='feedback bad';return;}
+ if(Number(raw)===answer){box.textContent='¡Correcto! Muy bien.';box.className='feedback good';}
+ else{box.textContent='Aún no. Revisa f′(x)=0 y vuelve a intentarlo.';box.className='feedback bad';}
+}
+</script>
+</body></html>

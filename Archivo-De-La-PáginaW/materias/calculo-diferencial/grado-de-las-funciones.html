@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grado de las funciones</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5f6;color:#1e293b;font:16px/1.65 system-ui,Arial}header{background:#6f1d46;color:white;padding:38px 20px}header div,main{max-width:900px;margin:auto}h1{font-size:clamp(2rem,5vw,3rem);line-height:1.1;margin:8px 0}header p{max-width:700px;color:#f3e8ee}main{padding:22px 16px}.card{background:white;border:1px solid #e1e7f0;border-radius:16px;padding:22px;margin-bottom:17px;box-shadow:0 5px 18px #0a0a0b0a}h2{color:#0a0a0b;margin:0 0 10px}h3{color:#6f1d46}.math{background:#f5eff2;border-left:4px solid #6f1d46;border-radius:8px;padding:12px 15px;font:1.15rem Cambria,Georgia,serif;margin:12px 0}.steps{list-style:none;padding:0;counter-reset:n}.steps li{counter-increment:n;position:relative;padding:0 0 16px 46px}.steps li:before{content:counter(n);position:absolute;left:0;top:0;background:#ecdde5;color:#6f1d46;width:31px;height:31px;border-radius:50%;display:grid;place-items:center;font-weight:bold}.note{background:#f8fafc;border:1px solid #dce4ef;padding:13px;border-radius:9px;margin:12px 0}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #dce4ef;padding:9px;text-align:left}th{background:#f5eff2}input{width:230px;max-width:100%;padding:10px;border:1px solid #bac6d8;border-radius:8px;font:inherit;margin:7px 5px 7px 0}button{background:#6f1d46;color:white;border:0;border-radius:8px;padding:10px 15px;font:inherit;font-weight:bold;cursor:pointer}.result{font-weight:bold;min-height:27px}.ok{color:#16834a}.no{color:#bd3434}details{border:1px solid #dce4ef;border-radius:9px;padding:12px;margin:9px 0}summary{cursor:pointer;font-weight:bold;color:#6f1d46}footer{text-align:center;color:#64748b;padding:20px}
+</style></head>
+<body><header><div><small>MATEMÁTICAS · GUÍA DE ESTUDIO</small><h1>Grado de las funciones</h1><p>Aprende desde cero a identificar el grado de una función polinomial. Incluye conceptos, reglas, ejercicios resueltos paso a paso y actividades para comprobar lo aprendido.</p></div></header>
+<main>
+<section class="card"><h2>1. ¿Qué es el grado de una función?</h2>
+<p>El <b>grado de una función polinomial</b> es el exponente más grande de la variable cuyo coeficiente sea diferente de cero, después de simplificar la expresión.</p>
+<div class="math">f(x) = 7x⁴ − 3x² + 5x − 8</div>
+<p>Los exponentes de x son 4, 2 y 1. El número −8 es una constante y se considera de grado 0. El exponente mayor es 4; por eso la función es de <b>cuarto grado</b>.</p>
+<div class="note"><b>¡Atención!</b> No debes elegir el coeficiente más grande. El grado lo determina el exponente mayor de la variable.</div></section>
+
+<section class="card"><h2>2. Partes de una función polinomial</h2>
+<div class="math">f(x) = 6x⁵ − 4x³ + 2x − 9</div>
+<table><tr><th>Elemento</th><th>Qué significa</th><th>Ejemplo</th></tr>
+<tr><td>Variable</td><td>Letra cuyo valor puede cambiar.</td><td>x</td></tr><tr><td>Coeficiente</td><td>Número que multiplica a la variable.</td><td>6 en 6x⁵</td></tr><tr><td>Exponente</td><td>Indica la potencia de la variable.</td><td>5 en x⁵</td></tr><tr><td>Constante</td><td>Número sin variable.</td><td>−9</td></tr><tr><td>Término</td><td>Parte separada por signos + o −.</td><td>6x⁵, −4x³, 2x, −9</td></tr></table>
+<p>En este ejemplo el grado es 5, porque 5 es el exponente más grande.</p></section>
+
+<section class="card"><h2>3. Reglas para encontrar el grado</h2>
+<ol><li>Identifica la variable, normalmente x.</li><li>Separa los términos usando los signos + y −.</li><li>Observa el exponente de la variable en cada término.</li><li>Si hay términos semejantes, simplifícalos primero.</li><li>El exponente mayor cuyo coeficiente no sea cero determina el grado.</li></ol>
+<h3>Grados más comunes</h3>
+<table><tr><th>Función</th><th>Grado</th><th>Nombre</th></tr>
+<tr><td>f(x) = 8</td><td>0</td><td>Constante</td></tr><tr><td>f(x) = 3x + 2</td><td>1</td><td>Lineal</td></tr><tr><td>f(x) = x² − 4</td><td>2</td><td>Cuadrática</td></tr><tr><td>f(x) = 2x³ + x</td><td>3</td><td>Cúbica</td></tr><tr><td>f(x) = x⁴ − 6x²</td><td>4</td><td>Cuártica</td></tr></table>
+<div class="note">Los exponentes de un polinomio son enteros no negativos. Una constante distinta de cero tiene grado 0. El polinomio cero no tiene grado definido.</div></section>
+
+<section class="card"><h2>4. Ejercicio resuelto detalladamente</h2>
+<p><b>Problema:</b> determina el grado de la siguiente función:</p><div class="math">f(x) = 4x⁶ − 3x⁴ + 7x² − 5x + 12</div>
+<ol class="steps">
+<li><b>Separa los términos.</b><br>Los signos + y − dividen la función en cinco términos: 4x⁶, −3x⁴, 7x², −5x y 12.</li>
+<li><b>Identifica la variable.</b><br>La variable es x. Debemos observar qué exponente tiene en cada término.</li>
+<li><b>Encuentra cada exponente.</b><br>En 4x⁶ el exponente es 6; en −3x⁴ es 4; en 7x² es 2; en −5x es 1. La constante 12 tiene grado 0.</li>
+<li><b>Compara los exponentes.</b><br>Tenemos 6, 4, 2, 1 y 0. El número más grande es 6.</li>
+<li><b>Escribe la respuesta.</b><br>El grado de la función es 6. Se dice que es una función de sexto grado.</li></ol>
+<div class="math">Respuesta: grado 6</div>
+<div class="note"><b>Recuerda:</b> el coeficiente 4 no determina el grado. Lo determina el exponente 6 de x⁶.</div></section>
+
+<section class="card"><h2>5. Ejemplo cuando hay que simplificar</h2>
+<p>Determina el grado de:</p><div class="math">g(x) = 3x⁴ + 2x² − x⁴ + 5</div>
+<ol class="steps"><li><b>Busca términos semejantes.</b><br>3x⁴ y −x⁴ tienen la misma variable y el mismo exponente.</li><li><b>Combina los coeficientes.</b><br>3x⁴ − x⁴ = 2x⁴.</li><li><b>Escribe la función simplificada.</b><div class="math">g(x) = 2x⁴ + 2x² + 5</div></li><li><b>Compara los exponentes.</b><br>Son 4, 2 y 0. El mayor es 4.</li></ol>
+<div class="math">Respuesta: grado 4</div></section>
+
+<section class="card"><h2>6. Errores comunes</h2>
+<details><summary>Confundir coeficiente con exponente</summary><p>En 9x³, el coeficiente es 9 y el exponente es 3. El grado que aporta ese término es 3.</p></details>
+<details><summary>Creer que los exponentes faltantes cambian el grado</summary><p>La función x⁵ + 2x + 1 sigue siendo de quinto grado aunque no aparezcan x⁴, x³ ni x².</p></details>
+<details><summary>No simplificar antes de responder</summary><p>En 2x³ − 2x³ + x², los términos cúbicos se cancelan. Queda x², así que el grado es 2.</p></details>
+<details><summary>Dar grado al polinomio cero</summary><p>Si todos los términos se cancelan y queda 0, su grado no está definido.</p></details></section>
+
+<section class="card"><h2>7. Practica lo aprendido</h2><p>Escribe el grado de cada función y presiona <b>Comprobar</b>.</p>
+<div class="note"><b>Ejercicio 1.</b> f(x) = 8x⁷ − 2x³ + 4<br><input id="q1" type="number" placeholder="Escribe el grado"><button onclick="check('q1',7,'r1','¡Correcto! El exponente mayor es 7.','Compara los exponentes 7, 3 y 0.')">Comprobar</button><div id="r1" class="result"></div></div>
+<div class="note"><b>Ejercicio 2.</b> g(x) = 5x² + 9x − 1<br><input id="q2" type="number" placeholder="Escribe el grado"><button onclick="check('q2',2,'r2','¡Muy bien! Es de segundo grado.','El exponente mayor es 2.')">Comprobar</button><div id="r2" class="result"></div></div>
+<div class="note"><b>Ejercicio 3.</b> h(x) = 4x³ − 4x³ + 6x⁴ + 2<br><input id="q3" type="number" placeholder="Escribe el grado"><button onclick="check('q3',4,'r3','¡Excelente! Los términos cúbicos se cancelan y queda grado 4.','Primero simplifica: 4x³ − 4x³ = 0. Después observa el exponente mayor.')">Comprobar</button><div id="r3" class="result"></div></div>
+<div class="note"><b>Ejercicio 4.</b> p(x) = 15<br><input id="q4" type="number" placeholder="Escribe el grado"><button onclick="check('q4',0,'r4','¡Correcto! Una constante distinta de cero tiene grado 0.','Una constante tiene grado 0.')">Comprobar</button><div id="r4" class="result"></div></div>
+</section>
+
+<section class="card"><h2>8. Resumen final</h2><ol><li>Identifica la variable.</li><li>Separa los términos.</li><li>Simplifica términos semejantes, si los hay.</li><li>Observa los exponentes.</li><li>Elige el exponente mayor cuyo coeficiente no sea cero.</li></ol>
+<div class="math">Grado = mayor exponente de la variable después de simplificar.</div>
+<button onclick="window.scrollTo({top:0,behavior:'smooth'})">Volver al inicio ↑</button></section>
+</main><footer>Guía de estudio · Grado de las funciones polinomiales</footer>
+<script>
+function check(inputId,answer,resultId,success,hint){let v=document.getElementById(inputId).value.trim(),r=document.getElementById(resultId);if(v===''){r.textContent='Escribe tu respuesta primero.';r.className='result no';return;}let good=Number(v)===answer;r.textContent=good?success:hint;r.className='result '+(good?'ok':'no');}
+</script></body></html>

@@ -1,0 +1,260 @@
+/* Puntos: limpios (no iluminan edificios). La etiqueta aparece solo con cursor o foco de teclado.
+   La posición (transform: translate) la pone js/ui/hotspots.js sobre el <button>; por eso aquí solo se
+   animan sus piezas internas (anillo, punto, etiqueta), nunca el transform del botón. */
+.hotspots {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity var(--dur-ui-out) var(--ease-out), visibility 0s linear var(--dur-ui-out);
+}
+
+.hotspots.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transition-duration: var(--dur-ui), 0s;
+  transition-delay: 0s;
+}
+
+.hotspot {
+  --n: 0;     /* orden de aparición */
+  --lx: -50%;
+  --ly: var(--s-1);
+  --ls: 0.96;
+  --lo-x: 50%;
+  --lo-y: 100%;
+
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--s-7);
+  height: var(--s-7);
+  margin: calc(var(--s-7) / -2) 0 0 calc(var(--s-7) / -2);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--blanco);
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hotspot:nth-child(2) { --n: 1; }
+.hotspot:nth-child(3) { --n: 1.8; }
+.hotspot:nth-child(4) { --n: 2.4; }
+.hotspot:nth-child(n + 5) { --n: 2.9; }
+
+/* .is-hot = su tarjeta de la fila inferior tiene el cursor o el foco (js/ui/building-dock.js). */
+.hotspot:hover,
+.hotspot:focus-visible,
+.hotspot.is-hot {
+  z-index: 1;
+}
+
+.hotspot:focus-visible {
+  box-shadow: var(--halo-foco);
+}
+
+/* Anillo fino (con un filo oscuro para leerse sobre la foto) */
+.hotspot::before {
+  content: '';
+  position: absolute;
+  inset: var(--s-2);
+  border: 2px solid color-mix(in srgb, var(--blanco) 90%, transparent);
+  border-radius: 50%;
+  box-shadow: var(--halo-anillo);
+  transition: transform var(--dur-pop-out) var(--ease-out);
+}
+
+/* Pulso suave (solo puntos activos) */
+.hotspot::after {
+  content: '';
+  position: absolute;
+  inset: var(--s-2);
+  border: 1.5px solid var(--blanco);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hotspot__dot {
+  position: absolute;
+  inset: 0;
+  width: 0.875rem;
+  height: 0.875rem;
+  margin: auto;
+  border-radius: 50%;
+  background: var(--blanco);
+  box-shadow: var(--sombra-punto);
+  transition: transform var(--dur-pop-out) var(--ease-out);
+}
+
+/* Al aparecer: anillo y punto crecen un poco, uno tras otro (fill "backwards": no pisa el hover). */
+.hotspots.is-visible .hotspot::before {
+  animation: anillo-entra var(--dur-ui) var(--ease-out) backwards;
+  animation-delay: calc(var(--escalon) * var(--n));
+}
+
+.hotspots.is-visible .hotspot__dot {
+  animation: punto-entra var(--dur-ui) var(--ease-out) backwards;
+  animation-delay: calc(var(--escalon) * var(--n));
+}
+
+/* Dos pulsos cada vez que aparecen los puntos (menos de 5 s; no es un bucle permanente). */
+.hotspots.is-visible .hotspot:not(.hotspot--off)::after {
+  animation: punto-pulso var(--dur-pulso) var(--ease-out) calc(var(--dur-ui) + var(--escalon) * var(--n)) 2;
+}
+
+@keyframes anillo-entra {
+  from { opacity: 0; transform: scale(0.8); }
+}
+
+@keyframes punto-entra {
+  from { opacity: 0; transform: scale(0.6); }
+}
+
+@keyframes punto-pulso {
+  0% { transform: scale(1); opacity: 0.6; }
+  70% { transform: scale(1.9); opacity: 0; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
+
+@keyframes punto-aparece {
+  from { opacity: 0; }
+}
+
+/* Cursor, foco o tarjeta resaltada: el anillo se abre y el punto crece. */
+.hotspot:focus-visible::before,
+.hotspot.is-hot::before {
+  transform: scale(1.15);
+  transition-duration: var(--dur-hover);
+}
+
+.hotspot:focus-visible .hotspot__dot,
+.hotspot.is-hot .hotspot__dot {
+  transform: scale(1.2);
+  transition-duration: var(--dur-hover);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hotspot:hover::before {
+    transform: scale(1.15);
+    transition-duration: var(--dur-hover);
+  }
+
+  .hotspot:hover .hotspot__dot {
+    transform: scale(1.2);
+    transition-duration: var(--dur-hover);
+  }
+}
+
+.hotspot:not(.hotspot--off):active .hotspot__dot {
+  transform: scale(0.9);
+  transition-duration: var(--dur-press);
+}
+
+/* Punto todavía no disponible: más discreto y sin pulso. */
+.hotspot--off {
+  cursor: default;
+}
+
+.hotspot--off::before {
+  border-color: color-mix(in srgb, var(--blanco) 55%, transparent);
+}
+
+.hotspot--off .hotspot__dot {
+  background: color-mix(in srgb, var(--blanco) 72%, transparent);
+}
+
+/* --- Etiqueta: popover que crece desde el punto (origen en el punto, no en su centro) ----------------- */
+.hotspot__label {
+  position: absolute;
+  bottom: calc(100% + var(--s-1));
+  left: 50%;
+  padding: var(--s-3) var(--s-4);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-pill);
+  background: var(--material-grueso);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  font: var(--peso-medio) var(--t-small)/1 var(--fuente-titulos);
+  letter-spacing: var(--tracking-ui);
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(var(--lx), var(--ly)) scale(var(--ls));
+  transform-origin: var(--lo-x) var(--lo-y);
+  transition: opacity var(--dur-pop-out) var(--ease-out), transform var(--dur-pop-out) var(--ease-out),
+    visibility 0s linear var(--dur-pop-out);
+  pointer-events: none;
+}
+
+.hotspot:focus-visible .hotspot__label,
+.hotspot.is-hot .hotspot__label {
+  --ly: 0rem;
+  --ls: 1;
+
+  opacity: 1;
+  visibility: visible;
+  transition-duration: var(--dur-pop), var(--dur-pop), 0s;
+  transition-delay: 0s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hotspot:hover .hotspot__label {
+    --ly: 0rem;
+    --ls: 1;
+
+    opacity: 1;
+    visibility: visible;
+    transition-duration: var(--dur-pop), var(--dur-pop), 0s;
+    transition-delay: 0s;
+  }
+}
+
+/* Cerca de un borde la etiqueta se alinea hacia adentro (clases puestas por hotspots.js);
+   su origen sigue sobre el punto (a media anchura del botón desde el borde). */
+.hotspot--left .hotspot__label {
+  --lx: 0%;
+  --lo-x: calc(var(--s-7) / 2);
+
+  left: 0;
+}
+
+.hotspot--right .hotspot__label {
+  --lx: 0%;
+  --lo-x: calc(100% - var(--s-7) / 2);
+
+  right: 0;
+  left: auto;
+}
+
+.hotspot--below .hotspot__label {
+  --ly: calc(var(--s-1) * -1);
+  --lo-y: 0%;
+
+  top: calc(100% + var(--s-1));
+  bottom: auto;
+}
+
+/* Movimiento reducido: sin pulso ni crecimiento; los puntos y la etiqueta solo funden. */
+@media (prefers-reduced-motion: reduce) {
+  .hotspots.is-visible .hotspot:not(.hotspot--off)::after {
+    animation: none;
+  }
+
+  .hotspots.is-visible .hotspot::before,
+  .hotspots.is-visible .hotspot__dot {
+    animation-name: punto-aparece;
+  }
+
+  .hotspot__label,
+  .hotspot--below .hotspot__label {
+    --ly: 0rem;
+    --ls: 1;
+  }
+}

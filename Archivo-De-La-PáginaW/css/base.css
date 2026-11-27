@@ -1,0 +1,381 @@
+/* Base: reset mínimo, tipografía, superficies del navegador y piezas compartidas
+   (botones, etiquetas, iconos, avisos). Todos los valores salen de css/tokens.css. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  /* El bloqueo de scroll es una clase aquí; el gutter estable evita saltos de ancho. */
+  scrollbar-gutter: stable;
+  /* Anclas, scrollIntoView y foco con Tab se detienen bajo el encabezado fijo, nunca debajo de él. */
+  scroll-padding-top: calc(var(--header-h) + var(--s-4));
+  scrollbar-color: var(--barra) var(--negro);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  accent-color: var(--guinda);
+}
+
+/* Sin rebote de página con mouse/trackpad; en táctil se conserva el comportamiento nativo. */
+@media (pointer: fine) {
+  html {
+    overscroll-behavior: none;
+  }
+}
+
+html.is-locked {
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  background: var(--negro);
+  color: var(--blanco);
+  font: var(--peso-texto) var(--t-body)/var(--interlineado-texto) var(--fuente-texto);
+  font-kerning: normal;
+  caret-color: var(--guinda-claro);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Selección de texto con la paleta (no el azul del sistema). */
+::selection {
+  background: var(--guinda);
+  color: var(--blanco);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+h1, h2, h3, h4, p, ul, ol, figure {
+  margin: 0;
+}
+
+ul, ol {
+  padding: 0;
+  list-style: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1px;
+}
+
+:focus-visible {
+  outline: var(--foco-ancho) solid var(--foco);
+  outline-offset: var(--foco-separacion);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Acción de teclado: aparece al instante, sin animación. */
+.skip-link {
+  position: fixed;
+  z-index: var(--z-aviso);
+  top: var(--s-3);
+  left: 50%;
+  padding: var(--s-3) var(--s-5);
+  border-radius: var(--radio-pill);
+  background: var(--blanco);
+  color: var(--negro);
+  font: var(--peso-medio) var(--t-small)/1 var(--fuente-titulos);
+  text-decoration: none;
+  transform: translate(-50%, -200%);
+}
+
+.skip-link:focus-visible {
+  outline-color: var(--negro);
+  outline-offset: calc(var(--foco-separacion) * -2);
+  transform: translate(-50%, 0);
+}
+
+/* --- Botones pastilla ----------------------------------------------------------------------------
+   Un solo botón: etiqueta + círculo con flecha. El hover es una capa (::after) que funde con opacity;
+   así solo se animan transform y opacity. La respuesta va en el pointer-down, no al soltar. */
+.btn {
+  --btn-velo: var(--velo-hover);
+
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: var(--control-h);
+  padding: var(--s-2) var(--s-2) var(--s-2) var(--s-5);
+  border: 1px solid transparent;
+  border-radius: var(--radio-pill);
+  font: var(--peso-medio) var(--t-small)/1 var(--fuente-titulos);
+  letter-spacing: var(--tracking-ui);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--dur-press) var(--ease-out);
+}
+
+.btn::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -1px;
+  border-radius: inherit;
+  background: var(--btn-velo);
+  opacity: 0;
+  transition: opacity var(--dur-hover) ease;
+  pointer-events: none;
+}
+
+.btn:active {
+  transform: scale(var(--press-escala));
+}
+
+.btn:focus-visible::after {
+  opacity: 1;
+}
+
+/* Botón claro sobre oscuro: el principal de la página. */
+.btn--light {
+  --btn-velo: var(--papel-velo-hover);
+
+  background: var(--blanco);
+  color: var(--negro);
+}
+
+/* Botón oscuro para la hoja clara: círculo blanco con flecha oscura. */
+.btn--dark {
+  background: var(--negro);
+  color: var(--blanco);
+}
+
+.btn--dark .btn__circle {
+  background: var(--blanco);
+  color: var(--negro);
+}
+
+.btn--dark:focus-visible {
+  outline-color: var(--foco-papel);
+}
+
+/* Secundario (sin flecha): borde fino, mismo alto y misma forma. */
+.btn--ghost {
+  padding-inline: var(--s-5);
+  border-color: var(--linea-fuerte);
+  background: transparent;
+  color: var(--blanco);
+}
+
+.btn__circle {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--circulo);
+  height: var(--circulo);
+  border-radius: 50%;
+  background: var(--guinda);
+  color: var(--blanco);
+}
+
+.btn__circle > [class*='ico-'] {
+  transition: transform var(--dur-hover) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover::after {
+    opacity: 1;
+  }
+
+  /* La flecha avanza un poco hacia donde lleva el botón. */
+  .btn:hover .btn__circle > .ico-flecha--der {
+    transform: translateX(var(--hover-flecha));
+  }
+
+  .btn:hover .btn__circle > .ico-flecha:not(.ico-flecha--der) {
+    transform: translate(calc(var(--hover-flecha) * 0.75), calc(var(--hover-flecha) * -0.75));
+  }
+}
+
+/* --- Etiqueta de sección tipo pastilla ---------------------------------------------------------- */
+.pill-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--s-6);
+  padding: var(--s-1) var(--s-3);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-pill);
+  color: var(--tinta-suave);
+  font: var(--peso-medio) var(--t-label)/1 var(--fuente-titulos);
+  letter-spacing: var(--tracking-ui);
+}
+
+/* --- Rótulo pequeño (cabecera de una columna del pie) ----------------------------------------------- */
+.eyebrow {
+  color: var(--tinta-tenue);
+  font: var(--peso-medio) var(--t-label)/1 var(--fuente-titulos);
+  letter-spacing: var(--tracking-ui);
+}
+
+/* --- Aparición al entrar en pantalla (js/ui/reveal.js pone las clases; sin JS todo se ve) -----------
+   Una sola vez por bloque, corta y con escalón breve entre hermanos (nunca bloquea la lectura). */
+html.has-reveal .reveal {
+  opacity: 0;
+  transform: translateY(var(--s-4));
+  transition: opacity var(--dur-entrada) var(--ease-out), transform var(--dur-entrada) var(--ease-out);
+  transition-delay: calc(var(--reveal-i, 0) * var(--escalon));
+}
+
+html.has-reveal .reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* --- Iconos: SVG en línea (tokens --ico-*) usado como máscara; toman el color del texto ------------- */
+.ico-flecha,
+.ico-x {
+  display: inline-block;
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  background: currentColor;
+  -webkit-mask: var(--ico-flecha) center / contain no-repeat;
+  mask: var(--ico-flecha) center / contain no-repeat;
+}
+
+/* Flecha ↗ ; con --der apunta a la derecha → */
+.ico-flecha--der {
+  -webkit-mask-image: var(--ico-flecha-der);
+  mask-image: var(--ico-flecha-der);
+}
+
+.ico-x {
+  width: 1.125rem;
+  height: 1.125rem;
+  -webkit-mask-image: var(--ico-x);
+  mask-image: var(--ico-x);
+}
+
+/* --- Slots y avisos --------------------------------------------------------------------------------- */
+.chatbot-fab {
+  position: fixed;
+  z-index: var(--z-panel);
+  right: var(--margen);
+  bottom: var(--margen);
+  isolation: isolate;
+  width: 3.5rem;
+  height: 3.5rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--guinda);
+  color: var(--blanco);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--dur-press) var(--ease-out);
+}
+
+/* Hover: capa clara que funde (solo opacity). */
+.chatbot-fab::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--velo-hover);
+  opacity: 0;
+  transition: opacity var(--dur-hover) ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .chatbot-fab:hover::after {
+    opacity: 1;
+  }
+}
+
+.chatbot-fab:active {
+  transform: scale(var(--press-escala));
+}
+
+.noscript {
+  position: fixed;
+  z-index: var(--z-aviso);
+  inset: auto 0 0 0;
+  padding: var(--s-4) var(--margen);
+  background: var(--blanco);
+  color: var(--negro);
+  text-align: center;
+}
+
+/* Solo escritorio por ahora: bajo 1024px se muestra un aviso discreto. */
+.aviso-movil {
+  display: none;
+}
+
+@media (max-width: 1023.98px) {
+  .aviso-movil {
+    position: fixed;
+    z-index: var(--z-aviso);
+    left: 50%;
+    bottom: max(var(--s-3), env(safe-area-inset-bottom));
+    display: block;
+    padding: var(--s-3) var(--s-4);
+    border: 1px solid var(--linea);
+    border-radius: var(--radio-pill);
+    background: var(--material-grueso);
+    -webkit-backdrop-filter: var(--blur);
+    backdrop-filter: var(--blur);
+    color: var(--blanco);
+    font: var(--peso-medio) var(--t-label)/1 var(--fuente-titulos);
+    white-space: nowrap;
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+}
+
+/* --- Movimiento reducido: sin deslizamientos ni bucles; quedan fundidos cortos ---------------------------
+   No hay un "apagado global": cada pieza declara su alternativa (aquí y en su propio archivo), para que
+   los fundidos que explican un cambio de estado se conserven. */
+@media (prefers-reduced-motion: reduce) {
+  html.has-reveal .reveal {
+    transform: none;
+    transition: opacity var(--dur-ui) var(--ease-out);
+  }
+
+  /* Pulsar se nota como un tono más hondo, no como un movimiento. */
+  .btn:active,
+  .chatbot-fab:active {
+    transform: none;
+  }
+
+  .btn:active::after {
+    opacity: 1;
+  }
+
+  .btn__circle > [class*='ico-'] {
+    transition: none;
+  }
+}

@@ -1,0 +1,503 @@
+/* Hoja clara bajo el recorrido: acerca (texto + imagen), pasos numerados, bloques,
+   banda oscura de edificios y pie de página. Todo el contenido sale de data/.
+   Se lee como un documento: títulos en peso 500 con tracking cerrado, columnas separadas por filetes
+   (no cajas), párrafos de 65 caracteres como máximo. Mayúscula inicial en todo. */
+.hoja {
+  position: relative;
+  z-index: var(--z-hoja);
+  margin-top: calc(var(--radio-xl) * -1);
+  padding: clamp(var(--s-8), 7vw, var(--s-9)) var(--margen) var(--margen);
+  border-radius: var(--radio-xl) var(--radio-xl) 0 0;
+  background: var(--papel);
+  color: var(--papel-tinta);
+  color-scheme: light;
+}
+
+.hoja :focus-visible {
+  outline-color: var(--foco-papel);
+}
+
+.hoja .eyebrow {
+  color: var(--papel-suave);
+}
+
+.info {
+  max-width: 90rem;
+  margin-inline: auto;}
+
+/* --- Acerca: texto a la izquierda, imagen de radio grande a la derecha ------------------------------- */
+.acerca {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(var(--s-5), 3vw, var(--s-7));
+  align-items: stretch;
+}
+
+/* Sin imagen (falta el asset o informacion.vista): una sola columna. */
+.acerca--solo {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.info__head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.info__title {
+  max-width: 12ch;
+  font: var(--peso-medio) var(--t-display)/var(--interlineado-display) var(--fuente-titulos);
+  letter-spacing: var(--tracking-display);
+  text-wrap: balance;
+}
+
+.info__lead {
+  max-width: 46ch;
+  margin-top: var(--s-5);
+  color: var(--papel-suave);
+  font-size: var(--t-lead);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+/* Índice de secciones: un renglón por sección con filete y flecha hacia abajo, en dos columnas que se
+   leen de arriba abajo (primero toda la izquierda, luego la derecha), como un índice impreso. */
+.indice {
+  align-self: stretch;
+  margin-top: var(--s-7);
+  columns: 2;
+  column-gap: var(--s-6);
+}
+
+.indice > li {
+  border-top: 1px solid var(--papel-linea);
+  break-inside: avoid;
+}
+
+.indice__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  min-height: var(--control-h);
+  color: var(--papel-tinta);
+  font: var(--peso-medio) var(--t-small)/var(--interlineado-ui) var(--fuente-texto);
+  letter-spacing: var(--tracking-ui);
+  text-decoration: none;
+  touch-action: manipulation;
+}
+
+.indice__link::after {
+  content: '';
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  background: var(--papel-suave);
+  -webkit-mask: var(--ico-flecha-der) center / contain no-repeat;
+  mask: var(--ico-flecha-der) center / contain no-repeat;
+  transform: rotate(90deg);
+  transition: transform var(--dur-hover) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .indice__link:hover {
+    text-decoration: underline;
+  }
+
+  .indice__link:hover::after {
+    background: var(--papel-tinta);
+    transform: translateY(var(--hover-flecha)) rotate(90deg);
+  }
+}
+
+/* El botón queda al pie de la columna; el padding es la separación mínima cuando el texto la llena. */
+.info__cta {
+  margin-top: auto;
+  padding-top: var(--s-7);
+}
+
+.acerca__media {
+  min-width: 0;
+  min-height: clamp(18rem, 34vw, 30rem);
+  overflow: clip;
+  border-radius: var(--radio-xl);
+  background: var(--papel-superficie);
+}
+
+.acerca__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.info__empty {
+  margin-top: var(--s-6);
+  color: var(--papel-suave);
+}
+
+/* --- Pasos numerados 01-02-03: tres columnas bajo un filete fuerte, sin cajas --------------------------- */
+.pasos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: var(--s-7) clamp(var(--s-5), 3vw, var(--s-7));
+  margin-top: clamp(var(--s-8), 7vw, var(--s-9));
+}
+
+.paso {
+  min-width: 0;
+  padding-top: var(--s-5);
+  border-top: 2px solid var(--papel-tinta);}
+
+.paso__num {
+  display: block;
+  color: var(--papel-suave);
+  font: var(--peso-medio) var(--t-label)/1 var(--fuente-titulos);
+  font-variant-numeric: tabular-nums;
+}
+
+.paso__title {
+  margin-top: var(--s-6);
+  font: var(--peso-medio) var(--t-h3)/var(--interlineado-titulo) var(--fuente-titulos);
+  letter-spacing: var(--tracking-titulo);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.paso__text {
+  max-width: var(--medida);
+  margin-top: var(--s-3);
+  color: var(--papel-suave);
+  text-wrap: pretty;
+}
+
+.paso__item {
+  margin-top: var(--s-5);
+}
+
+.paso__sub {
+  color: var(--papel-tinta);
+  font: var(--peso-medio) var(--t-label)/var(--interlineado-ui) var(--fuente-titulos);
+  letter-spacing: var(--tracking-ui);
+}
+
+.paso__item .paso__text {
+  margin-top: var(--s-2);
+}
+
+/* --- Bloques: filas editoriales (título a la izquierda, contenido a la derecha) ---------------------------
+   info.js genera <article class="bloque"> con h3 + párrafos/items como hermanos; el título ocupa la
+   primera columna y todo lo demás se apila en la segunda. */
+.bloques {
+  display: grid;
+  margin-top: clamp(var(--s-8), 7vw, var(--s-9));
+  border-bottom: 1px solid var(--papel-linea);
+}
+
+.bloque {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  column-gap: clamp(var(--s-5), 3vw, var(--s-7));
+  align-items: start;
+  min-width: 0;
+  padding-block: var(--s-6) var(--s-7);
+  border-top: 1px solid var(--papel-linea);}
+
+.bloque > * {
+  grid-column: 2;
+}
+
+.bloque > .bloque__title {
+  grid-column: 1;
+  grid-row: 1 / span 6;
+}
+
+.bloque__title {
+  font: var(--peso-medio) var(--t-h3)/var(--interlineado-titulo) var(--fuente-titulos);
+  letter-spacing: var(--tracking-titulo);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.bloque__text {
+  max-width: var(--medida);
+  color: var(--papel-suave);
+  text-wrap: pretty;
+}
+
+.bloque__item + .bloque__item,
+.bloque__text + .bloque__item {
+  margin-top: var(--s-6);
+}
+
+.bloque__item .bloque__text {
+  margin-top: var(--s-2);
+}
+
+/* Solo presentación: el dato conserva su redacción original. */
+.bloque__item .bloque__text::first-letter {
+  text-transform: uppercase;
+}
+
+.bloque__sub {
+  color: var(--papel-tinta);
+  font: var(--peso-medio) var(--t-label)/var(--interlineado-ui) var(--fuente-titulos);
+  letter-spacing: var(--tracking-ui);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin-top: var(--s-3);
+}
+
+.chips__item {
+  padding: var(--s-2) var(--s-4);
+  border: 1px solid var(--papel-linea);
+  border-radius: var(--radio-pill);
+  background: var(--papel-superficie);
+  font-size: var(--t-small);
+  line-height: var(--interlineado-ui);
+}
+
+.slot {
+  max-width: 90rem;
+  margin: var(--s-4) auto 0;
+}
+
+/* --- Edificios: banda oscura con una tarjeta vertical por edificio (js/ui/building-cards.js) -------------- */
+.edificios {
+  margin-top: clamp(var(--s-8), 7vw, var(--s-9));
+  padding: clamp(var(--s-5), 3vw, var(--s-7));
+  border-radius: var(--radio-xl);
+  background: var(--negro);
+  color: var(--blanco);
+  color-scheme: dark;}
+
+.edificios :focus-visible {
+  outline-color: var(--foco);
+}
+
+.edificios__title {
+  font: var(--peso-medio) var(--t-h2)/var(--interlineado-display) var(--fuente-titulos);
+  letter-spacing: var(--tracking-display);
+  text-wrap: balance;
+}
+
+.edificios__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: var(--hueco);
+  margin-top: clamp(var(--s-5), 3vw, var(--s-7));
+}
+
+.ecard {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  padding: 0;
+  overflow: clip;
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-l);
+  background: var(--superficie);
+  color: var(--blanco);
+  text-align: left;
+}
+
+button.ecard {
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--dur-press) var(--ease-out);
+}
+
+button.ecard:active {
+  transform: scale(var(--press-escala-tarjeta));
+}
+
+/* Hover: la foto se acerca dentro de su marco (entra lento, sale más rápido) y la flecha avanza. */
+.ecard__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--dur-imagen-out) var(--ease-out);
+}
+
+.ecard__go > .ico-flecha {
+  transition: transform var(--dur-hover) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  button.ecard:hover .ecard__img {
+    transform: scale(1.03);
+    transition-duration: var(--dur-imagen);
+  }
+
+  button.ecard:hover .ecard__go > .ico-flecha {
+    transform: translate(calc(var(--hover-flecha) * 0.75), calc(var(--hover-flecha) * -0.75));
+  }
+}
+
+/* Velo inferior para leer el título sobre la foto. */
+.ecard__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, var(--velo-foto-abajo) 0%, transparent 56%);
+}
+
+.ecard__go,
+.ecard__soon {
+  position: absolute;
+  top: var(--s-3);
+  right: var(--s-3);
+}
+
+.ecard__go {
+  display: grid;
+  place-items: center;
+  width: var(--circulo-l);
+  height: var(--circulo-l);
+  border-radius: 50%;
+  background: var(--blanco);
+  color: var(--negro);
+}
+
+/* "Próximamente": ficha neutra (el guinda se reserva para acciones y estado activo). */
+.ecard__soon {
+  padding: var(--s-2) var(--s-3);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-pill);
+  background: var(--material-grueso);
+  color: var(--tinta-suave);
+  font: var(--peso-medio) var(--t-label)/1 var(--fuente-titulos);
+}
+
+.ecard__body {
+  position: absolute;
+  right: var(--s-5);
+  bottom: var(--s-5);
+  left: var(--s-5);
+}
+
+.ecard__name {
+  display: block;
+  font: var(--peso-medio) var(--t-h3)/var(--interlineado-titulo) var(--fuente-titulos);
+  letter-spacing: var(--tracking-titulo);
+  overflow-wrap: anywhere;
+}
+
+.ecard__meta {
+  display: block;
+  margin-top: var(--s-1);
+  color: var(--tinta-suave);
+  font: var(--peso-texto) var(--t-small)/var(--interlineado-ui) var(--fuente-texto);
+}
+
+/* --- Pie de página: bloque oscuro redondeado con marca y navegación --------------------------------- */
+.footer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--s-6) clamp(var(--s-6), 8vw, var(--s-10));
+  max-width: 90rem;
+  margin: clamp(var(--s-7), 6vw, var(--s-8)) auto 0;
+  padding: clamp(var(--s-5), 3vw, var(--s-7));
+  border-radius: var(--radio-xl);
+  background: var(--negro);
+  color: var(--blanco);
+  color-scheme: dark;
+}
+
+.footer :focus-visible {
+  outline-color: var(--foco);
+}
+
+.footer .eyebrow {
+  color: var(--tinta-tenue);
+}
+
+.footer__logos {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.footer__logo {
+  display: grid;
+  place-items: center;
+  line-height: 0;
+}
+
+.footer__logo img {
+  width: auto;
+  max-width: 9rem;
+  height: 2.5rem;
+  object-fit: contain;
+}
+
+.footer__logo--ipn {
+  padding: var(--s-1) var(--s-2);
+  border-radius: var(--radio-m);
+  background: var(--blanco);
+}
+
+.footer__name {
+  margin-top: var(--s-5);
+  font: var(--peso-medio) var(--t-h3)/var(--interlineado-titulo) var(--fuente-titulos);
+  letter-spacing: var(--tracking-titulo);
+}
+
+.footer__line {
+  margin-top: var(--s-2);
+  color: var(--tinta-suave);
+  font: var(--peso-texto) var(--t-small)/1.4 var(--fuente-texto);
+}
+
+.footer__links {
+  margin-top: var(--s-3);
+}
+
+.footer__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--s-6);
+  color: var(--tinta-suave);
+  font: var(--peso-medio) var(--t-small)/var(--interlineado-ui) var(--fuente-texto);
+  text-decoration: none;
+  touch-action: manipulation;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .footer__links a:hover {
+    color: var(--blanco);
+    text-decoration: underline;
+  }
+}
+
+.footer__counter {
+  grid-column: 1 / -1;
+  color: var(--tinta-tenue);
+  font-size: var(--t-small);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ecard__img,
+  .indice__link::after,
+  .ecard__go > .ico-flecha {
+    transition: none;
+  }
+
+  button.ecard:hover .ecard__img,
+  button.ecard:active,
+  button.ecard:hover .ecard__go > .ico-flecha {
+    transform: none;
+  }
+
+  .indice__link:hover::after {
+    transform: rotate(90deg);
+  }
+}

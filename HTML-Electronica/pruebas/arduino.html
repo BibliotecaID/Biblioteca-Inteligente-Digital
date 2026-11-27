@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pruebas del intérprete de Arduino · Laboratorio de electrónica</title>
+  <style>
+    :root { color-scheme: dark; }
+    body { margin: 0; padding: 1.5rem; background: #0a0a0b; color: #fff; font: 15px/1.5 system-ui, 'Segoe UI', sans-serif; }
+    h1 { margin: 0 0 0.25rem; font-size: 1.375rem; letter-spacing: -0.015em; }
+    p { margin: 0 0 1rem; color: rgba(255, 255, 255, 0.72); max-width: 70ch; }
+    #resumen { margin: 1rem 0; font-weight: 700; font-size: 1.0625rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.8125rem; }
+    th, td { padding: 0.4rem 0.6rem; border-bottom: 1px solid rgba(255, 255, 255, 0.12); text-align: left; vertical-align: top; }
+    th { color: rgba(255, 255, 255, 0.6); font-weight: 600; }
+    td.ok { color: #6fdc8c; font-weight: 700; } td.mal { color: #ff7b72; font-weight: 700; }
+    td pre { margin: 0; white-space: pre-wrap; font: 0.75rem/1.45 ui-monospace, Consolas, monospace; color: rgba(255, 255, 255, 0.76); }
+    .grupo td { padding-top: 1.1rem; font-weight: 700; color: #c28ea8; border-bottom-color: transparent; }
+  </style>
+</head>
+<body>
+  <h1>Pruebas del intérprete de Arduino</h1>
+  <p>Compila y ejecuta cada programa en una placa virtual (sin circuito; las entradas se simulan) y revisa su comportamiento. Abre esta página con doble clic después de cambiar el intérprete.</p>
+  <div id="resumen">Corriendo…</div>
+  <table><thead><tr><th>Prueba</th><th>Resultado</th><th>Detalle</th></tr></thead><tbody id="tabla"></tbody></table>
+
+  <script src="../js/nucleo/lab.js"></script>
+  <script src="../idiomas/es.js"></script>
+  <script src="../catalogo/piezas/placas.js"></script>
+  <script src="../catalogo/familias/logica.js"></script>
+  <script src="../catalogo/familias/perifericos.js"></script>
+  <script src="../js/simulacion/arduino/lexico.js"></script>
+  <script src="../js/simulacion/arduino/sintaxis.js"></script>
+  <script src="../js/simulacion/arduino/perfiles.js"></script>
+  <script src="../js/simulacion/arduino/ejecucion.js"></script>
+  <script src="../js/simulacion/arduino/api.js"></script>
+  <script src="../js/simulacion/arduino/lib-pantallas.js"></script>
+  <script src="../js/simulacion/arduino/lib-sensores.js"></script>
+  <script src="../js/simulacion/arduino/lib-motores.js"></script>
+  <script src="../js/simulacion/arduino/lib-oled.js"></script>
+  <script src="../js/simulacion/arduino/generador.js"></script>
+  <script src="../lecciones/programas.js"></script>
+  <script src="../lecciones/ejemplos-codigo.js"></script>
+  <script src="pruebas-arduino.js"></script>
+</body>
+</html>

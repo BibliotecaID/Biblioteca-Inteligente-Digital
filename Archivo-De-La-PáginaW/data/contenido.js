@@ -1,0 +1,83 @@
+/* Textos de la página. Todo el contenido es dato: agregar una sección = agregar un objeto a "secciones".
+   Sección: { id, titulo, estilo?, texto | items: [ { subtitulo, texto | lista: [] } ] }
+     estilo: 'paso'   → tarjeta numerada (01, 02, 03…), en el orden de la lista
+             (omitido) → bloque normal
+   Una sección sin texto ni items con contenido NO se muestra. */
+window.BID_DATA = window.BID_DATA || {};
+
+window.BID_DATA.contenido = {
+  /*   = espacio de no separación: "CECyT 17" nunca se parte en dos renglones. */
+  proyecto: {
+    nombre: 'Biblioteca Inteligente Digital',
+    subtitulo: 'CECyT 17 · IPN · León, Guanajuato',
+    corto: 'CECyT 17 · IPN',
+    destino: 'CECyT 17',
+    pie: 'IPN · CECyT 17 · León, Guanajuato'
+  },
+
+  /* entrada: párrafo corto bajo el título ('' = no se muestra).
+     vista:   id de una vista de data/transiciones.js; su imagen acompaña al título ('' = sin imagen). */
+  informacion: {
+    etiqueta: 'Información',
+    titulo: 'Acerca del proyecto',
+    entrada: '', // PENDIENTE: párrafo de entrada de la sección
+    vista: 'panoramica-izquierda'
+  },
+
+  secciones: [
+    {
+      id: 'reto',
+      titulo: 'Reto',
+      estilo: 'paso',
+      texto: 'Diseñar e implementar una Biblioteca Inteligente Digital de Matemáticas que integre realidad aumentada, realidad virtual, inteligencia artificial, infografías, videotutoriales, ejercicios resueltos paso a paso y aplicaciones reales para mejorar la comprensión del cálculo integral y su relación con otras disciplinas.'
+    },
+    {
+      id: 'justificacion',
+      titulo: 'Justificación',
+      estilo: 'paso',
+      texto: 'Las matemáticas continúan representando una de las principales áreas de dificultad en el nivel medio superior. La incorporación de tecnologías emergentes permite visualizar conceptos complejos, favorecer el aprendizaje autónomo, desarrollar competencias digitales y relacionar las matemáticas con problemas reales de la industria aeronáutica, la física y la química.'
+    },
+    {
+      id: 'impacto-social',
+      titulo: 'Impacto social',
+      estilo: 'paso',
+      texto: 'Incrementar el desempeño académico, reducir índices de reprobación, fortalecer habilidades digitales, fomentar la inclusión educativa mediante recursos accesibles y generar materiales permanentes para beneficio de generaciones futuras del plantel.'
+    },
+    {
+      id: 'vinculacion',
+      titulo: 'Vinculación',
+      items: [
+        {
+          subtitulo: 'Interna',
+          lista: ['Biblioteca Escolar', 'Academia de Matemáticas', 'Academia de Ciencias Básicas', 'Academia de Tecnología Aeronáutica', 'Campus Virtual']
+        },
+        {
+          subtitulo: 'Externa',
+          texto: 'instituciones de educación superior, empresas aeronáuticas, desarrolladores de software educativo y comunidades STEM.'
+        }
+      ]
+    },
+    {
+      id: 'socializacion',
+      titulo: 'Socialización',
+      texto: 'Presentación del proyecto durante actividades académicas, ferias de ciencia, redes sociales en el plantel y en actividades de divulgación para estudiantes de semestres inferiores.'
+    },
+    {
+      id: 'difusion',
+      titulo: 'Difusión',
+      texto: 'Página web institucional, Campus Virtual, redes sociales oficiales, Feria de Proyectos Aula, carteles digitales y videos promocionales.'
+    },
+    {
+      id: 'evidencia-integradora',
+      titulo: 'Evidencia integradora',
+      texto: 'Biblioteca Inteligente Digital de Matemáticas funcional con repositorio de recursos multimedia, experiencias de RA y RV, chatbot académico, videotutoriales, infografías, ejercicios resueltos y aplicaciones contextualizadas.'
+    },
+
+    /* Secciones creadas y vacías: aparecen solas en cuanto tengan texto. */
+    { id: 'objetivo', titulo: 'Objetivo', texto: '' }, // PENDIENTE
+    { id: 'mision', titulo: 'Misión', texto: '' }, // PENDIENTE
+    { id: 'vision', titulo: 'Visión', texto: '' }, // PENDIENTE
+    { id: 'quien-hizo-la-pagina', titulo: 'Quién hizo la página', texto: '' }, // PENDIENTE
+    { id: 'colaboradores', titulo: 'Colaboradores', texto: '' } // PENDIENTE
+  ]
+};
