@@ -167,6 +167,21 @@
         </section>
       </section>
 
+      <!-- CARACTERÍSTICAS: carrusel 3D que gira solo (js/ui/feature-carousel.js, caracteristicas en data/contenido.js).
+           .caract__escena lleva overflow, pero no es ancestro del stage: no afecta al sticky. -->
+      <section class="caract" id="caracteristicas" aria-labelledby="caracteristicas-title" hidden>
+        <header class="caract__head" data-reveal>
+          <h2 class="caract__title" id="caracteristicas-title">Qué hay en la biblioteca</h2>
+          <button class="btn caract__pausa" id="caracteristicas-pausa" type="button" aria-pressed="false" aria-controls="caracteristicas-lista">
+            <span class="caract__pausa-ico" aria-hidden="true"></span>
+            <span id="caracteristicas-pausa-texto">Pausar</span>
+          </button>
+        </header>
+        <div class="caract__escena">
+          <ul class="caract__carrusel" id="caracteristicas-lista"></ul>
+        </div>
+      </section>
+
       <!-- SLOTS: módulos RA y RV (contenedores vacíos tras sus flags) -->
       <section class="slot" id="modulo-ra" data-slot="ra" data-flag="RA" aria-label="Realidad aumentada" hidden></section>
       <section class="slot" id="modulo-rv" data-slot="rv" data-flag="RV" aria-label="Realidad virtual" hidden></section>
@@ -496,6 +511,7 @@
   <script src="js/ui/tour-rail.js"></script>
   <script src="js/ui/building-dock.js"></script>
   <script src="js/ui/building-cards.js"></script>
+  <script src="js/ui/feature-carousel.js"></script>
   <script src="js/ui/reveal.js"></script>
   <script src="js/ui/video-preload.js"></script>
   <!-- Módulos de materia (estado SUBJECT_MODULE). Sus scripts NO van aquí: se cargan al abrir la materia

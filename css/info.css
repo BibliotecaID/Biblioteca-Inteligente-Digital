@@ -501,3 +501,174 @@ button.ecard:active {
     transform: rotate(90deg);
   }
 }
+
+/* --- Características: carrusel 3D que gira solo (js/ui/feature-carousel.js) ------------------------------
+   Todas las tarjetas comparten la misma celda de la cuadrícula; cada una gira --i × (1 vuelta / --n) y se
+   aleja el radio exacto para que queden canto con canto (la mitad del ancho más la mitad del hueco, entre
+   la tangente de medio ángulo). Se ven desde dentro del cilindro: las del frente quedan al fondo y las de
+   los lados se acercan. La escena desvanece los bordes con una máscara. Solo se anima transform. */
+.caract {
+  max-width: 90rem;
+  margin: clamp(var(--s-8), 7vw, var(--s-9)) auto 0;
+}
+
+.caract__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--s-4);
+}
+
+.caract__title {
+  font: var(--peso-medio) var(--t-h2)/var(--interlineado-display) var(--fuente-titulos);
+  letter-spacing: var(--tracking-display);
+  text-wrap: balance;
+}
+
+/* Botón secundario sobre la hoja clara: borde fino, sin flecha. */
+.caract__pausa {
+  --btn-velo: var(--papel-velo-hover);
+
+  padding-inline: var(--s-4) var(--s-5);
+  border-color: var(--papel-linea);
+  background: transparent;
+  color: var(--papel-tinta);
+}
+
+.caract__pausa:focus-visible {
+  outline-color: var(--foco-papel);
+}
+
+/* Icono: dos barras (pausar) o triángulo (reanudar), dibujados con CSS. */
+.caract__pausa-ico {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-inline: 0.25rem solid currentColor;
+}
+
+.caract__pausa[aria-pressed='true'] .caract__pausa-ico {
+  border: 0;
+  background: currentColor;
+  clip-path: polygon(10% 0, 100% 50%, 10% 100%);
+}
+
+.caract__escena {
+  --alto-tarjeta: calc(var(--carrusel-tarjeta) * 10 / 7);
+
+  display: grid;
+  align-content: center;
+  justify-content: center;
+  /* La perspectiva encoge las del fondo (~60 %), pero las laterales casi llegan a su tamaño real: la escena mide lo que se ve, no lo que mide la tarjeta. */
+  height: calc(var(--alto-tarjeta) * 1.08);
+  margin-top: var(--s-5);
+  overflow: hidden;
+  font-size: var(--carrusel-escala);
+  perspective: var(--carrusel-perspectiva);
+  -webkit-mask: linear-gradient(90deg, transparent, var(--negro) 20% 80%, transparent);
+  mask: linear-gradient(90deg, transparent, var(--negro) 20% 80%, transparent);
+}
+
+.caract__carrusel {
+  display: grid;
+  transform-style: preserve-3d;
+  animation: caract-giro var(--dur-carrusel) linear infinite paused;
+}
+
+/* Gira solo con la sección en pantalla y sin pausa del usuario (el JS pone .is-girando). */
+.caract.is-girando .caract__carrusel {
+  animation-play-state: running;
+}
+
+/* Con el cursor encima se detiene para leer. */
+@media (hover: hover) and (pointer: fine) {
+  .caract.is-girando .caract__escena:hover .caract__carrusel {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes caract-giro {
+  to { transform: rotateY(1turn); }
+}
+
+.fcard {
+  --angulo: calc(1turn / var(--n));
+
+  position: relative;
+  grid-area: 1 / 1;
+  width: var(--carrusel-tarjeta);
+  aspect-ratio: 7 / 10;
+  overflow: clip;
+  border-radius: var(--radio-l);
+  background: var(--negro);
+  color: var(--blanco);
+  backface-visibility: hidden;
+  transform:
+    rotateY(calc(-1 * var(--i) * var(--angulo)))   /* signo negativo: el orden se lee de izquierda a derecha */
+    translateZ(calc(-1 * (0.5 * var(--carrusel-tarjeta) + 0.5 * var(--carrusel-separacion)) / tan(0.5 * var(--angulo))));
+}
+
+.fcard__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+}
+
+/* Velo de abajo hacia arriba para leer el texto sobre cualquier foto. */
+.fcard__body {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  gap: 0.4em;
+  padding: 3.5em 1.1em 1.2em;
+  background: linear-gradient(to top, var(--velo-foto-abajo) 55%, transparent);
+}
+
+.fcard__title {
+  font: var(--peso-medio) 1.35em/var(--interlineado-titulo) var(--fuente-titulos);
+  letter-spacing: var(--tracking-titulo);
+  text-wrap: balance;
+}
+
+.fcard__text {
+  color: var(--tinta-suave);
+  font: var(--peso-texto) 0.9em/1.4 var(--fuente-texto);
+  text-wrap: pretty;
+}
+
+.fcard--sin-foto {
+  background: var(--guinda);
+}
+
+/* Movimiento reducido: sin giro ni 3D; las tarjetas quedan en una cuadrícula plana. */
+@media (prefers-reduced-motion: reduce) {
+  .caract__pausa {
+    display: none;
+  }
+
+  .caract__escena {
+    display: block;
+    height: auto;
+    overflow: visible;
+    font-size: inherit;
+    perspective: none;
+    -webkit-mask: none;
+    mask: none;
+  }
+
+  .caract__carrusel {
+    grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+    gap: var(--hueco);
+    transform-style: flat;
+    animation: none;
+  }
+
+  .fcard {
+    grid-area: auto;
+    width: auto;
+    transform: none;
+  }
+}

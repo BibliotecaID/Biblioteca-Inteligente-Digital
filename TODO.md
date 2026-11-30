@@ -123,3 +123,9 @@ Otros:
 - [ ] Aclarar el factor de seguridad del informe de titanio frente a los datos del P3 antes de mostrar sus capturas.
 - [ ] Piezas pendientes: P2 (acero 4130) y P5 (probetas A y B); decidir si P4 usa la pieza de aluminio del P1.
 - [ ] Decidir si el estudio de pandeo (aluminio 2024‑T3) se usa como nota extra.
+
+## Carrusel de características (30-nov-2026)
+- [ ] Abrirlo con doble clic (`file://`) en el equipo del autor y revisar que gire fluido (Intel HD 4000).
+- [ ] Capturas más grandes de Infografías dinámicas y Videotutoriales (se ven borrosas); reemplazar el archivo en `img/` con el mismo nombre.
+- [ ] Probarlo con "reducir movimiento" activado (debe verse como cuadrícula plana).
+- [ ] Opcional: que cada tarjeta lleve a su sección o materia al hacer clic.

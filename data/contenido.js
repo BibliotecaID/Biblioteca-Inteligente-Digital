@@ -24,6 +24,25 @@ window.BID_DATA.contenido = {
     vista: 'panoramica-izquierda'
   },
 
+  /* Carrusel 3D de características, al final de la hoja (js/ui/feature-carousel.js).
+     items: { id, titulo, texto, imagen, encuadre? }
+       imagen   = nombre base de data/assets.js (imagenes); fotos que entregó el autor el 30-nov-2026 (img/carrusel-*).
+       texto    = línea bajo el título ('' = solo título; el autor decidió solo títulos, 30-nov-2026).
+       encuadre = qué parte de la foto se ve si no cabe completa ('top', 'center'…; omitido = centro).
+     El orden de la lista es el orden en que aparecen. Agregar una = agregar un objeto. Sin items, no se muestra. */
+  caracteristicas: {
+    titulo: 'Qué hay en la biblioteca',
+    items: [
+      { id: 'microlearning', titulo: 'Microlearning', texto: '', imagen: 'carrusel-microlearning' },
+      { id: 'asistente-virtual', titulo: 'Asistente virtual', texto: '', imagen: 'carrusel-asistente-virtual', encuadre: 'top' },
+      { id: 'realidad-virtual', titulo: 'Realidad virtual', texto: '', imagen: 'carrusel-realidad-virtual', encuadre: 'top' },
+      { id: 'recursos-interactivos', titulo: 'Recursos interactivos', texto: '', imagen: 'carrusel-recursos-interactivos' },
+      { id: 'infografias-dinamicas', titulo: 'Infografías dinámicas', texto: '', imagen: 'carrusel-infografias-dinamicas', encuadre: 'top' },
+      { id: 'videotutoriales', titulo: 'Videotutoriales', texto: '', imagen: 'carrusel-videotutoriales' },
+      { id: 'ejercicios-resueltos', titulo: 'Ejercicios resueltos', texto: '', imagen: 'carrusel-ejercicios-resueltos', encuadre: 'top' }
+    ]
+  },
+
   secciones: [
     {
       id: 'reto',

@@ -624,3 +624,29 @@ materia después de aclarar. Todo con reglas y datos editables; sin IA ni APIs.
   DECISIONES, TODO). **Error mío**: al respaldar copié sobre `respaldos/2026-11-29/asistente/ventanilla/` la copia
   que otra sesión de ese día había dejado a las 20:09 (antes de su edición de las 20:10); ese respaldo anterior
   de `ventanilla.js`/`ventanilla.css` se perdió.
+
+## Sesión 30-nov-2026 · Carrusel 3D de características
+- Base: el código del carrusel que entregó el autor (`carrusel-3d.html`, misma geometría: tarjetas apiladas en
+  una celda, `rotateY(i × 1turn/n)` + `translateZ` con `tan()`, máscara en los bordes, pausa con el cursor).
+- **Descartado del original**: las imágenes de picsum.photos (regla: ninguna URL externa salvo Google Fonts) y el
+  fondo crema y el `h1` propio (la hoja ya es blanca y la página ya tiene su `h1`). Se usan las 7 fotos de `img/`;
+  como hay 8 características, la foto del hangar se repite (Electrónica y Materiales Aeronáuticos están ahí).
+- Textos de las tarjetas: tomados de lo que la página ya tiene (`data/edificios.js`, `data/modulos.js`, asistente).
+- **Cambios para leer**: el original solo tenía fotos; aquí cada tarjeta lleva título y una línea. Como la
+  perspectiva encoge las tarjetas del fondo a ~60 %, todo el carrusel va a `--carrusel-escala: 1.5rem` para que el
+  texto quede ≥ 13 px en pantalla. El orden se lee de izquierda a derecha (ángulo con signo negativo).
+- **Movimiento** (`/emil-design-eng`): giro lineal continuo de 40 s (30 s en el original), solo `transform`; corre
+  únicamente con la sección en pantalla (IntersectionObserver) para no gastar GPU en este equipo.
+- **Accesibilidad** (`/impeccable`): botón Pausar / Reanudar (`aria-pressed`; WCAG 2.2.2, algo que se mueve más de
+  5 s necesita pausa); lista `ul/li` con `h3` por tarjeta; fotos decorativas (`alt=""`); con movimiento reducido,
+  cuadrícula plana.
+- `.caract__escena` usa `overflow: hidden`, pero no es ancestro del stage: no rompe el sticky.
+- Respaldo: `respaldos/2026-11-30/`. Probado con servidor local a 1366×768 (no con `file://`).
+- **Fotos del autor (30-nov-2026, más tarde)**: el carrusel pasó a 7 tarjetas con las capturas y títulos que
+  entregó el autor, en su orden: Microlearning, Asistente virtual, Realidad virtual, Recursos interactivos,
+  Infografías dinámicas, Videotutoriales y Ejercicios resueltos (`img/carrusel-*.png`, registradas a mano en
+  `data/assets.js`). Sin texto bajo el título: el autor decidió dejar solo títulos.
+  Campo nuevo opcional `encuadre` (object-position) para que las capturas con texto muestren su parte de arriba.
+  Nota: la captura de "Realidad virtual" muestra una ficha de Realidad Aumentada; se dejó el título que pidió el autor.
+  Infografías (225×338) y Videotutoriales (206×114) son muy chicas y se ven borrosas a ~420 px: pedir versiones más grandes.
+  Respaldos: `respaldos/2026-11-30/data/assets.js` y `contenido-carrusel-v1.js`.

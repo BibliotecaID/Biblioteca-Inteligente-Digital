@@ -12,6 +12,13 @@ window.BID_DATA.assets = {
     "videos": "videos"
   },
   "imagenes": {
+    "carrusel-asistente-virtual": "carrusel-asistente-virtual.png",
+    "carrusel-ejercicios-resueltos": "carrusel-ejercicios-resueltos.png",
+    "carrusel-infografias-dinamicas": "carrusel-infografias-dinamicas.png",
+    "carrusel-microlearning": "carrusel-microlearning.png",
+    "carrusel-realidad-virtual": "carrusel-realidad-virtual.png",
+    "carrusel-recursos-interactivos": "carrusel-recursos-interactivos.png",
+    "carrusel-videotutoriales": "carrusel-videotutoriales.png",
     "foto-frontal-edificio-1": "foto-frontal-edificio-1.jpg",
     "foto-frontal-edificio-2": "foto-frontal-edificio-2.jpg",
     "foto-frontal-edificio-3": "foto-frontal-edificio-3.jpg",

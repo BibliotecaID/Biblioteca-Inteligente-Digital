@@ -139,6 +139,15 @@
   --hover-elevar: 2px;     /* una tarjeta enlazada sube esto con el cursor */
   --hover-flecha: 2px;     /* una flecha avanza esto hacia donde lleva */
 
+  --dur-carrusel: 40s;     /* una vuelta completa del carrusel de características */
+
+  /* Carrusel 3D de características (css/info.css). Todo en em: --carrusel-escala agranda el conjunto
+     para que el texto, que la perspectiva encoge (~60 %), siga legible. */
+  --carrusel-escala: 1.5rem;
+  --carrusel-tarjeta: 17.5em;      /* ancho de cada tarjeta */
+  --carrusel-separacion: 0.5em;    /* hueco entre tarjetas vecinas */
+  --carrusel-perspectiva: 35em;
+
   --intro-ms: 900ms;  /* lo fija js/main.js desde config.INTRO_ANIM_MS */
   --crossfade: 150ms;  /* lo fija js/main.js desde config.CROSSFADE_MS */
   --scroll-length: 600; /* lo fija js/main.js desde config.SCROLL_LENGTH_VH (en dvh) */
