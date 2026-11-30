@@ -31,6 +31,10 @@
   --papel-superficie: color-mix(in oklab, var(--guinda) 3%, color-mix(in srgb, var(--negro) 3%, var(--blanco)));
   --papel-velo-hover: color-mix(in srgb, var(--negro) 8%, transparent);
 
+  /* Gráficas (sección Deserción): el dato que importa en guinda; el resto, gris claro sobre la hoja. */
+  --grafica-dato: var(--guinda);
+  --grafica-base: color-mix(in srgb, var(--negro) 17%, var(--blanco));
+
   /* Foco: blanco sobre oscuro, negro sobre claro. Nunca se anima. */
   --foco: var(--blanco);
   --foco-papel: var(--negro);
@@ -139,7 +143,8 @@
   --hover-elevar: 2px;     /* una tarjeta enlazada sube esto con el cursor */
   --hover-flecha: 2px;     /* una flecha avanza esto hacia donde lleva */
 
-  --dur-carrusel: 40s;     /* una vuelta completa del carrusel de características */
+  --dur-grafica: 1200ms;   /* una gráfica se llena al entrar en pantalla (una sola vez) */
+  --dur-carrusel: 40s;    /* una vuelta completa del carrusel de características */
 
   /* Carrusel 3D de características (css/info.css). Todo en em: --carrusel-escala agranda el conjunto
      para que el texto, que la perspectiva encoge (~60 %), siga legible. */

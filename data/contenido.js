@@ -24,6 +24,39 @@ window.BID_DATA.contenido = {
     vista: 'panoramica-izquierda'
   },
 
+  /* Sección "Deserción": por qué existe la biblioteca (js/ui/dropout-section.js, css/desercion.css).
+     Va entre los edificios y el carrusel: problema → patrón de las empresas → respuesta de la biblioteca.
+     Cifras: las entregó el autor (30-nov-2026, seccion-desercion.html). Las gráficas se calculan de
+     "total" y "desertan"; cambiar esos dos números actualiza las tres.
+     fuente: de dónde sale la cifra ('' = no se muestra). */
+  desercion: {
+    titulo: 'La deserción estudiantil en números',
+    entrada: 'De cada 100 estudiantes, 9 desertan: en total, un 9 %. Cada punto es una persona que dejó de estudiar y una oportunidad para crear experiencias que la mantengan dentro.',
+    total: 100,
+    desertan: 9,
+    fuente: '', // PENDIENTE: fuente de la cifra (institución y año)
+
+    empresas: {
+      titulo: 'Lo que tienen en común las empresas más exitosas',
+      entrada: 'Identifican una necesidad y crean una experiencia que la resuelve.',
+      items: [
+        { nombre: 'Netflix', texto: 'Transformó la manera en que vemos contenido.' },
+        { nombre: 'Spotify', texto: 'Cambió la forma en que escuchamos música.' },
+        { nombre: 'Uber', texto: 'Revolucionó la movilidad.' }
+      ]
+    },
+
+    /* Necesidades: las de la Justificación (secciones → justificacion); experiencias: títulos del carrusel. */
+    biblioteca: {
+      titulo: 'La Biblioteca hace lo mismo con las matemáticas',
+      items: [
+        { necesidad: 'Visualizar conceptos complejos', experiencias: ['Realidad virtual', 'Infografías dinámicas'] },
+        { necesidad: 'Favorecer el aprendizaje autónomo', experiencias: ['Microlearning', 'Videotutoriales', 'Asistente virtual'] },
+        { necesidad: 'Relacionar las matemáticas con problemas reales', experiencias: ['Ejercicios resueltos', 'Recursos interactivos'] }
+      ]
+    }
+  },
+
   /* Carrusel 3D de características, al final de la hoja (js/ui/feature-carousel.js).
      items: { id, titulo, texto, imagen, encuadre? }
        imagen   = nombre base de data/assets.js (imagenes); fotos que entregó el autor el 30-nov-2026 (img/carrusel-*).

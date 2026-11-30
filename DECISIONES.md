@@ -650,3 +650,25 @@ materia después de aclarar. Todo con reglas y datos editables; sin IA ni APIs.
   Nota: la captura de "Realidad virtual" muestra una ficha de Realidad Aumentada; se dejó el título que pidió el autor.
   Infografías (225×338) y Videotutoriales (206×114) son muy chicas y se ven borrosas a ~420 px: pedir versiones más grandes.
   Respaldos: `respaldos/2026-11-30/data/assets.js` y `contenido-carrusel-v1.js`.
+
+## Sesión 30-nov-2026 · Sección "Deserción"
+- Base: `seccion-desercion.html` del autor. No se pegó tal cual: se volvió una sección de datos
+  (`desercion` en `data/contenido.js`) + `js/ui/dropout-section.js` + `css/desercion.css`.
+- **Lugar**: entre la banda de edificios y el carrusel, para leerse como historia: problema (9 de cada 100) →
+  patrón de las empresas (necesidad → experiencia) → la biblioteca hace lo mismo → carrusel con esas experiencias.
+- **Contenido**: la cifra (9 de 100), las empresas y sus frases son las del autor, sin cambios. Lo nuevo sale de
+  la propia página: las tres necesidades son las de la Justificación y las experiencias son los títulos del
+  carrusel. "Casi 1 de cada 10 estudiantes" es la misma cifra dicha de otra forma. Fuente de la cifra: `// PENDIENTE`
+  (vacía, no se muestra).
+- **Gráficas** (`/design-taste-frontend`): se conservan las tres del original (pictograma, dona y barra) pero con la
+  paleta de la página: guinda para el dato y gris claro para el resto (`--grafica-dato`, `--grafica-base`). Se
+  descartaron los colores naranja/verde del original y los colores de marca de Netflix/Spotify/Uber (regla: solo
+  negro, blanco y guinda); las empresas van como columnas numeradas sobre filete, igual que los pasos 01-02-03.
+  Las cifras salen de `total` y `desertan` (no hay números escritos a mano en el código).
+- **Movimiento** (`/emil-design-eng`): las gráficas se llenan una vez al entrar (dona y barra 1.2 s ease-out, los
+  9 puntos con escalón de 50 ms), usando la aparición de `js/ui/reveal.js`; `@property --pct` permite animar la dona
+  con transición. Movimiento reducido: llenas desde el principio.
+- **Accesibilidad** (`/impeccable`): cada gráfica es `figure` + `figcaption` con `role="img"` y `aria-label` con la
+  cifra; los puntos y segmentos son decorativos. El patrón "Necesidad → Experiencia" lleva su frase completa para
+  lectores de pantalla.
+- Respaldo: `respaldos/2026-11-30/antes-desercion/`. Probado con servidor local a 1366×768 (no con `file://`).

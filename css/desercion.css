@@ -1,0 +1,354 @@
+/* Sección "Deserción" (js/ui/dropout-section.js, datos en data/contenido.js → desercion).
+   Hoja clara: título + tres gráficas en tarjetas suaves. Después, banda oscura (como la de edificios) con el
+   patrón de las empresas y la respuesta de la biblioteca. Solo valores de css/tokens.css.
+   Las gráficas se llenan una vez al entrar en pantalla (.reveal.is-in de js/ui/reveal.js); sin JS de
+   aparición o con movimiento reducido se ven completas desde el principio. */
+
+/* Registrar --pct permite animar la dona y la barra con una transición (sin JS por cuadro). */
+@property --pct {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+.desercion {
+  max-width: 90rem;
+  margin: clamp(var(--s-8), 7vw, var(--s-9)) auto 0;
+}
+
+.desercion__head {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--s-4) clamp(var(--s-5), 3vw, var(--s-7));
+  align-items: end;
+}
+
+.desercion__title {
+  max-width: 14ch;
+  font: var(--peso-medio) var(--t-h2)/var(--interlineado-display) var(--fuente-titulos);
+  letter-spacing: var(--tracking-display);
+  text-wrap: balance;
+}
+
+.desercion__lead {
+  max-width: 52ch;
+  color: var(--papel-suave);
+  font-size: var(--t-lead);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.desercion__fuente {
+  margin-top: var(--s-4);
+  color: var(--papel-suave);
+  font-size: var(--t-label);
+}
+
+/* --- Gráficas -------------------------------------------------------------------------------------------- */
+.desercion__graficas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--hueco);
+  margin-top: clamp(var(--s-6), 4vw, var(--s-8));
+}
+
+.graf {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  justify-items: center;
+  align-items: center;
+  gap: var(--s-5);
+  min-width: 0;
+  margin: 0;
+  padding: var(--s-6) var(--s-5);
+  border-radius: var(--radio-l);
+  background: var(--papel-superficie);
+  text-align: center;
+}
+
+.graf__titulo {
+  font: var(--peso-medio) var(--t-small)/var(--interlineado-ui) var(--fuente-titulos);
+  letter-spacing: var(--tracking-ui);
+}
+
+.graf__nota {
+  color: var(--papel-suave);
+  font-size: var(--t-small);
+}
+
+.graf__leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--s-2) var(--s-5);
+  color: var(--papel-suave);
+  font-size: var(--t-small);
+  list-style: none;
+}
+
+.graf__leyenda li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.graf__clave {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+}
+
+.graf__clave--base { background: var(--grafica-base); }
+.graf__clave--dato { background: var(--grafica-dato); }
+
+/* 1. Pictograma: 10 × 10 puntos. */
+.pict {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 0.45rem;
+  width: min(100%, 15rem);
+}
+
+.pict__p {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--grafica-base);
+}
+
+.pict__p--d {
+  background: var(--grafica-dato);
+  transition:
+    opacity var(--dur-entrada) var(--ease-out),
+    transform var(--dur-entrada) var(--ease-out);
+  transition-delay: calc(var(--dur-entrada) * 0.5 + var(--k, 0) * var(--escalon));
+}
+
+/* 2. Dona: anillo con conic-gradient; el hueco es un degradado radial del color de la tarjeta. */
+.dona {
+  --pct: var(--valor, 0);
+
+  display: grid;
+  place-items: center;
+  width: min(100%, 12rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(closest-side, var(--papel-superficie) 72%, transparent 73%),
+    conic-gradient(var(--grafica-dato) calc(var(--pct) * 1%), var(--grafica-base) 0);
+  transition: --pct var(--dur-grafica) var(--ease-out);
+}
+
+.dona__valor {
+  color: var(--grafica-dato);
+  font: var(--peso-medio) var(--t-h2)/1 var(--fuente-titulos);
+  letter-spacing: var(--tracking-display);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 3. Barra 100 %: gris = continúan, guinda = desertan (crece desde la derecha). */
+.barra {
+  --pct: var(--valor, 0);
+
+  display: grid;
+  gap: var(--s-2);
+  width: 100%;
+}
+
+.barra__cifras {
+  display: flex;
+  justify-content: space-between;
+  font: var(--peso-medio) var(--t-h3)/1 var(--fuente-titulos);
+  letter-spacing: var(--tracking-titulo);
+  font-variant-numeric: tabular-nums;
+}
+
+.barra__cifra--d {
+  color: var(--grafica-dato);
+}
+
+.barra__pista {
+  display: flex;
+  gap: 3px;
+  height: 2.5rem;
+}
+
+.barra__seg {
+  flex: 1;
+  border-radius: var(--radio-s);
+  background: var(--grafica-base);
+}
+
+.barra__seg--d {
+  flex: none;
+  width: calc(var(--pct) * 1%);
+  min-width: 0.5rem;
+  background: var(--grafica-dato);
+  transform-origin: right center;
+  transition: transform var(--dur-grafica) var(--ease-out);
+}
+
+/* Antes de entrar en pantalla: los datos en cero (solo si reveal.js está activo). */
+html.has-reveal .graf.reveal:not(.is-in) .dona { --pct: 0; }
+html.has-reveal .graf.reveal:not(.is-in) .barra__seg--d { transform: scaleX(0); }
+html.has-reveal .graf.reveal:not(.is-in) .pict__p--d {
+  opacity: 0;
+  transform: scale(0.4);
+}
+
+/* --- Banda oscura: empresas y biblioteca ------------------------------------------------------------------ */
+.desercion__banda {
+  display: grid;
+  gap: clamp(var(--s-8), 6vw, var(--s-9));
+  margin-top: clamp(var(--s-8), 7vw, var(--s-9));
+  padding: clamp(var(--s-6), 4vw, var(--s-8));
+  border-radius: var(--radio-xl);
+  background: var(--negro);
+  color: var(--blanco);
+  color-scheme: dark;
+}
+
+.desercion__banda :focus-visible {
+  outline-color: var(--foco);
+}
+
+.desercion__subhead {
+  display: grid;
+  gap: var(--s-5);
+}
+
+.desercion__subtitle {
+  max-width: 22ch;
+  font: var(--peso-medio) var(--t-h2)/var(--interlineado-display) var(--fuente-titulos);
+  letter-spacing: var(--tracking-display);
+  text-wrap: balance;
+}
+
+/* Patrón: Necesidad → Experiencia que la resuelve */
+.patron {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.patron__paso {
+  padding: var(--s-2) var(--s-4);
+  border: 1px solid var(--linea-fuerte);
+  border-radius: var(--radio-pill);
+  font: var(--peso-medio) var(--t-small)/var(--interlineado-ui) var(--fuente-titulos);
+}
+
+.patron__paso--fin {
+  border-color: var(--guinda);
+  background: var(--guinda);
+}
+
+.patron__flecha,
+.respuesta__flecha {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  background: var(--tinta-suave);
+  -webkit-mask: var(--ico-flecha-der) center / contain no-repeat;
+  mask: var(--ico-flecha-der) center / contain no-repeat;
+}
+
+/* Empresas: tres columnas bajo un filete, como los pasos de la hoja. */
+.marcas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: var(--s-6) clamp(var(--s-5), 3vw, var(--s-7));
+  margin-top: clamp(var(--s-6), 4vw, var(--s-7));
+  list-style: none;
+}
+
+.marca {
+  min-width: 0;
+  padding-top: var(--s-5);
+  border-top: 2px solid var(--blanco);
+}
+
+.marca__num {
+  display: block;
+  color: var(--tinta-tenue);
+  font: var(--peso-medio) var(--t-label)/1 var(--fuente-titulos);
+  font-variant-numeric: tabular-nums;
+}
+
+.marca__nombre {
+  margin-top: var(--s-5);
+  font: var(--peso-medio) var(--t-h3)/var(--interlineado-titulo) var(--fuente-titulos);
+  letter-spacing: var(--tracking-titulo);
+}
+
+.marca__texto {
+  margin-top: var(--s-2);
+  color: var(--tinta-suave);
+  text-wrap: pretty;
+}
+
+/* Biblioteca: una fila por necesidad → sus experiencias. */
+.respuestas {
+  margin-top: clamp(var(--s-6), 4vw, var(--s-7));
+  border-bottom: 1px solid var(--linea);
+  list-style: none;
+}
+
+.respuesta {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) auto minmax(0, 6fr);
+  align-items: center;
+  gap: var(--s-5);
+  padding-block: var(--s-5);
+  border-top: 1px solid var(--linea);
+}
+
+.respuesta__necesidad,
+.respuesta__exp {
+  display: grid;
+  gap: var(--s-2);
+  min-width: 0;
+}
+
+.respuesta__necesidad {
+  font: var(--peso-medio) var(--t-h3)/var(--interlineado-titulo) var(--fuente-titulos);
+  letter-spacing: var(--tracking-titulo);
+  text-wrap: balance;
+}
+
+.respuesta__rotulo {
+  color: var(--tinta-tenue);
+  font: var(--peso-medio) var(--t-label)/1 var(--fuente-titulos);
+  letter-spacing: var(--tracking-ui);
+}
+
+.respuesta__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  list-style: none;
+}
+
+.respuesta__chip {
+  padding: var(--s-2) var(--s-4);
+  border: 1px solid var(--guinda-claro);
+  border-radius: var(--radio-pill);
+  font-size: var(--t-small);
+  line-height: var(--interlineado-ui);
+}
+
+/* Movimiento reducido: las gráficas aparecen ya llenas (solo queda el fundido de la tarjeta). */
+@media (prefers-reduced-motion: reduce) {
+  .dona,
+  .barra__seg--d,
+  .pict__p--d {
+    transition: none;
+  }
+
+  html.has-reveal .graf.reveal:not(.is-in) .dona { --pct: var(--valor, 0); }
+  html.has-reveal .graf.reveal:not(.is-in) .barra__seg--d { transform: none; }
+  html.has-reveal .graf.reveal:not(.is-in) .pict__p--d {
+    opacity: 1;
+    transform: none;
+  }
+}

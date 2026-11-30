@@ -23,6 +23,7 @@
   <link rel="stylesheet" href="css/tour.css">
   <link rel="stylesheet" href="css/panels.css">
   <link rel="stylesheet" href="css/info.css">
+  <link rel="stylesheet" href="css/desercion.css">
   <link rel="stylesheet" href="css/subject-module.css">
   <!-- Laboratorio de electrónica (módulo de la materia "Electrónica"): todo cuelga de .lab y --lab-* -->
   <link rel="stylesheet" href="lab/css/lab-tokens.css">
@@ -166,6 +167,10 @@
           <ul class="edificios__grid" id="edificios-grid"></ul>
         </section>
       </section>
+
+      <!-- DESERCIÓN: cifras con gráficas + patrón de las empresas + respuesta de la biblioteca.
+           La llena js/ui/dropout-section.js desde desercion en data/contenido.js (estilos: css/desercion.css). -->
+      <section class="desercion" id="desercion" aria-labelledby="desercion-title" tabindex="-1" hidden></section>
 
       <!-- CARACTERÍSTICAS: carrusel 3D que gira solo (js/ui/feature-carousel.js, caracteristicas en data/contenido.js).
            .caract__escena lleva overflow, pero no es ancestro del stage: no afecta al sticky. -->
@@ -511,6 +516,7 @@
   <script src="js/ui/tour-rail.js"></script>
   <script src="js/ui/building-dock.js"></script>
   <script src="js/ui/building-cards.js"></script>
+  <script src="js/ui/dropout-section.js"></script>
   <script src="js/ui/feature-carousel.js"></script>
   <script src="js/ui/reveal.js"></script>
   <script src="js/ui/video-preload.js"></script>

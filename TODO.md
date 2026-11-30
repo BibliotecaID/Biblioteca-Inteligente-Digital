@@ -129,3 +129,8 @@ Otros:
 - [ ] Capturas más grandes de Infografías dinámicas y Videotutoriales (se ven borrosas); reemplazar el archivo en `img/` con el mismo nombre.
 - [ ] Probarlo con "reducir movimiento" activado (debe verse como cuadrícula plana).
 - [ ] Opcional: que cada tarjeta lleve a su sección o materia al hacer clic.
+
+## Sección "Deserción" (30-nov-2026)
+- [ ] Fuente de la cifra de deserción (9 de cada 100): institución y año → `desercion.fuente` en `data/contenido.js`.
+- [ ] Revisar las tres necesidades y sus experiencias (`desercion.biblioteca`).
+- [ ] Abrirla con doble clic (`file://`) y revisar que las gráficas se llenen al bajar.
