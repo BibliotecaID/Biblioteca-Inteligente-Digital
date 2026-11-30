@@ -1,0 +1,405 @@
+/* Ventanilla flotante del asistente. Solo usa variables de css/tokens.css (mismo material oscuro, guinda y
+   Manrope que el panel de edificio). El botón es #chatbot-fab (estilo base en css/base.css). */
+
+/* --- Botón con el avión ----------------------------------------------------------------------- */
+.ventanilla-fab {
+  z-index: var(--z-ventanilla);
+  display: grid;
+  place-items: center;
+  box-shadow: var(--sombra-punto);
+  transition: transform var(--dur-press) var(--ease-out);
+}
+
+.ventanilla-fab__icono {
+  width: 1.625rem;
+  height: 1.625rem;
+  transform: rotate(45deg);
+}
+
+.ventanilla-fab:focus-visible {
+  outline: var(--foco-ancho) solid var(--foco);
+  outline-offset: var(--foco-separacion);
+}
+
+.ventanilla-fab[aria-busy="true"] {
+  cursor: progress;
+}
+
+/* En la intro y en un módulo a pantalla completa no se muestra. */
+html[data-state^="INTRO_"] .ventanilla-fab,
+html[data-state="SUBJECT_MODULE"] .ventanilla-fab,
+html[data-state="SUBJECT_MODULE"] .ventanilla {
+  display: none;
+}
+
+/* El botón NO se mueve nunca: siempre esquina inferior derecha (position: fixed en css/base.css).
+   Lo que estaría debajo de él le deja el espacio:
+   - escena final: la fila de tarjetas de edificios (#building-dock) termina antes del botón;
+   - edificio abierto: el panel lateral termina arriba del botón. */
+html[data-state="HOTSPOTS"] .dock {
+  right: calc(var(--margen) + 3.5rem + var(--s-3));
+}
+
+html[data-state="TRANSITION_IN"] .panel,
+html[data-state="BUILDING_PANEL"] .panel {
+  max-height: calc(100dvh - var(--header-h) - var(--margen) - 3.5rem - var(--s-3));
+}
+
+/* --- Ventana ------------------------------------------------------------------------------------- */
+.ventanilla {
+  position: fixed;
+  z-index: var(--z-ventanilla);
+  right: var(--margen);
+  bottom: calc(var(--margen) + 3.5rem + var(--s-3));
+  display: flex;
+  flex-direction: column;
+  /* grande para leer cómodo: hasta 32rem de ancho y casi todo el alto libre bajo el encabezado */
+  width: min(32rem, calc(100vw - var(--margen) * 2));
+  height: min(48rem, calc(100dvh - var(--header-h) - var(--margen) - 3.5rem - var(--s-3) * 2));
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-l);
+  background: var(--material-grueso);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  box-shadow: var(--sombra-panel);
+  color: var(--blanco);
+  font-family: var(--fuente-texto);
+  font-size: var(--t-body);
+  line-height: var(--interlineado-ui);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(var(--s-2)) scale(0.98);
+  transform-origin: bottom right;
+  transition: opacity var(--dur-ui-out) var(--ease-out), transform var(--dur-ui-out) var(--ease-out),
+              visibility 0s linear var(--dur-ui-out);
+}
+
+.ventanilla.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity var(--dur-ui) var(--ease-out), transform var(--dur-ui) var(--ease-out),
+              visibility 0s;
+}
+
+.ventanilla__cabeza {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding: var(--s-4) var(--s-4) var(--s-3) var(--s-5);
+  border-bottom: 1px solid var(--linea);
+}
+
+.ventanilla__titulo {
+  margin: 0;
+  font-family: var(--fuente-titulos);
+  font-size: var(--t-body);
+  font-weight: var(--peso-medio);
+  letter-spacing: var(--tracking-ui);
+}
+
+.ventanilla__subtitulo {
+  margin: var(--s-1) 0 0;
+  color: var(--tinta-suave);
+  font-size: var(--t-label);
+}
+
+.ventanilla__cerrar {
+  flex: none;
+  width: var(--control-icono);
+  height: var(--control-icono);
+  margin: calc(var(--s-2) * -1) calc(var(--s-2) * -1) 0 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--blanco);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.ventanilla__cerrar::before {
+  content: '';
+  display: block;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: auto;
+  background: currentColor;
+  -webkit-mask: var(--ico-x) center / contain no-repeat;
+  mask: var(--ico-x) center / contain no-repeat;
+}
+
+/* --- Conversación ------------------------------------------------------------------------------------ */
+.ventanilla__registro {
+  flex: 1 1 auto;
+  min-height: 6rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--s-4) var(--s-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.vmsg {
+  max-width: 92%;
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--radio-m);
+}
+
+.vmsg p {
+  margin: 0;
+  line-height: var(--interlineado-texto);
+}
+
+.vmsg p + p {
+  margin-top: var(--s-2);
+}
+
+.vmsg--tu {
+  align-self: flex-end;
+  background: var(--guinda);
+  color: var(--blanco);
+}
+
+.vmsg--asistente {
+  align-self: flex-start;
+  background: var(--superficie);
+  border: 1px solid var(--linea);
+}
+
+.vmsg__titulo {
+  font-weight: var(--peso-negrita);
+}
+
+.vmsg__recomendacion {
+  color: var(--guinda-claro);
+}
+
+/* Aviso único de la guía ("Si en algún momento quieres que te guíe…"): una nota, no una pregunta */
+.vmsg__aviso {
+  margin-top: var(--s-3) !important;
+  color: var(--tinta-suave);
+  font-size: var(--t-label);
+}
+
+.vmsg__pregunta {
+  font-weight: var(--peso-medio);
+}
+
+.vmsg__botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin-top: var(--s-3);
+}
+
+.vmsg__si,
+.vmsg__no,
+.vmsg__opcion,
+.vmsg__chip,
+.ventanilla__sugerida {
+  min-height: 2.5rem;
+  padding: var(--s-2) var(--s-4);
+  border-radius: var(--radio-pill);
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--dur-hover) ease, border-color var(--dur-hover) ease,
+              color var(--dur-hover) ease, transform var(--dur-press) var(--ease-out);
+}
+
+.vmsg__si {
+  border: 1px solid var(--blanco);
+  background: var(--blanco);
+  color: var(--negro);
+  font-weight: var(--peso-medio);
+}
+
+.vmsg__no,
+.vmsg__opcion,
+.vmsg__chip {
+  border: 1px solid var(--linea-fuerte);
+  background: transparent;
+  color: var(--blanco);
+}
+
+.vmsg__si:disabled,
+.vmsg__no:disabled,
+.vmsg__opcion:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.vmsg__chips-titulo {
+  margin-top: var(--s-3) !important;
+  color: var(--tinta-suave);
+  font-size: var(--t-label);
+}
+
+.vmsg__chips,
+.ventanilla__lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin: var(--s-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* --- Las 3 preguntas base: en negritas y un poco transparentes (se notan pero no estorban) ---------------- */
+.ventanilla__sugeridas {
+  padding: var(--s-3) var(--s-5) 0;
+  border-top: 1px solid var(--linea);
+}
+
+.ventanilla__sugeridas-titulo {
+  margin: 0;
+  color: var(--tinta-tenue);
+  font-size: var(--t-label);
+}
+
+.ventanilla__lista {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.ventanilla__sugerida {
+  min-height: 2.25rem;
+  padding: var(--s-1) var(--s-3);
+  border: 1px solid var(--linea);
+  background: var(--velo-hover);
+  color: var(--tinta-suave);
+  font-weight: var(--peso-negrita);
+  text-align: left;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ventanilla__sugerida:hover,
+  .vmsg__chip:hover,
+  .vmsg__no:hover:not(:disabled),
+  .vmsg__opcion:hover:not(:disabled) {
+    border-color: var(--linea-fuerte);
+    background: var(--velo-hover);
+    color: var(--blanco);
+  }
+
+  .ventanilla__cerrar:hover {
+    background: var(--velo-hover);
+  }
+}
+
+.vmsg__si:active:not(:disabled),
+.vmsg__no:active:not(:disabled),
+.vmsg__opcion:active:not(:disabled),
+.vmsg__chip:active,
+.ventanilla__sugerida:active {
+  transform: scale(var(--press-escala));
+}
+
+/* --- Caja de texto (teclado nativo) ------------------------------------------------------------------- */
+.ventanilla__form {
+  display: flex;
+  gap: var(--s-2);
+  padding: var(--s-3) var(--s-4) var(--s-4) var(--s-5);
+}
+
+.ventanilla__campo {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: var(--control-h);
+  padding: 0 var(--s-4);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-pill);
+  background: var(--superficie);
+  color: var(--blanco);
+  font: inherit;
+  font-size: var(--t-body); /* 17 px: el celular no hace zoom al enfocar */
+}
+
+.ventanilla__campo::placeholder {
+  color: var(--tinta-tenue);
+}
+
+.ventanilla__enviar {
+  flex: none;
+  width: var(--control-h);
+  height: var(--control-h);
+  border: 0;
+  border-radius: 50%;
+  background: var(--guinda);
+  color: var(--blanco);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.ventanilla__enviar::before {
+  content: '';
+  display: block;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: auto;
+  background: currentColor;
+  -webkit-mask: var(--ico-flecha-der) center / contain no-repeat;
+  mask: var(--ico-flecha-der) center / contain no-repeat;
+}
+
+.ventanilla__cerrar:focus-visible,
+.ventanilla__enviar:focus-visible,
+.ventanilla__campo:focus-visible,
+.ventanilla__registro:focus-visible,
+.ventanilla__sugerida:focus-visible,
+.vmsg__si:focus-visible,
+.vmsg__no:focus-visible,
+.vmsg__opcion:focus-visible,
+.vmsg__chip:focus-visible {
+  outline: var(--foco-ancho) solid var(--foco);
+  outline-offset: var(--foco-separacion);
+}
+
+/* --- Resalte de guiarA() sobre un punto o una sección ------------------------------------------------ */
+/* Dos pulsos nuevos (otro nombre de animación para que vuelva a empezar aunque el punto ya haya pulsado). */
+.hotspots.is-visible .hotspot.is-guiado::after {
+  animation: guia-pulso var(--dur-pulso) var(--ease-out) 2;
+}
+
+@keyframes guia-pulso {
+  0% { transform: scale(1); opacity: 0.6; }
+  70% { transform: scale(1.9); opacity: 0; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
+
+.is-guiado:not(.hotspot) {
+  outline: var(--foco-ancho) solid var(--guinda-claro);
+  outline-offset: var(--foco-separacion);
+  border-radius: var(--radio-l);
+}
+
+/* --- Celular (la página aún no tiene versión móvil, pero la ventanilla sí se adapta) ------------------- */
+@media (max-width: 639.98px) {
+  .ventanilla {
+    right: var(--s-3);
+    left: var(--s-3);
+    bottom: calc(var(--s-3) + 3.5rem + var(--s-3) + env(safe-area-inset-bottom));
+    width: auto;
+    /* empieza debajo del encabezado (que va encima) y termina sobre el botón */
+    height: calc(100dvh - var(--header-h) - 3.5rem - var(--s-3) * 3 - env(safe-area-inset-bottom));
+  }
+
+  .ventanilla-fab {
+    right: var(--s-3);
+    bottom: calc(var(--s-3) + env(safe-area-inset-bottom));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ventanilla,
+  .ventanilla.is-open {
+    transform: none;
+  }
+
+  .hotspots.is-visible .hotspot.is-guiado::after {
+    animation: none;
+  }
+}

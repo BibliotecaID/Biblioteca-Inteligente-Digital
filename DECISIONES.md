@@ -516,3 +516,111 @@ junto con la guía que ya existía.
   Google Fonts. No se probó en un hosting real ni con doble clic (`file://`).
 - Quedan menciones a `Frames-Transicion-Principal`, `Imágenes`, etc. solo en comentarios (de dónde salió cada copia)
   y en el comentario histórico de `index.html` sobre `HTML-Electronica/index.html`: no son rutas.
+
+## 28-nov-2026 · Asistente (ventanilla del avión) con buscador local
+
+Pedido del autor: base de conocimiento, mapa de ubicaciones, banco de preguntas, buscador local, memoria de la visita,
+ventanilla flotante, registro de preguntas, punto de conexión para IA y pruebas. Todo en `asistente/` (README propio).
+El autor aprobó estas recomendaciones antes de empezar:
+
+- **Datos en `.js`, no en `.json`**: con doble clic (`file://`) el navegador bloquea leer `.json` y la regla dura
+  prohíbe `fetch()`. Cada archivo es JSON estricto dentro de `window.BID_DATA.asistente.… = …`.
+- **Una sola carpeta nueva, `asistente/`**, con subcarpetas en español (`datos/`, `buscador/`, `ventanilla/`,
+  `documentacion/`…), como `lab/`. Nombres en español por petición expresa del autor (la convención general de
+  CLAUDE.md es inglés/camelCase donde no hay nombre definido). Así no conviven `data/` y `datos/` en la raíz.
+- **README**: `asistente/README.md` (sí se sube) + una sección en el `README.md` local.
+- **Respaldos**: `respaldos/2026-11-28/` con los archivos editados (`index.html`, `js/core/config.js`,
+  `css/tokens.css`, `data/slots.js`, `README.md`, `DECISIONES.md`, `TODO.md`, `CLAUDE.md`). Excluida de git con un
+  `.gitignore` nuevo (la página no tenía).
+- **`guiarA()` resalta, no abre** (`GUIA_MODO: 'resaltar'`; `'abrir'` también funciona): salta a la escena final
+  (sin scroll suave: no decodifica cientos de frames en el i3), hace pulsar el punto dos veces y lo enfoca.
+  Usa solo la máquina de estados y los botones existentes (`INTRO_REOPEN`, `#building-close`): no cambia la lógica
+  del recorrido. SCAAAM la reemplaza con `BID.asistente.guia.reemplazar(fn)`.
+- **Ícono de avión**: SVG en línea dibujado en `ventanilla.js` (sin archivo externo).
+- **Celular**: la página sigue siendo solo escritorio ("Versión móvil próximamente"), pero la ventanilla sí se
+  adapta (ancho completo, bajo el encabezado, texto de 17 px para que no haga zoom).
+
+Decisiones de implementación:
+- Se reutilizó el slot existente: botón `#chatbot-fab` y flag `CHATBOT` (ahora `true`). Cambios fuera de
+  `asistente/`: 1 `<link>` y 4 `<script>` en `index.html`, la etiqueta del botón, el flag, 2 tokens nuevos
+  (`--peso-negrita: 700` para las preguntas sugeridas y `--z-ventanilla: 36`) y la entrada del slot.
+- **Carga diferida**: al arrancar solo se cargan 4 archivos pequeños (configuración, cargador, guía, ventanilla);
+  datos y buscador (13 archivos) se piden al abrir la ventanilla o al pasar el cursor sobre el avión.
+- **Sin texto duplicado**: las entradas de la página (Reto, Justificación…) y de los edificios importan su texto de
+  `data/contenido.js` y `data/edificios.js` (`"importar"`): si la página cambia, la respuesta cambia.
+- **Temas compartidos** (Pitágoras, identidades y logaritmos aparecen en dos guías): una sola entrada con su
+  ubicación principal (Edificio 2) y `tambien_en: ["edificio-3"]`, en lugar de dos entradas duplicadas.
+- Campos opcionales nuevos en el conocimiento (`resumen`, `ejemplo`, `tambien_en`, `relacionados`, `importar`):
+  hacen falta para "explícamelo más fácil", "dame un ejemplo" y "temas relacionados" sin inventar. Solo se llenaron
+  donde la guía tiene ese texto; donde no, el asistente dice que no tiene un ejemplo guardado.
+- **Puntaje**: cobertura de la pregunta (palabras clave, título, sinónimos, contenido con pesos) + parecido con una
+  frase de la entrada. Tolerancia a errores: distancia de edición (con transposición) y trigramas; los números
+  solo valen si son iguales ("edificio 2" ≠ "edificio 3"). `COBERTURA_MIN` evita responder por una sola palabra
+  común ("¿cuál es el objetivo del proyecto?" ya no responde el Reto).
+- **Orden** (pedido del autor): banco → base general → "no tengo esa información" + temas disponibles + registro.
+  Única excepción: una coincidencia débil del banco (< `BANCO_SEGURO`) cede ante una claramente mejor de la base
+  general (`MARGEN_CONOCIMIENTO`).
+- **IA**: `asistente/respuesta/ia.js` deja el diseño por adaptadores y el punto exacto en `responder()`, apagado.
+  Conectar una IA externa contradice hoy la regla dura de CLAUDE.md ("PROHIBIDO… API externa"): el autor tendrá
+  que cambiar esa regla primero.
+- El registro (`localStorage`) y la rotación (`localStorage`) no guardan datos personales; la memoria de la visita
+  va en `sessionStorage` y se borra al cerrar la pestaña.
+- Skills de diseño: no se cargaron en esta entrega; la ventanilla usa solo los tokens existentes (mismo material,
+  guinda y Manrope que el panel de edificio). `/web-design-guidelines` no está disponible en esta sesión.
+- Datos faltantes (no inventados): sección Objetivo vacía (la ubicación `objetivo` lleva a Información), materias del
+  Edificio 1, ejemplos resueltos del ensayo de tensión (están dentro del JavaScript de la guía, no como texto).
+- **Prueba**: `asistente/pruebas/pruebas.html`, 53 casos: 48/53 en la primera corrida, 53/53 tras corregir (detalle
+  en `asistente/documentacion/PRUEBAS.md`). La ventanilla, `guiarA` y el celular se probaron con servidor local; no
+  con doble clic.
+
+## 29-nov-2026 · Ajustes del asistente pedidos por el autor
+- **Preguntas sugeridas**: desaparecen en cuanto se hace la primera pregunta (tocándola o escribiendo) para dejar
+  espacio a la respuesta; la próxima vez que se abre la ventanilla salen otras 3 (la rotación se conserva).
+- **Ventanilla más grande**: hasta 32rem de ancho (antes 24rem) y alto fijo de casi todo el espacio bajo el
+  encabezado (hasta 48rem); texto a `--t-body` (17 px) en vez de `--t-small`.
+- **El avión ya no se mueve**: siempre esquina inferior derecha. Antes subía sobre la fila de tarjetas en la escena
+  final y, como el estado sigue siendo HOTSPOTS al bajar a Información, se quedaba a media pantalla; y con un
+  edificio abierto se recorría a la izquierda del panel. Ahora es al revés: lo de abajo le deja espacio
+  (desde `asistente/ventanilla/ventanilla.css`, sin tocar `css/tour.css` ni `css/panels.css`):
+  la fila de edificios (`.dock`) termina antes del botón en HOTSPOTS, y el panel de edificio termina arriba de él.
+- Respaldos en `respaldos/2026-11-29/`. Probado con servidor local (posición del avión al inicio, a la mitad, en la
+  escena final, al final de la página y con un edificio abierto: siempre 30 px del borde inferior).
+
+## 29-nov-2026 · Asistente: contexto de la conversación (sin IA)
+Pedido del autor tras pruebas reales: (1) repetía "¿quieres que te guíe?" en cada mensaje; (2) tras hablar del
+simulador, "¿qué es una resistencia?" contestaba el módulo de Young; (3) palabras ambiguas; (4) respuestas de otra
+materia después de aclarar. Todo con reglas y datos editables; sin IA ni APIs.
+- **Dominios** (`asistente/datos/dominios.js`): matemáticas, electrónica (incluye el simulador), materiales
+  aeronáuticos, proyecto y plantel. Cada entrada de `conocimiento.js` y `preguntas_base.js` tiene ahora el campo
+  `"dominio"` (en las 52 que había y en la nueva `sim-resistencia`). El simulador NO es un dominio aparte: si lo fuera, "resistencia" después de
+  hablar del simulador no coincidiría con la opción "electrónica".
+- **Dominio activo vs. fijado**: el activo (la última respuesta clara) solo da prioridad (+0.1 para ordenar; el
+  umbral se compara contra el puntaje real, así el bono nunca vuelve válida una coincidencia débil). El fijado
+  (cuando el alumno elige o corrige) filtra duro. Se sale del fijado solo con un cambio claro de tema: la pregunta
+  nombra otro dominio o coincide ≥ 0.75 con otro dominio y con nada del fijado.
+- **Puntaje mínimo**: se reutilizan `UMBRAL_BANCO` / `UMBRAL_CONOCIMIENTO` también dentro del dominio (no se creó
+  un tercer umbral para no tener dos números que significan lo mismo).
+- **Palabras ambiguas activas**: resistencia, potencia, pendiente, laboratorio (las únicas con contenido en dos
+  dominios). Escritas pero apagadas (`activo: false`): tensión, carga, módulo, función, corriente, campo, grado,
+  ley; "esfuerzo" no se agregó porque en la base solo existe en materiales. Preguntar por una palabra cuyo otro
+  significado no está en la base terminaría siempre en "no tengo esa información".
+- **Orden para resolver una ambigua**: dominio nombrado en la pregunta > vocabulario de la pregunta (`senales`) >
+  dominio de la conversación > preguntar con botones.
+- **Detección de dominio sin sinónimos**: `lexico.js` convierte "electrónica", "laboratorio" y "circuitos" en
+  "simulador" (así estaba y no se tocó para no romper los casos); la detección de dominio lee el texto antes de ese
+  reemplazo. La tolerancia a errores ahí no acepta palabras más cortas que la forma ("materia" ≠ "material").
+- **Entrada nueva `sim-resistencia`**: no había ninguna sobre la resistencia eléctrica. El texto sale de la ficha
+  del laboratorio (`lab/catalogo/fichas/basicos.js`); no se inventó nada. En materiales aeronáuticos "resistencia"
+  responde con el ensayo de tensión (es lo único que la base tiene).
+- **Guía**: aviso único (`guideNoticeShown`) en la primera respuesta con contenido o, a más tardar, en el 2.º
+  mensaje. "¿Quieres que te guíe?" solo si se pregunta por un lugar o si el lugar no se había ofrecido; un "No"
+  (botón o escrito) lo saca hasta que se pregunte "¿dónde está…?". "Sí"/"no" escritos también se entienden.
+- **Sin respuesta en un dominio**: "No tengo esa información sobre «X» en Y" + 2-3 temas del mismo dominio + aviso de
+  que se conectará una IA (textos en `datos/textos.js`). Se registran en el registro de preguntas con su dominio.
+- **Corrección** ("no, me refería a…", "la de…"): vuelve a contestar la última pregunta que se buscó (con o sin
+  respuesta), solo en el dominio elegido. Frases en `dominios.js → correcciones`; solo cuentan si nombran un dominio.
+- **Corregido de paso**: "Te llevo a el Hangar" → "al" (contracción en `buscador.plantilla`).
+- Respaldos: `respaldos/2026-11-29/asistente/` (código) y `respaldos/2026-11-29/contexto-asistente/` (README,
+  DECISIONES, TODO). **Error mío**: al respaldar copié sobre `respaldos/2026-11-29/asistente/ventanilla/` la copia
+  que otra sesión de ese día había dejado a las 20:09 (antes de su edición de las 20:10); ese respaldo anterior
+  de `ventanilla.js`/`ventanilla.css` se perdió.

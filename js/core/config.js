@@ -12,7 +12,7 @@
     SCROLL_LENGTH_VH: 600,      // altura del recorrido en dvh: más alto = más scroll por frame (avance más fino)
     INTRO_AUTO_DELAY_MS: 1500,  // espera antes de reducir la portada a recuadro
     CROSSFADE_MS: 150,          // fundido entre imagen fija y frames o video (nunca entre dos frames)
-    CHATBOT: false,
+    CHATBOT: true,              // asistente (ventanilla del avión): asistente/README.md. false = se oculta
     COUNTER: false,
     RA: false,
     RV: false,

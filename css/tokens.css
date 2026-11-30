@@ -65,6 +65,7 @@
   --peso-texto: 400;
   --peso-medio: 500;            /* títulos, etiquetas y botones */
   --peso-marca: 600;            /* solo el rótulo gigante "CECyT 17" */
+  --peso-negrita: 700;          /* solo las preguntas sugeridas del asistente */
 
   --interlineado-display: 0.98;
   --interlineado-titulo: 1.1;
@@ -151,6 +152,7 @@
   --z-intro: 40;
   --z-header: 50;
   --z-modulo: 55;   /* módulo de materia a pantalla completa (laboratorio): tapa el encabezado */
+  --z-ventanilla: 36; /* asistente: sobre el panel y su X, bajo la intro */
   --z-aviso: 60;
 
   /* --- Breakpoints declarados (la versión móvil NO está implementada) ---------------------------------------

@@ -76,7 +76,30 @@ Otros:
       módulo de materia").
 - [ ] Laboratorio: pendientes propios en `lab/TODO.md` (OLED por SPI, MCP23017, transitorios, más lecciones…).
 - [ ] Más materias y áreas.
-- [ ] Chatbot académico (`CHATBOT`, `#chatbot-fab`).
+- [x] Asistente con buscador local (`CHATBOT: true`, `#chatbot-fab`, carpeta `asistente/`) · 28-nov-2026.
+
+## Asistente (ventanilla del avión) · 28-nov-2026
+- [ ] Reemplazar las 15 preguntas de ejemplo de `asistente/datos/preguntas_base.js` por las definitivas.
+- [ ] Revisar `exportarPreguntas()` cada cierto tiempo y convertir las "sin respuesta" en preguntas base.
+- [ ] Reglamentos e información escolar: crear `asistente/datos/reglamentos.js` / `informacion_escolar.js`
+      (origen `reglamento` / `escolar`) y agregarlos a `SCRIPTS_DIFERIDOS`.
+- [ ] Cuando se escriba la sección Objetivo (`data/contenido.js`): entrada `pag-objetivo` en `conocimiento.js`
+      con `importar` (igual que `pag-reto`) y descripción en la ubicación `objetivo`.
+- [ ] Débiles en las pruebas: "derivada de x al cuadrado" (sin respuesta) y "qué es un LED" (responde la lista de
+      lecciones). Se mejoran con datos: sinónimos o una entrada propia por concepto.
+- [ ] Probar con doble clic (`file://`): probado solo con servidor local.
+- [ ] SCAAAM: `BID.asistente.guia.reemplazar(fn)` (ver `asistente/guia/guiar.js`).
+- [ ] IA gratuita de respaldo: `asistente/respuesta/ia.js` (requiere cambiar antes la regla de CLAUDE.md que prohíbe APIs externas).
+- [ ] Contexto (29-nov-2026): "¿qué es la tensión?" con electrónica activa contesta esfuerzo (materiales). Para
+      resolverlo hace falta una entrada de electrónica que hable de "tensión = voltaje" y activar `tension` en
+      `asistente/datos/dominios.js` (y revisar el grupo de sinónimos "esfuerzo, sigma, tension" de `lexico.js`).
+- [ ] Contexto: al agregar contenido de un segundo dominio para carga, módulo, función, corriente, campo, grado o
+      ley, cambiar su `activo` a `true` en `dominios.js` (la validación avisa si una opción no tiene contenido).
+- [ ] Contexto: "resistencia de materiales" responde con el ensayo de tensión; no hay entrada propia sobre la
+      resistencia de un material (dato pendiente del autor).
+- [ ] Contexto: el grupo de sinónimos "simulador" de `lexico.js` (electrónica, laboratorio, circuitos, arduino…)
+      mezcla el lugar con la materia ("circuito" se busca como "simulador"); revisar si estorba al agregar más
+      entradas de electrónica (no se tocó para no romper los casos que pasan).
 - [ ] Módulos RA y RV (`RA`, `RV`, `#modulo-ra`, `#modulo-rv`).
 - [ ] Botón "Saltar intro" (`SKIP_INTRO_BUTTON`; ya funciona al encender el flag).
 - [ ] Contador de visitas (`COUNTER`; necesita backend).

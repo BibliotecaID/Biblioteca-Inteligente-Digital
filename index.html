@@ -27,6 +27,8 @@
   <!-- Laboratorio de electrónica (módulo de la materia "Electrónica"): todo cuelga de .lab y --lab-* -->
   <link rel="stylesheet" href="lab/css/lab-tokens.css">
   <link rel="stylesheet" href="lab/css/lab.css">
+  <!-- Asistente (ventanilla de preguntas): asistente/README.md -->
+  <link rel="stylesheet" href="asistente/ventanilla/ventanilla.css">
 </head>
 <body>
   <a class="skip-link" href="#informacion" data-ir-a="informacion">Saltar a la información</a>
@@ -462,8 +464,9 @@
     <div data-slot="espiral-archivos"></div>
   </section>
 
-  <!-- SLOT: chatbot académico (flag CHATBOT; sin llaves ni llamadas de red) -->
-  <button class="chatbot-fab" id="chatbot-fab" type="button" data-slot="chatbot" data-flag="CHATBOT" aria-label="Abrir el chatbot académico" hidden></button>
+  <!-- Asistente: botón del avión (flag CHATBOT; sin llaves ni llamadas de red). Su ventanilla la crea
+       asistente/ventanilla/ventanilla.js -->
+  <button class="chatbot-fab" id="chatbot-fab" type="button" data-slot="chatbot" data-flag="CHATBOT" aria-label="Abrir el asistente de la biblioteca" hidden></button>
 
   <p class="aviso-movil" role="note">Versión móvil próximamente</p>
 
@@ -498,5 +501,11 @@
   <!-- Módulos de materia (estado SUBJECT_MODULE). Sus scripts NO van aquí: se cargan al abrir la materia
        (lista en data/modulos.js) -->
   <script src="js/ui/subject-module.js"></script>
+  <!-- Asistente: solo lo mínimo al arrancar. Sus datos y el buscador se cargan al abrir la ventanilla
+       (lista en asistente/configuracion.js → SCRIPTS_DIFERIDOS) -->
+  <script src="asistente/configuracion.js"></script>
+  <script src="asistente/cargador.js"></script>
+  <script src="asistente/guia/guiar.js"></script>
+  <script src="asistente/ventanilla/ventanilla.js"></script>
 </body>
 </html>
